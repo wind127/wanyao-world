@@ -1,6 +1,6 @@
 # 1.0 验证记录
 
-本页保留首版的原始测试结果。新版对照、留出样本和命令见 [1.1 评测](../eval/README.md)。
+本页保留首版的原始测试结果。另可查阅 [1.1 评测](https://github.com/wind127/wanyao-world/blob/880d7599705a767a65abf09dbd1495bc3d6238a6/eval/README.md)和 [2.0 评测](../eval/README.md)。
 
 在 Windows 的 Node.js 22.17.1 和本机 Edge 上完成。浏览器测试使用独立的 Playwright 离线环境，直接打开仓库内的 `index.html`，没有使用个人浏览器存档。
 

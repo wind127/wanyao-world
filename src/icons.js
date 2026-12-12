@@ -1,5 +1,7 @@
 // Compact line drawings for the map, traveller's satchel and reading desk.
 const paths = {
+  fate:'M5 3h13v17H5c-3 0-3-4 0-4h13M5 3v13m4-9h5m-5 4h4m5-6h3v16H6',
+  fork:'M12 22v-6c0-6-8-5-8-11m0 0 3 2M4 5 2 8m10 8c0-6 8-5 8-11m0 0-3 2m3-2 2 3',
   map:'M3 18 9 7l4 7 3-4 6 9H2l1-1M7 11l2 2 1-2M16 3a2.5 2.5 0 1 0 .01 0',
   people:'M15 20v-2a6 6 0 0 0-12 0v2M9 4a3.5 3.5 0 1 0 .01 0M16 5a3.5 3.5 0 0 1 0 7M17 14c3 0 5 3 5 6',
   faction:'M5 22V3m0 2c6-6 10 5 16-1v11c-6 6-10-5-16 1M3 22h4',

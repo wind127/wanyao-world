@@ -6,6 +6,9 @@ import { evaluate as world } from './lib/world.js'
 import { evaluate as story } from './lib/narrative.js'
 import { evaluate as save } from './lib/replay.js'
 import { evaluate as perf } from './lib/performance.js'
+import { evaluate as life } from './lib/life.js'
+import { evaluate as fork } from './lib/forks.js'
+import { sweep } from './lib/sweep.js'
 import { page } from './report.js'
 
 const require=createRequire(import.meta.url)
@@ -24,9 +27,11 @@ async function measure(root,profile,release) {
   const plan=plans[profile]
   const build=await fingerprint(root)
   const ctx={...await load(root),...plan,quick:profile==='quick'}
-  const report={schema:1,profile,release,build,plan,evaluator,env,checks:[],samples:{}}
+  const report={schema:2,profile,release,build,plan,evaluator,env,checks:[],samples:{}}
   const suites={world,story,save}
+  if(release==='current')Object.assign(suites,{life,fork})
   if(profile==='full') suites.ui=(await import('./lib/browser.js')).evaluate
+  if(profile==='full' && release==='current') suites.play=(await import('./lib/play.js')).evaluate
   if(profile!=='holdout') suites.perf=perf
   for(const [id,run] of Object.entries(suites)) {
     console.log('▶',release,profile,names[id])
@@ -38,6 +43,12 @@ async function measure(root,profile,release) {
   }
   report.checks=judge(report.checks)
   report.gates=count(report.checks)
+  const expected=(profile==='full'?34:26)+(release==='current'?(profile==='full'?16:12):0)
+  if(report.gates.total!==expected) throw Error('发布指标缺失或计数异常，预期 '+expected+' 项')
+  if(profile==='full' && release==='current') {
+    console.log('▶ 百种子年度巡检')
+    report.sweep=sweep(ctx)
+  }
   const {passed,total,watches}=report.gates
   console.log('门槛',passed+'/'+total,'观察项',watches)
   for(const m of report.checks.filter(m=>!m.pass))

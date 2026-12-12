@@ -459,6 +459,167 @@ details{margin-top:11px}
   .zoom .tool+.tool{border-top:none;border-left:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.life-lead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--line);margin:14px 0}
+.life-lead .link{min-height:27px}
+.fate-next{margin-top:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fate-next button.soft{font-size:16px;padding:6px 10px;min-height:36px}
+.fate-next small{font-size:12px}
+nav{gap:clamp(12px,1.75vw,38px)}
+@media(max-width:1280px){nav{gap:15px}nav button{font-size:17px;gap:5px}#nav{gap:12px}}
+@media(max-width:1070px){nav button .icon{display:none}}
+@media(max-width:950px){nav .long-tab{display:none}}
+@media(max-width:790px),(max-aspect-ratio:1/1){nav{gap:0}#nav{gap:0}nav button{font-size:clamp(13px,4vw,17px)}nav .long-tab{display:none}}
+@media(max-width:380px){#nav{padding-inline:10px}nav button{font-size:13px}}
+@media(min-width:580px) and (max-width:790px) and (orientation:landscape) and (max-height:650px){
+  #nav{gap:5px}nav button{font-size:14px}
+}
+@media(min-width:791px) and (max-width:850px) and (max-height:600px){#nav{padding-inline:14px}nav{gap:12px}}
+
+/* 枝头题名，卷内左侧写人，右侧记事。 */
+.fate {
+  container-type:inline-size;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.fate ul,.fate ol { list-style:none; margin:0; padding:0 }
+.fate-cover {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; gap:21px; padding:17px 21px;
+  background:linear-gradient(105deg,#fff5db5e,#fff8e7f7 22%,#fff9e9e8 65%,#f4efd8ae),var(--painting) center 54%/cover;
+  border-block:1px solid #b59560;
+}
+.fate-cover .face {width:78px; height:78px}
+.fate-portrait { border-radius:50% }
+.fate-portrait:hover { filter:brightness(1.09) }
+.fate-title h2 {font-size:30px; color:var(--dark); display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.fate-title h2 small {color:#4a503e}
+.fate-title p {font:19px/1.65 var(--kai); margin:6px 0 0 -.35em; color:#683826}
+.fate-actions {display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.fate-actions label {font-size:13px;display:flex;align-items:center;gap:7px}
+.fate-actions select {max-width:100%;font-size:14px;height:35px;padding:3px 6px}
+.fate-actions .link {min-height:30px;color:var(--dark)}
+.fate-actions .link:hover {color:var(--red)}
+.fate-spread {display:grid;grid-template-columns:27% 1fr;gap:28px;margin-top:24px}
+.fate-notes {border-right:1px solid var(--line);padding-right:24px;min-width:0}
+.fate-notes h3 {color:var(--red);margin:0 0 9px;letter-spacing:2px}
+.fate-notes p {font:16px/1.75 var(--song);margin:9px 0;text-wrap:balance}
+.fate-notes strong {color:var(--dark);font-size:18px}
+.fate-notes .link {min-height:32px}
+.fate .fate-steps {display:flex;justify-content:space-between;position:relative;margin-top:13px}
+.fate-steps li {position:relative;text-align:center;color:var(--muted);font-size:13px}
+.fate-steps:before {content:"";position:absolute;inset:5px 14px auto;height:1px;background:#baa477}
+.fate-steps li:before,.fate-node:before {
+  content:"";display:block;transform:rotate(45deg);box-sizing:border-box;
+  width:10px;height:10px;border:1px solid #b69663;background:var(--paper);margin:0 auto 6px
+}
+.fate-steps .inked {color:var(--teal);font-weight:600}
+.fate-steps .inked:before {background:var(--teal);border-color:currentColor}
+.fate-steps .lost {color:var(--red)}
+.fate-steps .lost:before {background:var(--red)}
+.fate-keeps {border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.fate-keeps li+li {margin-top:9px}
+.fate-keeps li>div {display:flex;align-items:center;gap:0 9px;flex-wrap:wrap}
+.fate-keeps li>div .link {font-weight:400;font-size:13px;min-height:26px}
+.fate-history {min-width:0}
+.fate-filters {display:flex;gap:1px 22px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.fate-filters button {font:18px var(--kai);min-height:38px;gap:5px;border-bottom:2px solid transparent}
+.fate-filters span {font:12px/1.5 system-ui;font-variant-numeric:tabular-nums}
+.fate-filters [aria-pressed="true"],.fate-filters button:hover {color:var(--red);border-color:var(--red);font-weight:600}
+.fate-jump {display:flex;gap:0 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding-top:4px}
+.fate-jump>div {display:flex;align-items:center;gap:14px}
+.fate-jump details {margin:0}
+.fate-jump details[open] {flex-basis:100%}
+.fate-jump details>div {max-height:143px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(73px,1fr));padding:4px}
+.fate-jump summary {padding:6px 0}
+.fate-jump button,.fate-sources button {min-height:33px}
+.fate-entry {margin:19px 0 14px}
+.fate-entry+.fate-entry {padding-top:20px;border-top:1px solid var(--line)}
+.fate-caption {display:flex;align-items:center;gap:8px;color:var(--teal);flex-wrap:wrap;margin-bottom:14px}
+.fate-caption strong {font-size:21px}
+.fate-caption small {margin-left:auto}
+.fate-node {position:relative;padding-left:22px}
+.fate-node:not(:last-child) {padding-bottom:19px}
+.fate-node:not(:last-child):after {content:"";position:absolute;top:15px;bottom:-7px;left:5px;border-left:1px solid #bda674}
+.fate-node:before {position:absolute;top:7px;left:1px;margin:0;background:var(--teal);border-color:var(--teal)}
+.unfinished .fate-node:last-child:before {background:var(--red);border-color:var(--red)}
+.fate-meta {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.fate-meta b {font:600 16px/1.5 var(--kai);color:var(--red)}
+.fate-node h4 {font:600 19px/1.5 var(--kai);margin:5px 0}
+.fate-node p {font:16px/1.85 var(--song);margin:4px 0}
+.fate-reason {font-size:14px;line-height:1.7;color:#645632}
+.fate-sources {display:flex;flex-wrap:wrap;gap:0 17px}
+.fate-more {width:100%;padding:9px 2px;border-top:1px solid var(--line)}
+@container (max-width:680px) {
+  .fate-spread {grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .fate-notes {border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+  .fate-notes h3,.fate-notes strong {display:inline;font-size:18px;letter-spacing:0;margin-right:9px}
+  .fate .fate-steps {max-width:270px}
+  .fate-keeps {margin-top:10px;padding-top:10px}
+  .fate-keeps li {display:flex;align-items:baseline;gap:0 8px;flex-wrap:wrap}
+  .fate-keeps li+li {margin-top:1px}
+  .fate-cover {gap:14px;padding:14px}
+  .fate-cover .face {width:59px;height:59px}
+  .fate-title h2 {font-size:25px;gap:3px 9px}
+  .fate-title p {font-size:17px}
+  .fate-filters {gap:0 14px}
+}
+@container (max-width:460px) {
+  .fate-cover {grid-template-columns:auto minmax(0,1fr);gap:9px 14px}
+  .fate-actions {grid-column:1 / -1;align-items:center;justify-content:space-between;flex-direction:row;flex-wrap:wrap}
+  .fate-filters {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .fate-filters button {font-size:16px;gap:3px;flex-wrap:wrap}
+  .fate-filters span {font-size:11px}
+  .fate-node {padding-left:17px}
+  .fate-sources {gap:0 13px}
+  .fate-sources button {min-height:38px}
+  .fate-meta,.fate-jump>div {gap:0 9px}
+  .fate-meta small {font-size:12px}
+}
+
+.fork{--fork-a:#245e56;--fork-b:#974126;container-type:inline-size}
+.fork .fork-intro{font:700 23px/1.5 var(--kai);margin:0 0 10px;color:var(--dark)}
+.fork .fork-inputs,.fork .fork-columns,.fork .fork-pick{display:grid;gap:14px}
+.fork .fork-inputs{grid-template-columns:1fr 1.3fr .75fr;margin-top:18px}
+.fork label{display:block;color:var(--muted);font-size:14px}
+.fork select{display:block;width:100%;margin-top:6px;font-size:16px;color:var(--ink)}
+.fork .fork-context{margin:14px 0;color:var(--dark)}
+.fork .fork-columns{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 20px}
+.fork .fork-columns>div{border-top:2px solid currentColor;background:#b8986220;padding:14px 16px;color:var(--fork-a)}
+.fork .fork-columns>div+div{color:var(--fork-b)}
+.fork .fork-columns label,.fork .fork-columns b{font:700 18px/1.5 var(--kai);color:inherit}
+.fork .fork-columns p{color:var(--ink);font-size:14px;margin:7px 0 0}
+.fork .fork-run{display:flex;align-items:center;gap:15px}
+.fork .fork-run button{flex:none}
+.fork table{width:100%;table-layout:fixed;border-collapse:collapse;margin:15px 0 20px;line-height:1.4;font-variant-numeric:tabular-nums}
+.fork th,.fork td{border-bottom:1px solid var(--line);padding:9px;text-align:center;overflow-wrap:anywhere}
+.fork th:first-child{width:31%;text-align:left}
+.fork tbody th{font-weight:400}
+.fork th small,.fork td small{display:block;margin-top:2px;font-weight:400}
+.fork thead th{background:#b7985e20;font-size:17px}
+.fork thead th:nth-child(2),.fork .fork-stories>div:first-child{color:var(--fork-a);background:#43776f12}
+.fork thead th:nth-child(3),.fork .fork-stories>div+div{color:var(--fork-b);background:#ad652116}
+.fork .fork-stories details{border-top:1px solid var(--line);padding-top:8px}
+.fork summary{color:var(--ink);line-height:1.7}
+.fork summary small{display:inline-block;margin-right:7px}
+.fork .fork-stories p{font-family:var(--song);font-size:16px}
+.fork .fork-warning{font-size:14px;line-height:1.65;color:var(--muted)}
+.fork .fork-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fork .fork-pick button:first-child{background:var(--fork-a);border-color:var(--dark);box-shadow:inset 0 0 0 2px var(--fork-a),inset 0 0 0 3px #dfc58d85}
+@container (max-width:580px){
+  .fork .fork-inputs,.fork .fork-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fork .fork-inputs label:nth-child(2){grid-column:1/-1;grid-row:1}
+  .fork .fork-columns{grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+  .fork .fork-columns>div{padding:10px}
+  .fork .fork-intro{font-size:19px}
+  .fork .fork-run{display:grid;gap:6px}
+  .fork .fork-pick button{font-size:16px;padding:7px}
+  .fork .fork-pick button:last-child{grid-column:1/-1}
+  .fork th,.fork td{padding:7px 3px;font-size:14px}
+  .fork th small,.fork td small{font-size:12px}
+  .fork select{padding:8px 4px;font-size:14px}
+  .fork .fork-context,.fork .fork-warning{font-size:13px;margin:10px 0}
+  .fork .fork-columns label{font-size:16px}
+}
 
 </style>
 </head>
@@ -478,6 +639,8 @@ details{margin-top:11px}
 <script>(() => {
   // src/icons.js
   var paths = {
+    fate: "M5 3h13v17H5c-3 0-3-4 0-4h13M5 3v13m4-9h5m-5 4h4m5-6h3v16H6",
+    fork: "M12 22v-6c0-6-8-5-8-11m0 0 3 2M4 5 2 8m10 8c0-6 8-5 8-11m0 0-3 2m3-2 2 3",
     map: "M3 18 9 7l4 7 3-4 6 9H2l1-1M7 11l2 2 1-2M16 3a2.5 2.5 0 1 0 .01 0",
     people: "M15 20v-2a6 6 0 0 0-12 0v2M9 4a3.5 3.5 0 1 0 .01 0M16 5a3.5 3.5 0 0 1 0 7M17 14c3 0 5 3 5 6",
     faction: "M5 22V3m0 2c6-6 10 5 16-1v11c-6 6-10-5-16 1M3 22h4",
@@ -509,6 +672,479 @@ details{margin-top:11px}
   };
   function icon(name) {
     return `<svg class="icon i-${name}" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="${["play", "pause", "next"].includes(name) ? "currentColor" : "none"}"><path d="${paths[name]}"/></svg>`;
+  }
+
+  // src/intent.js
+  var scenes = {
+    trade: [
+      ["试卖一锅粉", "借来缺耳的瓦锅，熬了半锅虾皮汤", "头一把粉刚下锅就黏成了团", "把粉过了一遍凉水，漏勺底下垫层竹篾", "最后一位客人连碗底的葱花也捞干净了", "汤倒是喝完了，锅底还黏着半壁粉"],
+      ["试销青布", "拿一匹旧样布裁出二十方手巾，四角都绣了小鱼", "茶客擦了把汗，鼻尖上留下半条蓝鱼", "把剩下的样布拿去固色，在井水里漂了两遍", "那位鼻尖染蓝的客人带了一桌人来，连样巾也买走了", "摊前挂着几条干干净净的白手巾，鱼全洗没了"],
+      ["代送鲜果", "借来两只带盖的藤篓，往篓底铺了厚厚的软草", "打开篓盖，最底下一层果子已经压出了汁", "拿竹片给篓子隔出两层，一颗挨一颗排好", "揭盖时连果蒂上的叶子都还挺着，买主当场又订了两篓", "收货人捏到一手果汁，摇头退回了篓子"],
+      ["赶集卖香", "把碎香末调成膏，装进拇指大的蚌壳里", "摆到日头底下，膏子从壳缝里淌了一桌子", "多添一味蜂蜡，改用布帘遮住摊子", "走了半条街还闻得见香味，转身来买的人排到了桥头", "收摊时摊布香透了，蚌壳里倒空空的"]
+    ],
+    craft: [
+      ["修一片旧帆", "找出一片破帆，拿炭条圈了八处漏风眼", "才缝好第一处，旁边的旧线又绷断了", "沿裂口压上一条新布边，拿双股麻线走针", "试帆时兜住了满满一肚子风，船家隔水比了个大拇指", "帆一起，风从旧针眼里钻出来，吹得人睁不开眼"],
+      ["织双踏水鞋", "从芦秆里挑出细韧的那一批，编成两只鞋底", "第一只鞋浸过水，竟比另一只短了一寸", "把芦秆泡软，两只鞋套在同一副楦头上晾", "挑夫穿着新鞋踏过湿石板，担子里的水一滴没洒", "鞋倒合脚了，磨出的血泡却有蚕豆大"],
+      ["补一把旧伞", "拆开一把破油伞，伞骨上还挂着一小块旧花纸", "撑开时有根伞骨总往里弯", "削了片薄竹夹住断口，再用细线一圈圈绑紧", "一瓢水当头泼下，伞底那方新写的字仍干干爽爽", "伞柄底下淌出一道水，接伞的人湿了袖口"],
+      ["试烧茶盏", "拎着一小块细泥找窑工借地方，捏出三只小盏", "风干的泥坯沿口裂成了梅花瓣", "磨细泥里的粗砂，再给坯子裹上湿布", "三只小盏摞成一叠，手指轻轻一敲，响了三声清音", "出窑的三只盏黏成了一座小塔"]
+    ],
+    food: [
+      ["晒一批干粮", "张开竹席，摊上拌了芝麻的薄米饼", "席子才铺开，一群麻雀便来抢食", "支起四根竹竿，罩上一面旧渔网", "掰开米饼，里外都是脆的，赶路的人一人分了一包", "收网一看，只剩下几粒芝麻和一根鸟毛"],
+      ["替邻里存米", "向邻里收来几小袋碎米，挨个系上不同颜色的线", "袋角透出一股潮气，几绺红线都洇成了粉色", "把碎米摊到日头底下晒，另缝一层干燥的内袋", "开袋时米粒从指缝里直往下漏，一粒都没结块", "翻到袋底，碎米已经结出一层青毛，只得全倒进肥窖"],
+      ["留一坛咸菜", "把芥菜洗好摊凉，在坛沿写下入盐的日子", "坛口没封严，飞进了一只小黑虫", "换了个干净坛子，拿层层荷叶封住口", "坛盖一掀，睡在灶下的老猫都给酸味激得打了个滚", "坛里只剩一汪浑水，夹起来的菜叶软得挂不住筷子"],
+      ["寻耐涝的谷种", "带着一只空葫芦，挨户问哪家的谷子泡过水还能出芽", "两把谷子掺在一处，纸包上的字又给水泡花了", "把谷种分在几只浅碟里，垫上湿布试芽", "上年泡过水的那一碟先冒出白芽，农户带了新谷来换种", "一排碟子只长出了霉斑，谷壳捏上去都是空的"]
+    ],
+    water: [
+      ["试做报汛铃", "借来两片薄铜，拴在一只空心葫芦上", "铜片挨得太近，风一吹就响个没完", "改用细绳吊住一片，另一片跟着浮子升降", "水刚漫过低处的红线，铜铃就响了，岸上的人来得及搬粮", "浮子都升到顶了，岸边却只听见一声闷响"],
+      ["探出浅水路", "把长绳染出一红一白的刻度，绳尾坠一小块青砖", "水底的乱石咬住了砖头，绳子越拽越紧", "用空竹筒托住主绳，另系一截短绳探底", "沿新画的水线试了一遍，最窄处也够一条小船掉头", "试路的小船才过头一道弯便搁了浅，水图只得卷回去"],
+      ["扎一道分水篱", "把参差的细竹分成三捆，试着编一道能拆走的水篱", "浇下两桶水，篱脚便歪向一边", "把细竹斜着交叉编过，在底下压上扁石", "急水绕过篱脚，旁边的一窝鱼卵安稳地挂在草根上", "水篱拦住了一蓬浮草，接着便叫水推翻了"]
+    ],
+    trace: [
+      ["辨一方旧印", "蒙了层薄纸在旧印上，拿半块冷墨沿边轻轻拓", "印角缺了一块，里头两个字只剩一半", "借来几张老渡票，把残字逐笔对照", "两张残印一拼，露出一家早就改了名的船号", "渡票上三家船号都用同一个字，残印只好先收起来"],
+      ["寻一条旧驿路", "收下半张油纸地图，图上画着一排朝西的树", "问了三位赶路人，指的竟是三个方向", "拿树影比着桥头的旧碑，重新标出南北", "按新标记往前数了七块青石，果然找到一处废驿亭", "走到图纸尽头才看清，那一排小树原来画的是云"],
+      ["替人寻失物", "接了只落单的银耳坠，把上面的花样描在掌心", "来认领的人一口气报出三种花名", "把花样藏好，请人说说背后的暗记", "一位老人摸出另一只耳坠，背面同样刻着一对小鱼", "连着等了三场集，还是没人说得出背后的暗记"]
+    ]
+  };
+  var kinds = Object.keys(scenes);
+  var subjects = {
+    trade: /铺|生意|钱|买|卖|商|攒|货|布庄|贩|客|食摊/,
+    craft: /织|伞|刻|烧|手艺|做|修|匠|陶|鞋|瓷|绳|编|舟|船/,
+    food: /粮|米|酒|宴|饭|食|菜|药|田|茶|种|饼|吃|饱|仓|农/,
+    water: /河|渡|水|闸|巡|滩|船|石阶|纤道|洪|波|渔/,
+    trace: /问|认|找|旧|归|图|字|记|路|信|查|寻|回|画|志|抄/
+  };
+  var affinity = {
+    pei: ["trade", "water"],
+    shi: ["trade", "food"],
+    zhi: ["trade", "craft"],
+    shen: ["trace", "water"],
+    fan: ["water", "trace"],
+    hu: ["trade", "trace"],
+    tao: ["food", "water"],
+    jiang: ["trace", "trade"]
+  };
+  var signature = { pei: ["craft", 0], shi: ["trade", 0], zhi: ["trade", 1], shen: ["trace", 0], fan: ["water", 0], tao: ["food", 3] };
+  var here = (w, p) => w.places.find((l) => l.id === p.place);
+  var adverse = (w) => w.water > 77 || w.water < 24;
+  var clip = (n) => Math.max(-100, Math.min(100, n));
+  var cny = (cost) => (cost <= 10 ? "零一二三四五六七八九十"[cost] : "十" + "零一二三四五六七八九"[cost - 10]) + "文";
+  function draw(w, p, cycle, purpose, size) {
+    let value = w.seed >>> 0;
+    for (const c of p.id + "/" + cycle + "/" + purpose) value = Math.imul(value ^ c.charCodeAt(0), 16777619);
+    return ((value ^ value >>> 16) >>> 0) % size;
+  }
+  function objective(w, p, loc, number) {
+    const low = p.coins < loc.price * 7;
+    const demand = loc.food < 36 || loc.price >= 5;
+    const distressed = adverse(w) && !loc.levee;
+    const urge = {
+      trade: (low ? 7 : 0) + (p.bold ? 3 : 0) + (loc.prosperity >= 70 ? 2 : 0),
+      craft: p.home === p.place && !p.bold && !p.generous ? 3 : 0,
+      food: (p.generous ? 4 : 0) + (demand || p.hunger ? 6 : 0),
+      water: (distressed ? 8 : 0) + (p.generous && !loc.levee ? 2 : 0),
+      trace: (p.place !== p.home ? 4 : 0) + (p.kind === "妖" ? 2 : 0)
+    };
+    let best = -Infinity, kind;
+    for (const k of kinds) {
+      const vocation = subjects[k].test(p.goal + p.role) || affinity[p.id]?.includes(k);
+      const score = urge[k] + (vocation ? 5 : 0) + draw(w, p, number, k, 5) - (p.plan?.stage === 3 && p.plan.kind === k ? 6 : 0);
+      if (score > best) {
+        kind = k;
+        best = score;
+      }
+    }
+    let index = draw(w, p, number, "subject", scenes[kind].length);
+    if (number === 1 && signature[p.id] && !(demand || low || distressed)) [kind, index] = signature[p.id];
+    const reason = {
+      trade: low ? "手边的铜钱不够买七日口粮" : p.bold ? "想趁集市抢个头彩" : "想替自己的心愿攒些本钱",
+      craft: "想用手艺省下一笔置办钱",
+      food: demand ? loc.name + "的米粮吃紧" : "想给街坊留一份过日子的底气",
+      water: distressed ? "水势反常，堤边又没有防备" : "想给靠水吃饭的人留条稳当路",
+      trace: p.place !== p.home ? "人在外乡，正好找人探听旧事" : "旧物里或许藏着旁人记不清的来路"
+    }[kind];
+    return { kind, index, reason, label: scenes[kind][index][0] };
+  }
+  function companion(w, p, plan, method) {
+    let candidate = "", score = -Infinity;
+    for (const q of w.people) {
+      if (q.place !== p.place || q.id === p.id || q.last === w.day) continue;
+      const trust = Math.min(p.relations[q.id] || 0, q.relations[p.id] || 0);
+      if (trust < -10) continue;
+      const known = q.id === p.ally || q.id === p.partner;
+      const merit = (q.id === plan.helper ? 120 : 0) + (known ? 22 : 0) + trust / 2 + (q.faction === p.faction ? 8 : 0) + (subjects[plan.kind].test(q.role) ? 15 : 0) + (method === "share" && q.coins < 25 ? 36 : 0);
+      if (merit > score) {
+        score = merit;
+        candidate = q.id;
+      }
+    }
+    return candidate;
+  }
+  function decidePlan(w, p) {
+    const loc = here(w, p);
+    const continuing = p.plan?.stage === 1 || p.plan?.stage === 2;
+    const number = continuing ? p.plan.number : (p.plan?.number || 0) + 1;
+    const plan = continuing ? p.plan : objective(w, p, loc, number);
+    const stage = continuing ? plan.stage + 1 : 1;
+    const spare = Math.max(0, p.coins - 2 * loc.price);
+    const moved = continuing && plan.site !== p.place;
+    const setback = adverse(w) || moved || loc.price >= 5;
+    let reason = plan.reason, method, cost = 0;
+    if (stage === 1) {
+      if (spare < 3 || p.hunger) method = "labor";
+      else if (p.generous) method = "share";
+      else if (p.bold) method = "rush";
+      else method = "steady";
+      cost = Math.min(spare, { labor: 0, share: 5, rush: 8, steady: 3 }[method]);
+      if (method === "labor") reason = "手头只够留口粮，得拿工夫抵钱";
+    } else if (stage === 2) {
+      if (spare < 2 || p.hunger) {
+        method = "patch";
+        reason = "钱得留着吃饭，只能利用旧料";
+      } else if (p.generous) {
+        method = "share";
+        reason = "愿意让帮工也挣一份脚钱";
+      } else if (p.bold && !setback) {
+        method = "rush";
+        reason = "不愿把先机让给别人";
+      } else if (moved) {
+        method = "adapt";
+        reason = "换了地方，旧法子未必合用";
+      } else {
+        method = "steady";
+        reason = setback ? "眼下行情不稳，宁肯多试一遍" : "上回的纰漏得补齐";
+      }
+      cost = Math.min(spare, { patch: 0, share: 4, rush: 2, adapt: 3, steady: 3 }[method]);
+    } else {
+      method = plan.method;
+      reason = moved ? "换了落脚处，带来的东西得重新试过" : adverse(w) ? "水势变了，筹办的事到了见分晓的时候" : {
+        trade: "开市了，眼下正是检验销路的时候",
+        craft: "花了两回工夫，得请人验验手艺",
+        food: "街坊等着分粮，要看看成色如何",
+        water: "新法子管不管用，得让水来试",
+        trace: "新旧线索摆在一起，正好互相印证"
+      }[plan.kind];
+    }
+    const ask = stage === 2 || stage === 1 && method === "share" || stage === 3 && plan.helper;
+    const other = ask ? companion(w, p, plan, method) : "";
+    return {
+      kind: plan.kind,
+      label: plan.label,
+      index: plan.index,
+      number,
+      stage,
+      reason,
+      method,
+      cost,
+      companion: stage === 3 && other !== plan.helper ? "" : other,
+      moved
+    };
+  }
+  function initPlans(w) {
+    if (w.rules !== 3) return;
+    for (const p of w.people) {
+      const { kind, index, label, reason } = objective(w, p, here(w, p), 1);
+      p.plan = {
+        kind,
+        index,
+        label,
+        reason,
+        id: p.id + "-1",
+        number: 0,
+        stage: 0,
+        ready: 2 + draw(w, p, 1, "first", 190),
+        previous: "",
+        outcome: "open",
+        spent: 0
+      };
+    }
+  }
+  var categories = { trade: "生计", craft: "生计", food: "生计", water: "山水", trace: "奇遇" };
+  var first = {
+    trade: "为集市备下新货",
+    craft: "找来一批旧料",
+    food: "试着备一份余粮",
+    water: "替沿岸试个新法子",
+    trace: "打听一桩旧事"
+  };
+  var turns = {
+    patch: "从边角料里找补",
+    share: "请来帮手解难",
+    rush: "赶在收摊前返工",
+    adapt: "换个地方再试",
+    steady: "把旧活重做一遍"
+  };
+  var done = {
+    trade: "收下了第一笔货钱",
+    craft: "靠手艺换回工钱",
+    food: "替街坊存下口粮",
+    water: "给河岸多添一重保障",
+    trace: "寻到了当年的线索"
+  };
+  var lost = {
+    trade: "这回没挣到货钱",
+    craft: "把成品收回返工",
+    food: "这回没存下余粮",
+    water: "试水时吃了苦头",
+    trace: "又断了一条线索"
+  };
+  var openers = {
+    trade: [
+      "“汤钱算我的。要是好吃，再添一碗可得付钱。”",
+      "“先摸过再讲价，别把料子攥皱了。”",
+      "“这趟要是磕坏一个，我赔两个。”",
+      "“闻闻，蚌壳里藏着一座桂花林。”"
+    ],
+    craft: [
+      "“拿去糊窗？我偏让它再吃一回风。”",
+      "“石滩上的路，不穿双好鞋走不动。”",
+      "“纸还结实，拆了可惜。”",
+      "“只借巴掌大一块地方，塞在窑门边就行。”"
+    ],
+    food: [
+      "“一张饼得经得住两天山路。”",
+      "“各家余下的那一碗，凑起来够熬几锅粥了。”",
+      "“咸一点好，多下两碗饭。”",
+      "“谁家还留着去岁涝过的谷子？”"
+    ],
+    water: [
+      "“半夜涨水，总得有个会叫人的。”",
+      "“哪一段能走船，量过才算数。”",
+      "“水往这边冲，小鱼连歇脚的地方都没了。”"
+    ],
+    trace: [
+      "“借一块墨，旧的也行。”",
+      "“这条路要是还在，可少走三十里。”",
+      "“先别嚷嚷，认得花样的人自然会来。”"
+    ]
+  };
+  function settle(w, p, loc, choice, plan) {
+    const { kind, method, companion: companion2 } = choice;
+    const fit = {
+      trade: loc.prosperity >= 55 ? 1 : -1,
+      craft: p.home === p.place ? 1 : 0,
+      food: loc.price > 4 ? -1 : 1,
+      water: loc.levee > 0 ? 1 : 0,
+      trace: p.place !== p.home ? 1 : 0
+    }[kind];
+    const readiness = plan.prep + fit + Number(!!companion2) - Number(choice.moved) - Number(adverse(w)) - Number(p.hunger > 0);
+    const difficulty = 1 + draw(w, p, choice.number, "difficulty", 7);
+    if (readiness < difficulty) return null;
+    const bonus = method === "rush" ? 3 : 0;
+    const fee = (kind === "trade" ? 12 : 10) + bonus;
+    p.progress += 5;
+    if (kind === "trade" || kind === "craft") {
+      p.coins += fee;
+      loc.prosperity = Math.min(100, loc.prosperity + 1);
+      return "到手" + cny(fee) + "。";
+    }
+    if (kind === "food") {
+      loc.food += 5;
+      return "公仓添了五份粮。";
+    }
+    if (kind === "water") {
+      loc.levee += 2;
+      return "这段堤多了两天照应。";
+    }
+    const org = w.factions.find((f) => f.id === p.faction);
+    org.power = Math.min(100, org.power + 1);
+    p.progress += 3;
+    return "消息捎回了" + org.name + "。";
+  }
+  function enact(w, p, record2) {
+    const choice = decidePlan(w, p);
+    const { kind, index, label, stage, reason, cost, method, number } = choice;
+    const loc = here(w, p);
+    const helper = choice.companion && w.people.find((q) => q.id === choice.companion);
+    const plan = stage === 1 ? { id: p.id + "-" + number, spent: 0, previous: "", prep: 0 } : p.plan;
+    const [, start2, snag, fix, success, failure] = scenes[kind][index];
+    p.coins -= cost;
+    plan.spent += cost;
+    let outcome2 = "open", title, text;
+    const wage = method === "share" && helper && cost >= 2 ? 2 : 0;
+    if (helper) {
+      helper.coins += wage;
+      p.relations[helper.id] = clip((p.relations[helper.id] || 0) + 3);
+      helper.relations[p.id] = clip((helper.relations[p.id] || 0) + (wage ? 5 : 2));
+    }
+    if (stage === 1) {
+      plan.prep = { labor: 1, share: 2, rush: 3, steady: 2 }[method];
+      title = p.name + first[kind];
+      const terms = helper ? "这" + cny(cost) + "里，有两文给了帮忙的" + helper.name + "。" : method === "labor" ? "手边没有闲钱，拿半日的工抵了材料。" : method === "rush" ? "为赶上头一拨，先垫出去" + cny(cost) + "。" : "算了又算，才从钱袋里摸出" + cny(cost) + "。";
+      text = openers[kind][index] + p.name + start2 + "。" + terms;
+    } else if (stage === 2) {
+      plan.prep += { patch: 1, share: 2, rush: 1, adapt: 2, steady: 3 }[method];
+      if (helper) plan.prep++;
+      title = p.name + (method === "share" && !helper ? "独自把旧活重做" : turns[method]);
+      const place2 = choice.moved ? p.name + "带着家当到了" + loc.name + "。" : "";
+      const together = helper ? "和" + helper.name + "一起" : "";
+      const terms = wage ? "给" + helper.name + "的两文脚钱也算在" + cny(cost) + "开销里。" : cost ? "这回又花了" + cny(cost) + "。" : "没添新料，倒搭进一下午。";
+      text = place2 + snag + "。" + p.name + together + fix + "。" + terms;
+    } else {
+      const reward = settle(w, p, loc, choice, plan);
+      outcome2 = reward ? "done" : "lost";
+      title = p.name + (reward ? done[kind] : lost[kind]);
+      const joined = helper ? "和" + helper.name : "";
+      const closing2 = reward || (plan.spent ? "先前花掉的" + cny(plan.spent) + "，一文也没收回来。" : "这两趟工夫算是白搭了。");
+      const finish2 = {
+        trade: "把货摆出来",
+        craft: "请人试了试手艺",
+        food: "请街坊来看成色",
+        water: "到水边试新法子",
+        trace: "循着新线索又走了一趟"
+      };
+      text = p.name + joined + finish2[kind] + "。" + (reward ? success : failure) + "。" + closing2;
+    }
+    const e = record2(
+      w,
+      categories[kind],
+      p.place,
+      helper ? [p, helper] : [p],
+      title,
+      text,
+      stage === 3 ? 4 : stage + 1,
+      false,
+      "plan"
+    );
+    e.arc = { id: plan.id, kind, label, stage, outcome: outcome2, reason, previous: plan.previous, method, cost };
+    const wait = stage === 3 ? 150 + draw(w, p, number, "cool", 60) : 4 + draw(w, p, number, stage, 5);
+    p.plan = {
+      ...plan,
+      kind,
+      label,
+      index,
+      number,
+      stage,
+      method,
+      reason,
+      outcome: outcome2,
+      previous: e.id,
+      ready: w.day + wait,
+      helper: choice.companion,
+      site: p.place
+    };
+    return e;
+  }
+  function pursue(w, record2, limit = 2) {
+    const events = [];
+    if (w.rules !== 3 || w.day === 1 || limit < 1) return events;
+    const due = [];
+    for (const p of w.people) {
+      if (p.last === w.day || w.day < p.plan.ready) continue;
+      const active = p.plan.stage === 1 || p.plan.stage === 2;
+      due.push({ p, score: w.day - p.plan.ready + (active ? 40 : 0) + Math.min(p.hunger, 3) });
+    }
+    due.sort((a, b) => b.score - a.score);
+    for (const { p } of due) {
+      if (p.last === w.day) continue;
+      events.push(enact(w, p, record2));
+      if (events.length >= Math.min(2, limit)) break;
+    }
+    return events;
+  }
+
+  // src/keeps.js
+  var indices = /* @__PURE__ */ new WeakMap();
+  function person(w, id) {
+    if (!indices.has(w.people)) indices.set(w.people, new Map(w.people.map((p) => [p.id, p])));
+    return indices.get(w.people).get(id);
+  }
+  function remember(w, events) {
+    for (const e of events) {
+      if (e.tag !== "gift" && e.tag !== "breach" && e.tag !== "peace") continue;
+      const [from, to] = e.actors;
+      if (!to) continue;
+      const p = person(w, to);
+      if (e.tag === "peace") {
+        for (const [owner, id] of [[p, from], [person(w, from), to]]) {
+          const note2 = owner.keeps.find((m) => m.from === id && m.tag === "breach" && !m.answered);
+          if (note2) note2.answered = w.day;
+        }
+        continue;
+      }
+      const old = p.keeps.find((m) => m.from === from && m.tag === e.tag);
+      if (old) {
+        if (old.player && !e.player || !old.answered && !e.player) continue;
+        p.keeps.splice(p.keeps.indexOf(old), 1);
+      }
+      const note = { id: e.id, day: e.day, place: e.place, from, tag: e.tag, player: e.player };
+      p.keeps.push(note);
+      if (p.keeps.length > 6) {
+        const priority2 = (m) => Number(m.player) * 2 + Number(!m.answered);
+        const least = p.keeps.reduce((a, b) => priority2(a) <= priority2(b) ? a : b);
+        p.keeps.splice(p.keeps.indexOf(least), 1);
+      }
+    }
+  }
+  function decline(w, a, b, record2) {
+    for (const [hurt, former] of [[a, b], [b, a]]) {
+      const note = hurt.keeps.find((m) => m.from === former.id && m.tag === "breach" && !m.answered && w.day - m.day >= 60);
+      if (!note) continue;
+      const e = record2(
+        w,
+        "交游",
+        hurt.place,
+        [hurt, former],
+        hurt.name + "收起了合铺的契纸",
+        former.name + "在桌上摊开新契。" + hurt.name + "将纸折好，退了回去。“第" + note.day + "日拆牌子那回，咱俩已经算过一回账了。这趟还是各做各的吧。”",
+        3,
+        false,
+        "echo"
+      );
+      e.origin = { ...note };
+      e.recipient = former.id;
+      note.answered = w.day;
+      return e;
+    }
+  }
+  function gratitude(w, record2, change3) {
+    if (w.day <= 360) return false;
+    let best, score = -1;
+    for (const p2 of w.people) {
+      if (p2.last === w.day || p2.hunger || p2.coins < 30) continue;
+      for (const note2 of p2.keeps) {
+        if (note2.tag !== "gift") continue;
+        const age = w.day - note2.day;
+        const decade2 = note2.player && age >= 3600;
+        if (age < 360 || note2.answered && (!decade2 || note2.answered - note2.day >= 3600)) continue;
+        const peer2 = person(w, note2.from);
+        if (peer2.last === w.day) continue;
+        const need2 = peer2.hunger > 0 || peer2.coins < 25;
+        const anniversary = age % 360 < 30;
+        if (!need2 && !anniversary && !(p2.generous && (w.water < 24 || w.water > 77))) continue;
+        const goodwill = p2.relations[peer2.id] ?? 0;
+        if (goodwill < (p2.generous ? -60 : -25) && !need2) continue;
+        const value = (decade2 ? 16 : 0) + (note2.player ? 8 : 0) + (need2 ? 4 : 0) + (p2.generous ? 2 : 0) + Math.min(1, age / 3600);
+        if (value > score) {
+          score = value;
+          best = { p: p2, peer: peer2, note: note2, need: need2, decade: decade2 };
+        }
+      }
+    }
+    if (!best) return false;
+    const { p, peer, note, need, decade } = best;
+    const town = w.places.find((l) => l.id === note.place).name;
+    const when = decade ? "十年过去了，铜钱上的字都磨平了。" : "";
+    const words = decade ? "“十年前我摊着手，心里想的全是明天怎么过。如今我能替别人想想明天了。”" : need ? "“先添点米。明儿有了力气，再想明儿的事。”" : p.generous ? "“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”" : "“那天的八文，救了我的急。这六文你收着，别记在账上。”";
+    p.coins -= 6;
+    peer.coins += 6;
+    change3(p, peer, 5, 12);
+    const together = p.place === peer.place;
+    const e = record2(
+      w,
+      "交游",
+      p.place,
+      together ? [p, peer] : [p],
+      p.name + (decade ? "记了十年的八文钱" : "还记得那八文钱"),
+      when + p.name + "还记得，第" + note.day + "日在" + town + "，" + peer.name + "替自己垫过八文。" + (together ? "今天见了面，便递给" + peer.name + "六文钱。" : "今日托脚夫给" + peer.name + "捎去六文钱，另带一句话。") + words,
+      3,
+      false,
+      "echo"
+    );
+    e.origin = { ...note };
+    e.recipient = peer.id;
+    e.amount = 6;
+    note.answered = w.day;
+    return true;
   }
 
   // src/cast.js
@@ -698,14 +1334,14 @@ details{margin-top:11px}
     a.relations[b.id] = clamp(opinion(a, b) + delta, -100);
     b.relations[a.id] = clamp(opinion(b, a) + back, -100);
   }
-  function record(w, kind, place, participants, title, text, weight, player = false, tag = "") {
+  function record(w, kind, place2, participants, title, text, weight, player = false, tag = "") {
     const e = {
       id: "e" + ++w.serial,
       day: w.day,
       weather: w.weather,
       water: w.water,
       kind,
-      place,
+      place: place2,
       actors: participants.map((p) => p.id),
       title,
       text,
@@ -721,9 +1357,9 @@ details{margin-top:11px}
     }
     return e;
   }
-  function createWorld(seed = 7321, rules = 2) {
+  function createWorld(seed = 7321, rules = 3) {
     if (!Number.isSafeInteger(seed)) throw new RangeError("山河种子须为整数");
-    if (rules !== 1 && rules !== 2) throw new RangeError("未知的世界规则");
+    if (![1, 2, 3].includes(rules)) throw new RangeError("未知的世界规则");
     const w = {
       seed,
       rng: seed >>> 0,
@@ -753,7 +1389,7 @@ details{margin-top:11px}
       bold: /好强|好胜|精明|急性子|泼辣|果断|火爆|固执/.test(p.trait),
       generous: /热心|仗义|厚道|护短|心软|温厚|大方|豪爽/.test(p.trait)
     }));
-    if (rules === 2) {
+    if (rules >= 2) {
       w.rules = rules;
       for (const p of w.people) Object.assign(p, {
         outlay: 0,
@@ -806,7 +1442,12 @@ details{margin-top:11px}
       "沈雁回揭开县志上粘住的两页，指腹一抹，细细一道青线从纸缝里伸出来，绕过了整座县城。",
       4
     );
+    if (rules === 3) {
+      for (const p of w.people) p.keeps = [];
+      initPlans(w);
+    }
     dailyScenes(w, null);
+    if (rules === 3) remember(w, w.events);
     return w;
   }
   var projects = {
@@ -834,24 +1475,24 @@ details{margin-top:11px}
     const poor = [...friends].sort((a, b) => a.coins - b.coins)[0];
     const rival = friends.at(-1);
     const work = actor.id === "pei" ? "撑船挣脚钱" : "做一趟营生";
-    const actions = [
+    const actions2 = [
       { id: "work", label: work, detail: "接下" + loc.name + "的急差，另赚十二文，心愿向前一步。" }
     ];
     const org = byId(w.factions, actor.faction);
     if (org.coins >= 18) {
       const [label, , effect] = project(actor);
-      actions.push({ id: "skill", label, detail: "取" + org.name + "公帑十八文，" + effects[effect] + "，势力声望增三。" });
+      actions2.push({ id: "skill", label, detail: "取" + org.name + "公帑十八文，" + effects[effect] + "，势力声望增三。" });
     }
-    actions.push({ id: "repair", label: "修堤护粮", detail: "垒高石堤抵挡水旱，添六份存粮，当地繁荣增三。" });
-    if (best) actions.push({ id: "visit", label: "拜访" + best.name, detail: "与" + best.name + "说句知心话，交情加深。", target: best });
-    if (poor && actor.coins >= 8) actions.push({ id: "help", label: "接济" + poor.name, detail: "送八文给手头最紧的" + poor.name + "。这份人情日后也许有回音。", target: poor });
-    if (rival && opinion(actor, rival) < 0) actions.push({ id: "peace", label: "与" + rival.name + "和解", detail: "请街坊作证，道个歉，把旧怨放一放。", target: rival });
-    if (loc.food >= 5) actions.push({ id: "trade", label: "赶集售粮", detail: "替粮铺卖出五份米，赚" + loc.price * 2 + "文。势力公账也有进项。" });
+    actions2.push({ id: "repair", label: "修堤护粮", detail: "垒高石堤抵挡水旱，添六份存粮，当地繁荣增三。" });
+    if (best) actions2.push({ id: "visit", label: "拜访" + best.name, detail: "与" + best.name + "说句知心话，交情加深。", target: best });
+    if (poor && actor.coins >= 8) actions2.push({ id: "help", label: "接济" + poor.name, detail: "送八文给手头最紧的" + poor.name + "。这份人情日后也许有回音。", target: poor });
+    if (rival && opinion(actor, rival) < 0) actions2.push({ id: "peace", label: "与" + rival.name + "和解", detail: "请街坊作证，道个歉，把旧怨放一放。", target: rival });
+    if (loc.food >= 5) actions2.push({ id: "trade", label: "赶集售粮", detail: "替粮铺卖出五份米，赚" + loc.price * 2 + "文。势力公账也有进项。" });
     for (const id of loc.roads) {
       const dst = byId(w.places, id);
-      actions.push({ id: "move-" + id, label: "前往" + dst.name, detail: "离开" + loc.name + "，去" + dst.name + "结交当地人。", dst });
+      actions2.push({ id: "move-" + id, label: "前往" + dst.name, detail: "离开" + loc.name + "，去" + dst.name + "结交当地人。", dst });
     }
-    return actions;
+    return actions2;
   }
   function choices(w, personId) {
     const actor = byId(w.people, personId);
@@ -916,7 +1557,7 @@ details{margin-top:11px}
     const flow = { 大雨: 16, 细雨: 6, 晴: -3, 酷暑: -12, 北风: -5, 落雪: 2, 江雾: 1, 多云: 0 };
     w.water = clamp(w.water + Math.round(([45, 53, 52, 46][s] - w.water) * 0.16) + flow[w.weather] + roll(w, 5) - 2);
   }
-  function settle(w, p, loc) {
+  function settle2(w, p, loc) {
     const lodging = p.home !== loc.id && (w.day + p.age) % 3 === 0;
     const charcoal = season(w) === 3 && (w.day + p.age) % 5 === 0;
     const pool = p.coins < 30 * loc.price && (w.day + p.age) % 2 === 1;
@@ -934,7 +1575,7 @@ details{margin-top:11px}
     for (const resident of w.people) groups.get(resident.place).push(resident);
     return groups;
   }
-  function economy(w, groups) {
+  function economy(w, groups, morningFood) {
     const risk = w.water > 77 || w.water < 24;
     const short = [];
     const losses = [];
@@ -952,7 +1593,7 @@ details{margin-top:11px}
         const org = byId(w.factions, p.faction);
         const pay = 2 + roll(w, 5) + (loc.prosperity >= 70 ? 1 : 0) - (harm ? 2 : 0);
         p.coins += pay;
-        if (w.rules === 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
+        if (w.rules >= 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
           const emergency = Math.min(p.invested, 3 * loc.price - p.coins);
           p.coins += emergency;
           p.invested -= emergency;
@@ -964,22 +1605,22 @@ details{margin-top:11px}
           p.hunger = Math.max(0, p.hunger - 1);
           if (random(w) < 0.25) org.coins++;
         } else {
-          const donor = w.rules === 2 && p.hunger > 0 && org.coins < loc.price ? w.factions.reduce((a, b) => a.coins >= b.coins ? a : b) : org;
+          const donor = w.rules >= 2 && p.hunger > 0 && org.coins < loc.price ? w.factions.reduce((a, b) => a.coins >= b.coins ? a : b) : org;
           if (donor.coins >= loc.price + (donor === org ? 0 : 18)) {
             donor.coins -= loc.price;
             if (donor !== org) donor.relief = (donor.relief ?? 0) + 1;
-            p.hunger = w.rules === 2 ? Math.max(0, p.hunger - 1) : Math.min(8, p.hunger);
+            p.hunger = w.rules >= 2 ? Math.max(0, p.hunger - 1) : Math.min(8, p.hunger);
             if (random(w) < 0.2) donor.power = clamp(donor.power - 1);
           } else p.hunger = Math.min(p.hunger + 1, 9);
         }
-        if (w.rules === 2) settle(w, p, loc);
+        if (w.rules >= 2) settle2(w, p, loc);
         if (!p.hunger && (p.coins > 40 || p.generous)) p.progress += random(w) < 0.25 ? 1 : 0;
       }
       loc.price = clamp(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8);
       const trend = loc.food < group.length * 2 ? -2 : loc.food >= 100 ? 1 : 0;
       const drift = Math.round((56 - loc.prosperity) / 20);
       loc.prosperity = clamp(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0));
-      const needsAid = w.rules === 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length;
+      const needsAid = w.rules === 3 && risk ? morningFood.get(loc.id) < group.length * 3 : w.rules >= 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length;
       if (needsAid) short.push(loc);
       if (harm) losses.push(loc);
     }
@@ -996,9 +1637,10 @@ details{margin-top:11px}
     const start2 = w.events.length;
     w.day++;
     weather(w);
+    const morningFood = w.rules === 3 && (w.water > 77 || w.water < 24) ? new Map(w.places.map((l) => [l.id, l.food])) : null;
     if (actor) play(w, actor, selected);
     const groups = morningRoster(w);
-    const { short, losses } = economy(w, groups);
+    const { short, losses } = economy(w, groups, morningFood);
     if (actor && actor.progress >= 100) {
       grant(w, actor);
       w.events[start2].text += "街坊还替" + actor.name + "的心愿凑了三十六文。";
@@ -1021,9 +1663,10 @@ details{margin-top:11px}
     }
     dailyScenes(w, actor, short, groups);
     const today = w.events.slice(start2);
-    let first = 0;
-    while (first < start2 && w.events[first].day <= w.day - 45) first++;
-    if (first) w.events = w.events.slice(first);
+    if (w.rules === 3) remember(w, today);
+    let first2 = 0;
+    while (first2 < start2 && w.events[first2].day <= w.day - 45) first2++;
+    if (first2) w.events = w.events.slice(first2);
     return today;
   }
   function select(w, list, score) {
@@ -1062,7 +1705,7 @@ details{margin-top:11px}
     if (b.lead && !a.lead) return localScene(w, b, a, loc);
     const x2 = a.name;
     const y2 = b.name;
-    const here = {
+    const here2 = {
       pei: ["裴野替一条小船作保", y2 + "问裴野，怎么敢给陌生船家作保。裴野掸掉裤腿上的泥，“他那船底补了九回，赖账的人哪有这么心疼船。”"],
       shi: ["石大有摆起了试吃摊", "石大有把两碗米粉推到" + y2 + "跟前，非要分出高下。等两碗都见了底，才承认用的是同一锅汤。"],
       zhi: ["白栀剪开一匹上好青绸", y2 + "还在替这匹绸心疼，白栀已扯出夹层里一股发霉的线。“这点亏我吃了。卖到外头去，坏的可就不止一匹。”"],
@@ -1072,7 +1715,7 @@ details{margin-top:11px}
       tao: ["陶照下街问起粮价", "陶照拦住" + y2 + "问今日米价，听罢回头看了看跟班。跟班忙把手里那张写着旧价目的纸折了起来。"],
       jiang: ["蒋延年从旧账找出余钱", "蒋延年发现一笔脚钱记了两回，拉着" + y2 + "重数铜钱。三遍数下来，还真多出两碗米粉的钱。"]
     };
-    if (a.lead) return [...here[a.id], "lead-" + a.id];
+    if (a.lead) return [...here2[a.id], "lead-" + a.id];
     if ((w.day + a.age) % 4 === 0) {
       return [x2 + "为心愿寻来帮手", "“" + a.goal + "，最缺什么？”" + y2 + "捋起袖子。" + x2 + "把磨得光亮的一张小凳递过去，先请这位帮手坐下。", "goal-help"];
     }
@@ -1129,6 +1772,10 @@ details{margin-top:11px}
       return emit("情缘", both + "互赠信物", x2 + "给" + y2 + "递了根红绳，伸回来的手腕上竟多了一根一模一样的。两人约好往后的年节一块儿过。", 5, "love");
     }
     if (!a.ally && !b.ally && respect >= 28 && random(w) < 0.65) {
+      if (w.rules === 3) {
+        const refused = decline(w, a, b, record);
+        if (refused) return refused;
+      }
       a.ally = b.id;
       b.ally = a.id;
       change(a, b, 15);
@@ -1365,8 +2012,13 @@ details{margin-top:11px}
     }
     journey(w);
     council(w, short);
-    const letter = w.rules === 2 && correspondence(w);
-    const extra = 1 + roll(w, 3) - Number(letter);
+    const letter = w.rules >= 2 && correspondence(w);
+    let extra = 1 + roll(w, 3) - Number(letter);
+    if (w.rules === 3 && w.day > 1) {
+      const thanks = !letter && gratitude(w, record, change);
+      const plans = pursue(w, record, letter || thanks ? 1 : 2);
+      extra -= plans.length + Number(thanks);
+    }
     for (let i = 0; i < extra; i++) {
       const a = select(w, w.people.filter((p) => p.last !== w.day), (p) => p.lead ? 3 : 0);
       if (!a) break;
@@ -1406,19 +2058,19 @@ details{margin-top:11px}
     ]
   };
   function closing(s) {
-    const [title, first, last] = endings[s.ending];
+    const [title, first2, last] = endings[s.ending];
     const vessel = s.vessel === "bowl" ? "那只八文钱的碗" : "那只削了整整一天的葫芦瓢";
     return page(title, lines(
       "裴野把" + vessel + "斜搁在沟口。第一线水漫过干泥，小迟从沿口爬下来。",
       "“这回我能自己走回去了。”",
       "一声铜铃轻轻地响过。裴野低头去看，瓢大的水洼里，万妖山的倒影正慢慢移进鹭江。",
-      first,
+      first2,
       last
     ));
   }
-  function approach(w, here, target, stage) {
-    const direct = here.roads.includes(target);
-    const via = direct ? target : here.roads.find((id) => find(w.places, id).roads.includes(target));
+  function approach(w, here2, target, stage) {
+    const direct = here2.roads.includes(target);
+    const via = direct ? target : here2.roads.find((id) => find(w.places, id).roads.includes(target));
     const stop = find(w.places, via).name;
     const to = find(w.places, target).name;
     const why = {
@@ -1429,7 +2081,7 @@ details{margin-top:11px}
     };
     return page("往" + to + "去", lines(
       why[stage],
-      "裴野人在" + here.name + "。小迟从水里探出两只角，正好架住他画路的那根手指。"
+      "裴野人在" + here2.name + "。小迟从水里探出两只角，正好架住他画路的那根手指。"
     ), [
       option(
         "via-" + via,
@@ -1443,18 +2095,18 @@ details{margin-top:11px}
   }
   function scene2(w) {
     const pei = find(w.people, "pei");
-    const here = find(w.places, pei.place);
+    const here2 = find(w.places, pei.place);
     const s = w.bell ?? { stage: "found" };
     if (s.ending) return closing(s);
     const { stage, route } = s;
     const reeds = route === "reed";
     const destination = { survey: "ferry", route: "ferry", stock: route, build: "ferry" }[stage];
-    const surveyOnArrival = stage === "survey" && here.roads.includes("ferry");
-    if (destination && destination !== here.id && !surveyOnArrival) return approach(w, here, destination, stage);
+    const surveyOnArrival = stage === "survey" && here2.roads.includes("ferry");
+    if (destination && destination !== here2.id && !surveyOnArrival) return approach(w, here2, destination, stage);
     switch (stage) {
       case "found":
         return page("等一等", lines(
-          "裴野在" + here.name + "听见一声铜铃响。卖螺的挑子已经拐过街角，地上还剩一只磕破了壳的青螺。",
+          "裴野在" + here2.name + "听见一声铜铃响。卖螺的挑子已经拐过街角，地上还剩一只磕破了壳的青螺。",
           "“等一等。”",
           "他收住脚。螺口那点水只剩针尖大，映出一条白晃晃的鹭江。江也在一点点缩。"
         ), [
@@ -1547,7 +2199,7 @@ details{margin-top:11px}
           option(
             "pay",
             "付工钱，带料回渡口",
-            "花十六文让乡亲搭手，" + here.name + "繁荣加三。当天回白龙渡。",
+            "花十六文让乡亲搭手，" + here2.name + "繁荣加三。当天回白龙渡。",
             "build",
             "裴野付了十六文工钱，把乡亲们备好的" + (reeds ? "芦根" : "筒瓦") + "运回白龙渡。小迟扒着沿口，跟一路上的船点头。",
             "move-ferry",
@@ -1556,9 +2208,9 @@ details{margin-top:11px}
           option(
             "earn",
             "替乡亲修一天堤",
-            "以工换料，护住" + here.name + "的粮。另用一天赶回白龙渡。",
+            "以工换料，护住" + here2.name + "的粮。另用一天赶回白龙渡。",
             "build",
-            "裴野帮" + here.name + "的乡亲修了一天堤。收工时，门口已经码好了送往白龙渡的" + (reeds ? "芦根" : "筒瓦") + "。",
+            "裴野帮" + here2.name + "的乡亲修了一天堤。收工时，门口已经码好了送往白龙渡的" + (reeds ? "芦根" : "筒瓦") + "。",
             "repair"
           )
         ]);
@@ -1682,15 +2334,18 @@ details{margin-top:11px}
   }
 
   // src/session.js
-  var VERSION = "lujiang/2";
+  var VERSION = "lujiang/3";
+  var SECOND = "lujiang/2";
   var LEGACY = "lujiang/1";
+  var versions = [null, LEGACY, SECOND, VERSION];
+  var lifeTags = /* @__PURE__ */ new Set(["plan", "echo", "gift", "return", "love", "part", "pact", "breach", "letter", "peace", "bell"]);
   var LIMIT = 36e3;
   var DEFAULT_SEED = 7321;
   function start(seed = DEFAULT_SEED, version = VERSION) {
     if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw new Error("种子须为 0 到 4294967295 的整数");
-    if (![VERSION, LEGACY].includes(version)) throw new Error("未知的存档版本");
+    if (versions.indexOf(version) < 1) throw new Error("未知的存档版本");
     const game2 = {
-      w: createWorld(seed, version === LEGACY ? 1 : 2),
+      w: createWorld(seed, versions.indexOf(version)),
       actions: [],
       role: "",
       stars: ["pei", "shi", "zhi", "shen"],
@@ -1698,21 +2353,26 @@ details{margin-top:11px}
       bells: [],
       checkpoints: /* @__PURE__ */ new Map()
     };
+    if (version === VERSION) game2.lives = Object.fromEntries(game2.w.people.map((p) => [p.id, []]));
     chronicle(game2, game2.w.events);
     return game2;
   }
   function chronicle(game2, events) {
     const { w, years } = game2;
     const year = Math.floor((w.day - 1) / 360);
-    const month = Math.floor((w.day - 1) / 30) % 12;
+    const month2 = Math.floor((w.day - 1) / 30) % 12;
     const record2 = years[year] ??= { days: 0, count: 0, pact: 0, breach: 0, love: 0, player: 0, months: [] };
     record2.days++;
     record2.count += events.length;
-    const row = record2.months[month] ??= { low: 100, high: 0, score: 0 };
+    const row = record2.months[month2] ??= { low: 100, high: 0, score: 0 };
     row.low = Math.min(row.low, w.water);
     row.high = Math.max(row.high, w.water);
-    const previous = record2.months.slice(Math.max(0, month - 4), month);
+    const previous = record2.months.slice(Math.max(0, month2 - 4), month2);
     for (const event of events) {
+      if (game2.lives && (event.player || lifeTags.has(event.tag))) {
+        for (const id of event.actors) game2.lives[id].push(event);
+        if (event.recipient && !event.actors.includes(event.recipient)) game2.lives[event.recipient].push(event);
+      }
       if (event.tag === "bell") game2.bells.push(event);
       if (["pact", "love", "breach"].includes(event.tag)) record2[event.tag]++;
       if (event.player) record2.player++;
@@ -1738,15 +2398,15 @@ details{margin-top:11px}
     }
   }
   function step(session, id, choice) {
-    const { w, actions } = session;
+    const { w, actions: actions2 } = session;
     if (w.day >= LIMIT) throw new Error("百年已过，请导出此卷再开新局");
     if (id) {
       chronicle(session, decision(w, id, choice));
-      actions.push([w.day, id, choice]);
+      actions2.push([w.day, id, choice]);
     } else chronicle(session, advance(w));
   }
-  function pack({ w, actions, role, stars }) {
-    return JSON.stringify({ version: w.rules === 2 ? VERSION : LEGACY, seed: w.seed, day: w.day, actions, role, stars });
+  function pack({ w, actions: actions2, role, stars }) {
+    return JSON.stringify({ version: versions[w.rules ?? 1], seed: w.seed, day: w.day, actions: actions2, role, stars });
   }
   function restore(text, until) {
     const fail = () => {
@@ -1759,16 +2419,16 @@ details{margin-top:11px}
     } catch {
       fail();
     }
-    if (!data || ![LEGACY, VERSION].includes(data.version) || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail();
+    if (!data || versions.indexOf(data.version) < 1 || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail();
     const game2 = start(data.seed, data.version);
-    const { actions, stars, role, day } = data;
+    const { actions: actions2, stars, role, day } = data;
     const known = (id) => game2.w.people.some((p) => p.id === id);
     if (!Array.isArray(stars) || stars.length > 100 || !stars.every(known) || role !== "" && !known(role)) fail();
-    if (!Array.isArray(actions) || actions.length >= day || data.seed !== game2.w.seed) fail();
+    if (!Array.isArray(actions2) || actions2.length >= day || data.seed !== game2.w.seed) fail();
     const target = until ?? day;
     if (!Number.isInteger(target) || target < 1 || target > day) fail();
     let prev = 1;
-    for (const cmd of actions) {
+    for (const cmd of actions2) {
       if (!Array.isArray(cmd) || cmd.length !== 3 || !Number.isInteger(cmd[0]) || cmd[0] <= prev || cmd[0] > day || typeof cmd[2] !== "string" || cmd[1] !== "bell" && !known(cmd[1])) fail();
       prev = cmd[0];
       if (prev > target) break;
@@ -1779,6 +2439,34 @@ details{margin-top:11px}
     game2.stars = [...new Set(stars)];
     game2.role = role;
     return game2;
+  }
+  function rewind(game2, day) {
+    if (!Number.isInteger(day) || day < 1 || day > game2.w.day) throw Error("请选已经度过的一日");
+    const base = Math.floor(day / 720) * 720;
+    if (!base || !game2.checkpoints.has(base)) return restore(pack(game2), day);
+    const fork = {
+      w: JSON.parse(game2.checkpoints.get(base)),
+      actions: game2.actions.filter((a) => a[0] <= base).map((a) => a.slice()),
+      role: game2.role,
+      stars: game2.stars.slice(),
+      years: structuredClone(game2.years.slice(0, base / 360)),
+      bells: structuredClone(game2.bells.filter((e) => e.day <= base)),
+      checkpoints: new Map([...game2.checkpoints].filter(([d]) => d <= base))
+    };
+    if (game2.lives) {
+      fork.lives = {};
+      for (const [id, events] of Object.entries(game2.lives)) {
+        fork.lives[id] = events.filter((e) => e.day <= base);
+      }
+    }
+    for (const [when, actor, choice] of game2.actions) {
+      if (when <= base) continue;
+      if (when > day) break;
+      while (fork.w.day < when - 1) step(fork);
+      step(fork, actor, choice);
+    }
+    while (fork.w.day < day) step(fork);
+    return fork;
   }
   function history(game2, day) {
     if (day >= game2.w.day - 29) return game2.w;
@@ -1799,11 +2487,11 @@ details{margin-top:11px}
   function dateOf(day) {
     const num = (n) => n < 10 ? "〇一二三四五六七八九"[n] : (n >= 20 ? "二三"[Math.floor(n / 10) - 2] : "") + "十" + (n % 10 ? num(n % 10) : "");
     const y2 = Math.floor((day - 1) / 360) + 1;
-    const month = Math.floor((day - 1) / 30) % 12 + 1;
+    const month2 = Math.floor((day - 1) / 30) % 12 + 1;
     const d = (day - 1) % 30 + 1;
     return {
-      season: "春夏秋冬"[Math.floor((month - 1) / 3)],
-      date: (month === 1 ? "正" : num(month)) + "月" + (d <= 10 ? "初" : "") + num(d),
+      season: "春夏秋冬"[Math.floor((month2 - 1) / 3)],
+      date: (month2 === 1 ? "正" : num(month2)) + "月" + (d <= 10 ? "初" : "") + num(d),
       year: y2 === 1 ? "元年" : y2 < 40 ? num(y2) + "年" : y2 + "年"
     };
   }
@@ -1846,8 +2534,8 @@ details{margin-top:11px}
   }
   function edition(world, day = world.day) {
     const items = issue(world, day);
-    const first = items[0];
-    if (!first) {
+    const first2 = items[0];
+    if (!first2) {
       return { headline: "此期未存", lead: "请翻阅有记录的日子。", items, columns: [] };
     }
     const busy = busiest(items);
@@ -1857,13 +2545,13 @@ details{margin-top:11px}
       title: "沿江采闻",
       text: `今日${places.size}处传来${items.length}则消息${total ? `，牵涉${total}位山民` : ""}。` + (busy.length > 1 ? `${where(world, busy[0])}最热闹，独占${busy.length}则。` : "")
     }];
-    if (first.weather && Number.isFinite(first.water)) {
+    if (first2.weather && Number.isFinite(first2.water)) {
       const yesterday = world.events.find((e) => e.day === day - 1)?.water;
-      const difference = first.water - yesterday;
+      const difference = first2.water - yesterday;
       const delta = !Number.isFinite(difference) ? "" : difference === 0 ? "，与昨日持平" : `，比昨日${difference > 0 ? "涨" : "落"}了${Math.abs(difference)}格`;
-      columns.push({ title: "鹭江水候", text: `今晨${first.weather}，水尺读数${first.water}${delta}。` });
+      columns.push({ title: "鹭江水候", text: `今晨${first2.weather}，水尺读数${first2.water}${delta}。` });
     }
-    return { headline: first.title, lead: first.text, items, columns };
+    return { headline: first2.title, lead: first2.text, items, columns };
   }
   function echo(world, main, witnessId) {
     if (!witnessId) return null;
@@ -1935,7 +2623,7 @@ details{margin-top:11px}
     落雪: ["落在袖上的雪花还没数到三朵，便洇成了三个湿点。", "脚印里又积起薄薄一层新雪。"],
     酷暑: ["热气从地上往上蒸，鞋底像粘了饴糖。", "蝉叫得紧，连一口凉风都舍不得分给人。"]
   };
-  var scenes = {
+  var scenes2 = {
     生计: [
       [
         "有眼的铜钱",
@@ -2525,7 +3213,7 @@ details{margin-top:11px}
     ]
   };
   var redThreads = [
-    ...scenes.情缘,
+    ...scenes2.情缘,
     [
       "结打在里头",
       "“让我看看，是哪只手？”",
@@ -2582,7 +3270,7 @@ details{margin-top:11px}
     ]
   ];
   var wishes = [
-    ...scenes.心愿,
+    ...scenes2.心愿,
     [
       "先算够几步",
       "“念得慢点，我好拿石子记。”",
@@ -3174,7 +3862,7 @@ details{margin-top:11px}
   function collection(e) {
     if (e.kind === "心愿") return wishes;
     if (e.tag === "love") return redThreads;
-    return motifs[theme(e)] ?? scenes[e.kind] ?? scenes.奇遇;
+    return motifs[theme(e)] ?? scenes2[e.kind] ?? scenes2.奇遇;
   }
   function frame(world, main) {
     const topic = theme(main);
@@ -3216,52 +3904,286 @@ details{margin-top:11px}
   }
   function flashback(world, main, before, name) {
     const time = ago[main.day - before.day];
-    const place = where(world, before);
+    const place2 = where(world, before);
     let line;
-    if (before.tag === "gift" && main.tag === "return") line = `说起这八文钱，还得往前倒一倒。${time}，在${place}。`;
-    else if (before.tag === "pact" && main.tag === "breach") line = `谁还记得${time}的光景？彼时来${place}贺喜的人，挤都挤不下。`;
+    if (before.tag === "gift" && main.tag === "return") line = `说起这八文钱，还得往前倒一倒。${time}，在${place2}。`;
+    else if (before.tag === "pact" && main.tag === "breach") line = `谁还记得${time}的光景？彼时来${place2}贺喜的人，挤都挤不下。`;
     else if (before.kind === "行旅") line = `说来，${name}也是${time}才落的脚。`;
-    else if (main.kind === "心愿") line = `旁人记不记得难说，${name}可还记得${time}在${place}的那一回。`;
+    else if (main.kind === "心愿") line = `旁人记不记得难说，${name}可还记得${time}在${place2}的那一回。`;
     else line = pick2([
-      `${place}的人还记得${time}那一幕。`,
-      `提起${name}，倒有人想起${time}在${place}的一桩旧事。`,
-      `把日子往前翻一翻，${time}的${place}也有过一阵热闹。`
+      `${place2}的人还记得${time}那一幕。`,
+      `提起${name}，倒有人想起${time}在${place2}的一桩旧事。`,
+      `把日子往前翻一翻，${time}的${place2}也有过一阵热闹。`
     ], main.id);
     return line + before.text;
   }
-  function retell(world, main, person) {
-    const key = `${world.seed}/${main.id}/${person?.id ?? ""}`;
-    const actor = main.player || ["part", "letter", "gift", "return"].includes(main.tag) ? cast(world, main)[0] : person;
+  var serials = {
+    试卖一锅粉: [
+      "锅沿缺了一角",
+      "“空着的那只碗给谁？”",
+      "那只碗倒扣在手边。@揭开给人看，里头一双新筷子。“我自个儿。掌勺的总得先尝一口。”",
+      "“别使劲挑，挑断了可就成面疙瘩了。”",
+      "@拣出一根，搭在两根筷子上，像搭了座白生生的小桥。守在锅边的客人一齐伸长了脖子。",
+      "“客官，烫。碗往这边搁，我来端。”",
+      "碗底一滴汤也没有。@举起来迎着光一瞧，笑道，“好家伙，连碗底下烧的那个福字都快叫你刮走了。”",
+      "@把锅搁在水里慢慢泡。有人凑过来问明儿还卖不卖，@想了半晌，“你要是乐意，单卖你一碗汤。”"
+    ],
+    试销青布: [
+      "手心里的鱼",
+      "“当真只要巴掌大一块？”",
+      "四条鱼分占四个角，手巾往当中一叠，鱼嘴便碰到一处。@叠了又抖开，自己先看不够。",
+      "“这位客官，且慢，我借个镜子给你。”",
+      "镜子归还时，@也悄悄往里头照了照，拿湿手巾擦了擦自个儿的脸。",
+      "“你先挑。上回那一方，我还记得呢。”",
+      "摊前一时热闹。有人拿手巾往脸上狠蹭，蹭得鼻头通红，倒没有一丝儿蓝。",
+      "几方手巾在风里来回摆。小孩仰着脸问鱼呢？@把水桶往脚下一挪，“放生了。”"
+    ],
+    代送鲜果: [
+      "篓里也得铺床",
+      "“再给我一把草，要软和些的。”",
+      "装车的打趣道，什么样的贵客还得铺床？@把篓盖一扣，“皮薄着呢，碰疼了一准要哭。”",
+      "“先把上头的拿出来，轻点，一颗颗拿。”",
+      "篓子隔成了上下两层，@把几根草梗从缝里挑出来，怕留下个硬茬儿。",
+      "“您开盖，我把两只手都背过去。”",
+      "买主拈起一片叶子，叶尖颤巍巍的。“看模样，它们这一路睡得比我还安稳。”",
+      "回程，@捏住软透了的果子，咬了一口。挑担的问甜不甜，@闷声道，“光剩甜了。”"
+    ],
+    赶集卖香: [
+      "袖底一星香",
+      "“谁有空蚌壳？小些的好。”",
+      "两片壳轻轻一合，@往袖口一揣，走过茶摊，又听见身后有人问谁家开了花。",
+      "“帘子借我用半日。酱色的那块就行。”",
+      "帘子挂好，@弯腰去擦桌子，抹布打手里走了一趟，那股子香气竟是越擦越足。",
+      "“别问价，先往前头走三十步试试。”",
+      "回头客果真肯走，三十步外拿手背蹭了蹭鼻子，隔街喊了一声，“留一盒给我！”",
+      "@低头卷好那方摊布，朝肩头一搭。到了家还叫人追着问，衣裳是在哪家熏的。"
+    ],
+    修一片旧帆: [
+      "借一口风",
+      "“借支炭条。风从哪儿过，我就往哪儿画。”",
+      "旧帆铺开，@趴在边上数孔。打远处看过去，倒像画了张星图。",
+      "“先别扯！线松半寸，让我瞧瞧。”",
+      "麻线蜿蜒钻过旧帆，@拿指头顶着每道针脚往回摸，生怕它又从手底下溜了。",
+      "“把缆绳看牢。风来了！”",
+      "船影斜斜滑了出去。@把那根针穿回领口，针尾上留着的那点线，也神气活现地迎风飘起来。",
+      "风把衣襟吹得啪啪作响。@把脸从帆后挪开，伸手摸了摸还在的那几道针脚。再补，要从这儿起。"
+    ],
+    织双踏水鞋: [
+      "一双脚两条船",
+      "“脚借我比一比，站稳了。”",
+      "比过长短，@把两根稍粗的芦秆压在脚弓底下。借脚的笑得直打颤，硬说底下有条小鱼在挠。",
+      "“别躲，左右脚换着试一回。”",
+      "两只鞋挨着晾，@隔一会儿就过来瞧瞧，像盯着两个随时要往水里钻的淘气孩子。",
+      "“走到前头，再拐个急弯给我瞧瞧。”",
+      "那双鞋越走越快，脚底的水印却规规矩矩，半点儿也没打滑。@打后头追，都得小跑了。",
+      "鞋翻过来，一截芦秆正抵在脚后跟。@拿指肚试了试，眉头也跟着皱了一下。"
+    ],
+    补一把旧伞: [
+      "撑开半朵花",
+      "“这块纸留下，别扔。”",
+      "@把那片花纸抚平，夹进手掌里。花样虽只剩了一半，另一半该怎么长，倒还看得出来。",
+      "“伞往这头歪，人可不能也跟着歪。”",
+      "伞开了又合，伞影来回晃。@抬起胳膊试了许多遍，脚下半步也没挪。",
+      "“劳驾替我下场雨。一瓢就成。”",
+      "纸上的墨还泛着亮。@拈起一角轻轻一吹，那张纸打着卷儿飞了出去。",
+      "接伞的人甩了甩袖子，照旧把湿了的那半边伸在外头。@忙递来干布，这回两个人都笑不出来。"
+    ],
+    试烧茶盏: [
+      "一窑里头三兄弟",
+      "“就要窑门旁边那一点地方。”",
+      "窑工伸出三根指头。@也伸出三根，两只手比了半天，才晓得一个说的是几个盏，一个问的是几时开窑。",
+      "“谁夸这花瓣好看？你倒试试怎么拿它喝茶。”",
+      "湿布裹上去，三只小盏只露出圆圆的底。@在布边挨个点了一下，嘱咐它们老老实实等着。",
+      "“别急着沏茶，且听个响。”",
+      "三声余音起了个头，窑工也拎着铜壶赶到了。壶嘴往下一斜，满屋子忽然都是茶香。",
+      "窑工提了半壶开水来，瞧见那一座小塔，又把壶嘴转了回去。@只好把喝水的粗碗往前推了推。"
+    ],
+    晒一批干粮: [
+      "留给赶路的人",
+      "“磨薄些，厚了背着累。”",
+      "@把一片饼隔着布往怀里一揣，俯身试了试。弯腰系鞋都碍不着，这厚薄才算合适。",
+      "“看住左边！那只胆大，还要来。”",
+      "网支在半空，@弯腰打底下看了看。头顶几双小黑眼睛，也从网外头直勾勾地瞧着。",
+      "“数过没有？来几个人，得备几包。”",
+      "最先动身的那位刚走出几十步，后头便听见咔嚓一响。算来那份干粮，怕是撑不到过头一座桥。",
+      "捏着那根轻飘飘的毛，@往屋檐上望了一眼。吃饱喝足的小贼，竟还有脸站在上头梳头。"
+    ],
+    替邻里存米: [
+      "谁家的线红",
+      "“各自认准了，回来认线不认人啊。”",
+      "几根线头在指间转了转，@打了个小结。排在最后的婆婆往红线里搀了根白头发，说这回准不会认错。",
+      "“拿盐来，别往米里头撒！”",
+      "内袋的针脚走得细，@举起来迎着亮处看。那一排小小的眼，连颗碎米也漏不过去。",
+      "“来，都瞧仔细了再拎走。”",
+      "有粒米粘在手上，@往掌心一吹，米粒便跳了一跳。门口等着的人都跟着松了口气。",
+      "空米袋浸进水里，@把一根根系口的线洗净了，依着原来的颜色排好，一根也没弄丢。"
+    ],
+    留一坛咸菜: [
+      "灶下的馋猫",
+      "“谁把坛子腾一只给我？”",
+      "菜叶上最后几滴水还没晾干，@先把坛沿擦了一遍。老猫打脚边经过，胡须探进去，闻了个空。",
+      "“把坛口掩紧，这回连一根猫毛也不许进。”",
+      "最后一层叶子封好，@试着往里吹一口气。叶尖微微动了动，里头一点响儿也没有。",
+      "“把白粥盛上，给我腾双干净筷子。”",
+      "一筷子芥菜送进嘴里，牙根儿直发紧。@连喝了两口粥，还没等人相劝，筷子又伸了出去。",
+      "粥渐渐凉了。@把一双筷子往碗沿上一搁，老猫却在灶下睡得四脚朝天，半点儿也没受惊。"
+    ],
+    寻耐涝的谷种: [
+      "一葫芦来年的饭",
+      "“要泡过水的。干干净净的，我还得另找去。”",
+      "老农听了直摇头。@把葫芦口凑过去，央人把那一场大水过后，头一片转青的田再指给自己瞧瞧。",
+      "“借几只浅碟，底儿白的，瞧得清。”",
+      "从这头看到那头，@把几粒谷子轻轻拨开。碟底小小一层湿气，像刚放过水的田。",
+      "“别上手捏。拿眼睛瞧就好。”",
+      "旁人凑近一看，芽尖短得还没半颗米长。老农却指着那点白，已经在盘算哪一垄地给它留着。",
+      "湿布从碟里一张张揭起来。@攥着那几片薄壳，想起下回再去问人，还得带上那只空葫芦。"
+    ],
+    试做报汛铃: [
+      "水来的时候",
+      "“给我听听，哪一片响得远？”",
+      "两片铜各敲一回，@侧耳等了半天，望向低处那几户人家。得叫那头窗子里也听得清才算。",
+      "“只许水来敲，风来了不作数。”",
+      "铜片悬在那里，晃悠悠转了半圈。@伸手进去试了试，两指之间那点空当，刚够一阵风穿过去。",
+      "“都往岸上站一站。浮子动了！”",
+      "等最后一袋米也离了水边，耳朵里还留着那阵清响。@拍了拍葫芦，“你这副嗓门，值了。”",
+      "人群静下来，水声倒比铃声还大。@把耳朵凑到葫芦旁听了一会儿，轻轻解下了那根绳。"
+    ],
+    探出浅水路: [
+      "一块砖问水深",
+      "“船先别下，让这位替咱们走一趟。”",
+      "船家跟着@往脚底一看，乐出声来。“这位好是好，可要是沉了底，谁来报信？”",
+      "“放松些，越使劲儿咬得越紧。”",
+      "@两手握着主绳，眼睛盯住竹筒。它朝哪边转，绳尾下头的动静就往哪边传。",
+      "“手搭在舷上，到了拐弯处知会一声。”",
+      "小船打了个来回，船头的水纹还没散。@拿手指蘸了点水，顺着图上的线，一气走到了底。",
+      "船底蹭上石头那一下，岸边的人都听得牙酸。@收绳时把绳结从头捋到尾，又往弯道上望了一眼。"
+    ],
+    扎一道分水篱: [
+      "竹篱下的活路",
+      "“篱子得带着走。泥底下的东西，可搬不动。”",
+      "一根根竹梢往下弯，@试着拎起一角，放下，又拎起来。好在这样一小扇，单手也挪得动。",
+      "“再拎一桶水来，这回斜着泼。”",
+      "水刚一落地，@就趴在旁边往下瞧。压在篱脚的扁石底下，钻过去一股细细的水线。",
+      "“轻些，草根底下还有一窝小的。”",
+      "水过去了。透亮的小珠子里，有个小小的黑点动了一下。@屏住气，生怕自己看走了眼。",
+      "散了的竹梢一根根漂远。@捞起一截，竹皮上的细绳还牢牢系着，只是打结的地方已磨出了白茬。"
+    ],
+    辨一方旧印: [
+      "纸薄得透出个姓",
+      "“对着亮处拿，别把手指印也拓了上去。”",
+      "@从纸角慢慢往中间摸。手指经过凹下去的地方，总要轻轻停一下，像是碰着了谁的门环。",
+      "“老渡票不论年头，留着半张也成。”",
+      "几张薄纸盖在一处，@挪开一张，又垫进去一张。直到两边的缺口稳稳对上，才敢喘出一口气。",
+      "“认得字的，都过来帮我念一遍。”",
+      "念到末了，有个老人忽然抬起头。“这声儿我打小就听。那时候等船，水上有人这么喊。”",
+      "纸叠回原样。@拿指头在桌上慢慢划过那个重了三回的字。划完了，手指停在半空，想不起下一笔。"
+    ],
+    寻一条旧驿路: [
+      "树影往哪边倒",
+      "“借个空地，我把路画给你瞧。”",
+      "@朝掌心哈了口气，抚平了纸上的折痕。画上的树一棵接一棵，看着像赶远路的人。",
+      "“一人指一头，这条路究竟往哪头走？”",
+      "碑边的影子移了半寸。@拿脚尖蹭掉一道画歪的线，把纸地图端端正正摆在了身前。",
+      "“先别催。我得从脚下这一块数起。”",
+      "亭柱早给雨水洗白了。@往里头一坐，忽然明白当年赶路的人，为什么肯在这儿歇上半日。",
+      "半晌没人说话。@把那张油纸往头顶一举，树倒是长得好，只可惜连根都没挨着地。"
+    ],
+    替人寻失物: [
+      "落单的银耳坠",
+      "“先不说价钱。这只耳坠，是哪边耳朵上的？”",
+      "@把耳坠摆在掌心，往左比了比，又往右比了比。落单的小东西，搁在哪一边都像少了点什么。",
+      "“先把手背过去，谁都不许偷瞧。”",
+      "围观的人各自往耳朵上一摸。@把手心合上，这一回，得等人把话说完才能摊开。",
+      "“再问一声，有没有少了一只耳坠的？”",
+      "两只耳坠并在一起，鱼儿的嘴正好相对。@把手掌往老人跟前递了递，笑道，“这回可算成双了。”",
+      "集散了，@把耳坠往布角里卷了三层。一路回去，背后有人说话，总要停下脚步听一听。"
+    ]
+  };
+  function undertaking(world, main, day) {
+    const { label, previous, stage, outcome: outcome2 } = main.arc;
+    const [actor] = cast(world, main);
+    const scene4 = serials[label];
+    if (!scene4 || !actor || ![1, 2, 3].includes(stage)) return retell(world, main, actor);
+    const prior = previous && world.events.find((e) => e.id === previous && e.day >= day - 15 && e.day < main.day && e.arc?.id === main.arc.id && e.arc.stage === stage - 1 && e.actors[0] === main.actors[0]);
+    const paragraphs = [scene4[stage * 2 - 1]];
+    if (prior) {
+      paragraphs.push(`上回在${where(world, prior)}，${actor.name}也为这件事忙过一阵。` + prior.text);
+    } else {
+      paragraphs.push(pick2(settings[main.place] ?? ["鹭江上又过了一条船。"], main.id));
+    }
+    paragraphs.push(main.text, scene4[stage === 3 && outcome2 === "lost" ? 7 : stage * 2].replaceAll("@", actor.name));
+    return {
+      title: scene4[0] + " · " + ["", "起意", "变招", outcome2 === "done" ? "如愿" : "未竟"][stage],
+      paragraphs,
+      events: prior ? [main, prior] : [main]
+    };
+  }
+  function oldKindness(w, main) {
+    const [actor] = cast(w, main);
+    const origin = main.origin;
+    const former = byId2(w.people, origin.from);
+    if (!actor || !former) return retell(w, main, actor);
+    const scene4 = origin.tag === "gift" && main.day - origin.day >= 3600 ? [
+      "掌心十年",
+      "“那天我还没来得及说声谢。”",
+      `${actor.name}拆下钱串上的一截旧红线。线压过的地方，铜色还亮。这些年，旁人只道是舍不得换根线。`,
+      "院墙外有个卖糖的摇着小鼓走过。鼓声一路走远，像一串铜钱滚下长街。"
+    ] : origin.tag === "breach" ? [
+      "没落下去的笔",
+      "“劳驾，墨先别磨。”",
+      `摊在跟前的纸新得扎眼。${actor.name}隔着桌沿摸到一道细细的木刺，想起${where(w, origin)}那块挂过两人名字的旧招牌。`,
+      "两人坐着喝完了茶。临走笔尖还干着，纸上连滴墨也没留下。"
+    ] : !main.actors.includes(former.id) ? [
+      "托脚夫带句话",
+      "“路上慢些，这个包袱轻，别丢了。”",
+      `脚夫朝手心掂了掂，说连块干粮也没这般轻。${actor.name}却把绳结又紧了紧。打${where(w, origin)}那天算起，这点分量，已经在心里搁了很久。`,
+      `临走，脚夫又把收东西的名字念了一遍。${actor.name}点点头。“对，${former.name}。有一句话，一个字都别落下。”`
+    ] : [
+      "掌心里的轻重",
+      "“别忙着把钱袋收回去，我还有点儿东西。”",
+      `${actor.name}把手攥成拳，手背朝上，照着记忆里的模样往前一递。早些年在${where(w, origin)}，伸过来的那只手，却是${former.name}的。`,
+      "两人谁也没去数。等指头松开，掌心里薄薄的一层汗，印着几道浅浅的圆印。"
+    ];
+    return { title: scene4[0], paragraphs: [scene4[1], scene4[2], main.text, scene4[3]], events: [main] };
+  }
+  function retell(world, main, person2) {
+    const key = `${world.seed}/${main.id}/${person2?.id ?? ""}`;
+    const actor = main.player || ["part", "letter", "gift", "return"].includes(main.tag) ? cast(world, main)[0] : person2;
     const name = actor?.name ?? "跑腿的小伙计";
     const [title, quote, setup, ending] = frame(world, main);
     const plain = main.kind === "行旅" || main.tag === "project";
-    const place = plain ? "" : pick2(settings[main.place] ?? ["鹭江两岸的人，隔着水也爱说上几句闲话。"], key);
+    const place2 = plain ? "" : pick2(settings[main.place] ?? ["鹭江两岸的人，隔着水也爱说上几句闲话。"], key);
     const air = plain ? "" : pick2(skies2[main.weather] ?? [""], `air/${key}`);
     const address = (sentence) => sentence.replaceAll("@", () => name);
     const before = echo(world, main, actor?.id);
-    const paragraphs = [quote, place + address(setup)];
+    const paragraphs = [quote, place2 + address(setup)];
     if (before) paragraphs.push(flashback(world, main, before, name));
     paragraphs.push(before && !main.text.startsWith("“") ? "到了今日，" + main.text : main.text);
     paragraphs.push(air + address(ending));
-    const heading2 = main.kind === "心愿" && person ? `${name} · ${title}` : title;
+    const heading2 = main.kind === "心愿" && person2 ? `${name} · ${title}` : title;
     return { title: heading2, paragraphs, events: before ? [main, before] : [main] };
   }
   function chapter(world, day = world.day, focusId = null) {
-    const person = focusId ? byId2(world.people, focusId) : null;
+    const person2 = focusId ? byId2(world.people, focusId) : null;
     const daily = issue(world, day);
     let candidates = daily;
-    if (person && daily.length) {
+    if (person2 && daily.length) {
       const recent = world.events.filter((e) => e.day <= day && day - e.day <= 7 && e.actors.includes(focusId));
       const lastDay = Math.max(...recent.map((e) => e.day));
       candidates = recent.filter((e) => e.day === lastDay);
     }
-    const [main] = person ? ranked(world, candidates) : candidates;
-    if (!main || focusId && !person) {
-      const message = person && daily.length ? `这几日未见${person.name}的消息。可翻阅当天的山中见闻。` : "这页没有留下故事，请换个日子或人物。";
+    const [main] = person2 ? ranked(world, candidates) : candidates;
+    if (!main || focusId && !person2) {
+      const message = person2 && daily.length ? `这几日未见${person2.name}的消息。可翻阅当天的山中见闻。` : "这页没有留下故事，请换个日子或人物。";
       return { title: "暂缺一页", paragraphs: [message], events: [] };
     }
     const firstRun = main.day === 1 && (main.actors.includes("shi") && main.actors.includes("pei") && main.text.includes("六文脚钱") || main.actors[0] === "zhi" && main.text.includes("十二条围裙") || main.actors[0] === "shen" && main.text.includes("一道青线"));
-    const result = firstRun ? opening(main) : main.tag === "bell" ? bellChapter(world, main) : retell(world, main, person ?? cast(world, main)[0]);
+    let result;
+    if (firstRun) result = opening(main);
+    else if (main.tag === "bell") result = bellChapter(world, main);
+    else if (main.tag === "plan" && main.arc) result = undertaking(world, main, day);
+    else if (main.tag === "echo" && main.origin) result = oldKindness(world, main);
+    else result = retell(world, main, person2 ?? cast(world, main)[0]);
     if (main.day !== day) result.title = `旧事 · ${result.title}`;
     return result;
   }
@@ -3308,15 +4230,23 @@ details{margin-top:11px}
   var heading = (e) => `<em class="kind ${mood(e.kind)}">${e.kind}</em>${e.player ? '<em class="kind rust">亲历</em>' : ""}`;
   var finalNotice = () => "<p>百年卷终。仍可翻阅旧闻、导出存档，或重返旧日继续游历。</p>" + btn("save", "存档与新世界", "primary");
   function nav() {
-    const tabs = [["map", "山河图"], ["people", "众生录"], ["faction", "势力志"], ["news", "万妖山日报"], ["book", "话本阁"]];
+    const tabs = [
+      ["map", "山河图"],
+      ["people", "众生录"],
+      ["fate", "命书"],
+      ["faction", "势力志"],
+      ["news", '<span class="long-tab">万妖山</span>日报'],
+      ["book", '话本<span class="long-tab">阁</span>'],
+      ["fork", '<span class="long-tab">平行</span>推演']
+    ];
     return `<div class="brand"><span>万妖山</span><i>鹭江</i></div>
-  <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + name, id === "map" ? "on" : ""))}</nav>
+  <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + "<span>" + name + "</span>", id === "map" ? "on" : "", id === "fork" ? 'aria-label="平行推演"' : ""))}</nav>
   <div class="tools">${tool("save", "save", "存档与新世界")}${tool("help", "help", "游玩指南")}${document.fullscreenEnabled ? tool("full", "expand", "切换全屏") : ""}</div>`;
   }
   function drawMap(game2) {
     const { w, role } = game2;
     const p = get(w.people, role || "pei");
-    const done = w.day >= LIMIT;
+    const done2 = w.day >= LIMIT;
     const { date, season: season2, year } = dateOf(w.day);
     const sky = /雨|雪/.test(w.weather) ? "rain" : /晴|酷暑/.test(w.weather) ? "sun" : "cloud";
     $("#map").dataset.weather = w.weather;
@@ -3335,24 +4265,24 @@ details{margin-top:11px}
     <span>${icon(sky)}${w.weather}<i></i>${icon("wave")}水位 ${w.water}</span></div></div>
     <div class="zoom">${tool("in", "plus", "放大地图")}${tool("out", "minus", "缩小地图")}${tool("reset", "compass", "地图归位")}</div>
     <div class="avatar-dock">${btn("person:" + p.id, face(p), "portrait", `aria-label="查看${p.name}"`)}
-    ${btn(done ? "person:" + p.id : role ? "act:" + role : "play:pei", `<span><small>${role ? p.name + " · " + region(w, p.place) : "旁观模式"}</small><strong>${done ? "人物小传" : role ? "今日行动" : "扮演裴野"}${icon("right")}</strong></span>`, "enter")}
+    ${btn(done2 ? "person:" + p.id : role ? "act:" + role : "play:pei", `<span><small>${role ? p.name + " · " + region(w, p.place) : "旁观模式"}</small><strong>${done2 ? "人物小传" : role ? "今日行动" : "扮演裴野"}${icon("right")}</strong></span>`, "enter")}
     ${role ? tool("leave", "eye", "回到旁观模式") : ""}</div>
     ${btn("bell", `<span>${icon("bell")}</span><b>${w.bell?.ending ? "铃声余韵" : w.bell ? "再听铜铃" : "听见铜铃"}</b>`, "bell")}`;
   }
   function timeline(w, events, today = false) {
     return join(events, (e) => {
       const lead = get(w.people, e.actors[0]);
-      const place = region(w, e.place);
-      const note = today ? place : `第${e.day}日 · ${place}`;
+      const place2 = region(w, e.place);
+      const note = today ? place2 : `第${e.day}日 · ${place2}`;
       return `<div class="event">
-      ${btn(lead ? "person:" + lead.id : "place:" + e.place, face(lead), "portrait", `aria-label="查看${lead?.name ?? place}"`)}
+      ${btn(lead ? "person:" + lead.id : "place:" + e.place, face(lead), "portrait", `aria-label="查看${lead?.name ?? place2}"`)}
       ${btn("event:" + e.id, `<span class="meta">${heading(e)}<small>${note}</small></span><strong>${e.title}</strong><span class="excerpt">${e.text}</span>`, "excerpt-link")}
     </div>`;
     });
   }
   function drawFeed(game2, filter2) {
     const { w, stars } = game2;
-    const events = sorted(w.events.filter((e) => filter2 === "day" ? e.day === w.day : filter2 === "stars" ? e.actors.some((id) => stars.includes(id)) : e.player));
+    const events = sorted(w.events.filter((e) => filter2 === "day" ? e.day === w.day : filter2 === "stars" ? e.actors.some((id) => stars.includes(id)) || stars.includes(e.recipient) : e.player));
     $("#feed").innerHTML = `<div class="feed-title"><h2>${icon("quill")}江湖见闻</h2>${btn("news", "读日报" + icon("right"), "link")}</div>
   <div class="tabs">${join([["day", "今日"], ["stars", "关注"], ["mine", "亲历"]], ([id, name]) => btn("filter:" + id, name + (filter2 === id ? " " + events.length : ""), filter2 === id ? "on" : "", 'aria-pressed="' + (filter2 === id) + '"'))}</div>
   <div class="scroll stream">${filter2 === "day" ? "" : '<small class="range">近 45 日</small>'}
@@ -3398,10 +4328,13 @@ details{margin-top:11px}
     <div class="row">${link("place:" + p.place, icon("pin") + region(w, p.place))}${link("faction:" + p.faction, get(w.factions, p.faction).name)}<small>${p.coins} 文</small></div></div></div>
     <p>${p.bio}</p>
     <div class="row actions">${w.day >= LIMIT ? "" : btn((role === p.id ? "act:" : "play:") + p.id, role === p.id ? "今日行动" : "扮演" + p.name, "primary")}
+    ${w.rules === 3 ? btn("fate:" + p.id, icon("fate") + "翻命书", "soft") : ""}
     ${btn("book:" + w.day + ":" + p.id, "读人物话本", "soft")}${role === p.id ? link("leave", "回到旁观") : ""}</div>
+    ${w.rules === 3 ? `<div class="life-lead">${link("fate:" + p.id, (p.plan.stage === 3 ? "最近一桩事" : "眼下打算") + " · " + p.plan.label + icon("right"))}
+    ${link("fork:" + p.id, icon("fork") + "平行推演")}</div>` : link("fork:" + p.id, "平行推演")}
     <div class="wish">${section("心愿", `<small>${p.wishes ? "已获资助 " + p.wishes + " 回 · " : ""}进度 ${Math.min(100, p.progress)}%</small>`)}
     ${p.goal}${meter(p.progress)}
-    ${w.rules === 2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn ?? 0} 文买粮。
+    ${w.rules >= 2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn ?? 0} 文买粮。
       ${w.day > 1 ? "当日存入 " + p.lastInvestment + " 文，生活开支 " + p.outlay + " 文，饭钱另计。" : ""}</small>` : ""}
     <details><summary>藏在心里的事</summary>${p.secret}。</details></div>
     ${section("交情", "<small>从疏远到亲近，范围为 −100 到 100</small>")}
@@ -3431,13 +4364,13 @@ details{margin-top:11px}
     <div class="houses">${join(rows, (org) => btn(
       "faction:" + org.id,
       `<div class="house-title">${icon("faction")}${org.name}${icon("right")}</div><p>${org.desc}</p>
-      <small>公账 ${org.coins} 文　声势 ${org.power}${w.rules === 2 ? "<br>替其他势力赈济 " + (org.relief ?? 0) + " 次" : ""}</small>${meter(org.power)}`,
+      <small>公账 ${org.coins} 文　声势 ${org.power}${w.rules >= 2 ? "<br>替其他势力赈济 " + (org.relief ?? 0) + " 次" : ""}</small>${meter(org.power)}`,
       "house"
     ))}</div>`;
     const f = get(w.factions, id);
     const list = w.people.filter((p) => p.faction === id);
     return `<p>${f.desc}</p><div class="metrics">${badge("声势", f.power)}${badge("公账", f.coins + " 文")}${badge("成员", list.length + " 位")}</div>
-    ${w.rules === 2 ? '<small class="ledger">迄今替其他势力赈济 ' + (f.relief ?? 0) + " 次。</small>" : ""}
+    ${w.rules >= 2 ? '<small class="ledger">迄今替其他势力赈济 ' + (f.relief ?? 0) + " 次。</small>" : ""}
     ${section("同道")}<div class="roster">${roster(w, list)}</div>
     ${section("成员近闻")}${timeline(w, sorted(w.events.filter((e) => e.actors.some((a) => list.some((p) => p.id === a)))).slice(0, 5))}`;
   }
@@ -3456,6 +4389,10 @@ details{margin-top:11px}
     }
     return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link("place:" + e.place, region(w, e.place))}</div>
     <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>${result}
+    ${e.arc ? `<div class="life-lead">${link("fate:" + e.actors[0] + ":plans~0", icon("fate") + e.arc.label + " · " + ["", "起意", "转折", "收尾"][e.arc.stage])}
+      <small>${e.arc.reason}</small></div>` : ""}
+    ${e.origin ? `<div class="life-lead">${link("news:" + e.origin.day, "翻到第 " + e.origin.day + " 日 · " + (e.origin.tag === "gift" ? "那笔接济" : "当年的旧约"))}
+      ${link("fate:" + e.actors[0] + ":memory~0", "查看命书")}</div>` : ""}
     <div class="row">${join(e.actors, (id) => personLink(get(w.people, id)))}</div>
     <div class="row actions">${btn("news:" + e.day, "翻阅当日日报", "soft")}${btn("book:" + e.day + ":" + (e.actors[0] || ""), "读当日话本", "soft")}</div>`;
   }
@@ -3480,7 +4417,7 @@ details{margin-top:11px}
     const record2 = game2.years[number - 1];
     const end = game2.years.length;
     const remaining = LIMIT - game2.w.day;
-    const periods = [...new Set([30, 90, 360].map((n) => Math.min(n, remaining)))];
+    const periods2 = [...new Set([30, 90, 360].map((n) => Math.min(n, remaining)))];
     return `<div class="issue year-line">
     ${btn("year:" + (number - 1), icon("back"), "tool", 'aria-label="上一年" ' + (number === 1 ? "disabled" : ""))}
     <h2>第 ${number} 年</h2>
@@ -3495,7 +4432,7 @@ details{margin-top:11px}
        <span><i style="left:${low}%;width:${high - low}%"></i></span></span>
        <span class="month-event">${e.title}</span>${icon("right")}`, "month")
     )}</div>
-    ${remaining ? section("推演山河") + "<p><small>从第 " + game2.w.day + ' 日继续旁观，人物自行生活。当前世界会随之推进。</small></p><div class="row">' + join(periods, (n) => btn("skip:" + n, "推演 " + n + " 日", "soft")) + "</div>" : finalNotice()}`;
+    ${remaining ? section("推演山河") + "<p><small>从第 " + game2.w.day + ' 日继续旁观，人物自行生活。当前世界会随之推进。</small></p><div class="row">' + join(periods2, (n) => btn("skip:" + n, "推演 " + n + " 日", "soft")) + "</div>" : finalNotice()}`;
   }
   function reading(w, lastDay, mode, day, focus = "") {
     const prev = day > 1, next = day < lastDay;
@@ -3530,6 +4467,452 @@ details{margin-top:11px}
     }
     const story = chapter(w, day, focus);
     return [story.title, printDate(day), ...story.paragraphs, "取材记录", ...story.events.map((e) => "第" + e.day + "日　" + e.title)].join("\n\n");
+  }
+
+  // src/fork.js
+  var watch = { id: "watch", label: "旁观一日", detail: "不替他人做决定，让所有人照常生活。" };
+  var find2 = (items, id) => items.find((item) => item.id === id);
+  var actions = (w, id) => [watch, ...choices(w, id)];
+  var periods = (day) => [...new Set([30, 90, 360].map((n) => Math.min(n, LIMIT - day)))];
+  function copySession({ checkpoints, recent, ...data }) {
+    return { ...structuredClone(data), checkpoints: new Map(checkpoints) };
+  }
+  function forkBase(game2, day = game2.w.day) {
+    if (!Number.isInteger(day) || day < 1 || day > game2.w.day) throw new RangeError("请选择已经历的日期。");
+    if (day === game2.w.day) return copySession(game2);
+    const prior = rewind(game2, day);
+    if (prior.lives && day >= 720) prior.lives = structuredClone(prior.lives);
+    return prior;
+  }
+  function snapshot(w, personId, origin) {
+    const p = find2(w.people, personId);
+    const loc = find2(w.places, origin);
+    return {
+      day: w.day,
+      name: p.name,
+      place: p.place,
+      coins: p.coins,
+      invested: p.invested ?? 0,
+      wishes: p.wishes,
+      progress: p.progress,
+      plan: p.plan?.label ?? "",
+      outcome: p.plan?.outcome ?? "",
+      ally: p.ally,
+      partner: p.partner,
+      relations: { ...p.relations },
+      food: w.places.reduce((n, place2) => n + place2.food, 0),
+      hungry: w.people.filter((person2) => person2.hunger > 0).length,
+      pairs: w.people.filter((person2) => person2.partner).length / 2,
+      prosperity: loc.prosperity,
+      levee: loc.levee,
+      localFood: loc.food,
+      power: find2(w.factions, p.faction).power
+    };
+  }
+  function simulate(game2, personId, action, days, origin) {
+    const { w } = game2;
+    const events = [], river = [];
+    let first2;
+    game2.role = action.id === watch.id ? "" : personId;
+    for (let i = 0; i < days; i++) {
+      if (!i && game2.role) step(game2, personId, action.id);
+      else step(game2);
+      if (!i) first2 = snapshot(w, personId, origin);
+      let start2 = w.events.length;
+      while (start2 && w.events[start2 - 1].day === w.day) start2--;
+      events.push(...w.events.slice(start2));
+      river.push({ day: w.day, weather: w.weather, water: w.water });
+    }
+    return { game: game2, action, first: first2, final: snapshot(w, personId, origin), events, river };
+  }
+  var factKey = (e) => JSON.stringify([e.day, e.place, e.actors, e.recipient, e.kind, e.title, e.text]);
+  function splitEvents(a, b) {
+    const unmatched = /* @__PURE__ */ new Map();
+    for (const e of b) {
+      const key = factKey(e);
+      unmatched.set(key, (unmatched.get(key) ?? 0) + 1);
+    }
+    const common = [], only = [];
+    for (const e of a) {
+      const key = factKey(e);
+      if (unmatched.get(key)) {
+        common.push(e);
+        unmatched.set(key, unmatched.get(key) - 1);
+      } else only.push(e);
+    }
+    return { common, only };
+  }
+  function follow(events, personId) {
+    const chain = [];
+    let event = events.find((e) => e.actors.includes(personId));
+    let via = personId;
+    while (event && chain.length < 3) {
+      chain.push({ via, event });
+      const people = event.actors.filter((id) => id !== via).concat(via);
+      const next = events.filter((e) => e.day > event.day && people.some((id) => e.actors.includes(id)) && !chain.some((item) => e.title === item.event.title));
+      const link2 = next.find((e) => e.arc?.previous === event.id || e.origin?.id === event.id);
+      event = link2 || next.find((e) => e.actors.includes(people[0]) && ["plan", "echo", "return", "pact", "part"].includes(e.tag)) || next.find((e) => e.actors.includes(people[0])) || next[0];
+      if (event) via = people.find((id) => event.actors.includes(id));
+    }
+    return chain;
+  }
+  function compareForks(game2, {
+    day = game2.w.day,
+    personId = game2.role || "pei",
+    left = "work",
+    right = "watch",
+    days = 30
+  } = {}) {
+    if (!Number.isInteger(days) || days < 1 || days > 360 || day >= LIMIT) throw new RangeError("推演须在终卷前开始，时长为 1 至 360 日。");
+    const start2 = forkBase(game2, day);
+    const p = find2(start2.w.people, personId);
+    if (!p) throw new RangeError("找不到这位居民。");
+    const options2 = actions(start2.w, personId);
+    if (left === right || !find2(options2, left) || !find2(options2, right)) throw new RangeError("请选两种当时可做的不同决定。");
+    const span = Math.min(days, LIMIT - day);
+    const base = snapshot(start2.w, personId, p.place);
+    const copy = copySession(start2);
+    const a = simulate(start2, personId, find2(options2, left), span, base.place);
+    const b = simulate(copy, personId, find2(options2, right), span, base.place);
+    const pair = splitEvents(a.events, b.events);
+    a.only = pair.only;
+    b.only = splitEvents(b.events, a.events).only;
+    for (const branch of [a, b]) branch.chain = follow(branch.only, personId);
+    const sameRiver = a.river.filter((r, i) => r.weather === b.river[i].weather && r.water === b.river[i].water).length;
+    return {
+      day,
+      end: day + span,
+      days: span,
+      personId,
+      base,
+      left: a,
+      right: b,
+      common: { events: pair.common, sameRiver }
+    };
+  }
+  var escape = (text) => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  var button = (cmd, label, primary = false, disabled = false) => `<button type="button" class="${primary ? "primary" : "soft"}" data-do="forkdo:${cmd}" ${disabled ? "disabled" : ""}>${label}</button>`;
+  var field = (id, label, entries2, selected) => `<label>${label}<select id="fork-${id}">${entries2.map(([v, name]) => `<option value="${escape(v)}" ${v === selected ? "selected" : ""}>${escape(name)}</option>`).join("")}</select></label>`;
+  function initial(game2, page2) {
+    const day = game2.w.day === LIMIT ? LIMIT - 30 : game2.w.day;
+    const personId = find2(game2.w.people, page2.arg)?.id || game2.role || "pei";
+    return { day, personId, left: "work", right: "watch", days: periods(day)[0] };
+  }
+  function worldAt(game2, state) {
+    if (state.day === game2.w.day) return game2.w;
+    if (state.past?.day !== state.day) state.past = forkBase(game2, state.day).w;
+    return state.past;
+  }
+  function form(game2, state) {
+    const { day, personId, left, right, days } = state;
+    const w = worldAt(game2, state);
+    const p = find2(w.people, personId);
+    const menu2 = actions(w, personId);
+    const dates = [];
+    for (let d = Math.min(game2.w.day, LIMIT - 1); d >= Math.max(1, game2.w.day - 90); d--) {
+      const ago2 = game2.w.day - d;
+      dates.push([d, "第 " + d + " 日 · " + (ago2 ? ago2 + " 日前" : "今日")]);
+    }
+    const side = (id, title, value) => `<div>
+    ${field(id, title, menu2.map((a) => [a.id, a.label]), value)}
+    <p>${escape(find2(menu2, value).detail)}</p></div>`;
+    const roster2 = w.people.map((person2) => [person2.id, person2.name + " · " + person2.role]);
+    return `<p class="fork-intro">从同一天出发，看看一个决定会把日子带向哪儿。</p>
+    <div class="fork-inputs">
+      ${field("day", "从哪一天出发", dates, day)}
+      ${field("person", "看谁的际遇", roster2, personId)}
+      ${field("days", "往后推演", periods(day).map((n) => [n, n + " 日"]), days)}
+    </div>
+    <p class="fork-context">${escape(p.name)}在${escape(find2(w.places, p.place).name)}，手头有 ${p.coins} 文。眼下想${escape(p.plan?.outcome === "open" ? p.plan.label : p.goal)}。</p>
+    <div class="fork-columns">${side("left", "甲卷 · 明日的决定", left)}${side("right", "乙卷 · 明日的决定", right)}</div>
+    <div class="fork-run">${button("run", "推演至第 " + (day + days) + " 日", true, left === right)}
+      <small role="status">${left === right ? "两卷的决定相同，请换一项。" : "只在头一天做决定，此后各自旁观。试演期间，原卷停在第 " + game2.w.day + " 日。"}</small>
+    </div>`;
+  }
+  var change2 = (n) => (n > 0 ? "+" : "") + n;
+  function table(result) {
+    const { base, left, right, personId } = result;
+    const w = left.game.w;
+    const origin = find2(w.places, base.place).name;
+    const name = (id) => escape(find2(w.people, id)?.name || "无");
+    const head = (label, branch) => `<th scope="col">${label}卷<small>${escape(branch.action.label)}</small></th>`;
+    function row(label, start2, a, b, delta = false) {
+      const cell = (value) => `<td>${escape(value)}${delta && value !== start2 ? "<small>" + change2(value - start2) + "</small>" : ""}</td>`;
+      return `<tr><th scope="row">${escape(label)}<small>原为 ${escape(start2)}</small></th>${cell(a)}${cell(b)}</tr>`;
+    }
+    const line = (label, key, delta = false) => row(label, base[key], left.final[key], right.final[key], delta);
+    const place2 = (data) => find2(w.places, data.place).name;
+    const relations = w.people.filter((p) => p.id !== personId).map((p) => {
+      const values = [base, left.final, right.final].map((s) => s.relations[p.id] ?? 0);
+      return { name: p.name, values, gap: Math.abs(values[1] - values[2]) };
+    }).sort((a, b) => b.gap - a.gap);
+    const tie = relations[0];
+    const plan = (s) => s.plan ? s.plan + ({ done: "（办成）", lost: "（未成）", open: "（筹办中）" }[s.outcome] || "") : "未定";
+    return `<table><thead><tr><th scope="col">第 ${result.end} 日</th>${head("甲", left)}${head("乙", right)}</tr></thead>
+    <tbody>${row("首日现钱 · 文", base.coins, left.first.coins, right.first.coins, true)}
+    ${line("期末现钱 · 文", "coins", true)}
+    ${w.rules >= 2 ? line("心愿积蓄 · 文", "invested", true) : ""}
+    ${row("所在之处", place2(base), place2(left.final), place2(right.final))}
+    ${line("心愿获资助 · 回", "wishes", true)}
+    ${base.plan || left.final.plan || right.final.plan ? row("手头的事", plan(base), plan(left.final), plan(right.final)) : ""}
+    ${tie.gap ? row("与" + tie.name + "的交情", ...tie.values, true) : ""}
+    ${base.ally || left.final.ally || right.final.ally ? row("合伙人", name(base.ally), name(left.final.ally), name(right.final.ally)) : ""}
+    ${base.partner || left.final.partner || right.final.partner ? row("伴侣", name(base.partner), name(left.final.partner), name(right.final.partner)) : ""}
+    ${line(origin + "存粮 · 份", "localFood", true)}
+    ${line(origin + "繁荣", "prosperity", true)}
+    ${line("七地存粮 · 份", "food", true)}
+    ${line("挨饿人数", "hungry", true)}
+    ${line("结缘伴侣 · 对", "pairs", true)}
+    </tbody></table>`;
+  }
+  function thread(branch, label) {
+    const { game: { w }, chain, only } = branch;
+    const chosen = new Set(chain.map((item) => item.event));
+    const extra = only.filter((e) => !chosen.has(e)).sort((a, b) => b.weight - a.weight)[0];
+    const fact = (e, caption) => `<details>
+    <summary><small>第 ${e.day} 日 · ${escape(caption)}</small>${escape(e.title)}</summary>
+    <p>${escape(e.text)}</p></details>`;
+    return `<div><b>${label}卷独有 ${only.length} 则</b>
+    ${chain.map(({ event, via }) => fact(event, find2(w.people, via).name)).join("")}
+    ${extra ? fact(extra, find2(w.places, extra.place).name + "见闻") : ""}
+    ${only.length ? "" : "<p>本卷所记，另一卷都有。</p>"}</div>`;
+  }
+  function outcome(r) {
+    const shared = r.common.events;
+    const example = shared.find((e) => e.actors.includes(r.personId)) || shared[0];
+    return `<p class="fork-intro">${escape(r.base.name)}的两条路 · 第 ${r.day} 日起，推演 ${r.days} 日</p>
+    <small>数字下方的加减值与起点相比。交情取两卷相差最多的一人。后续境遇还受天气和偶遇影响，一次试演无法断定因果。</small>
+    ${table(r)}
+    <h3>两卷相合处</h3>
+    <p>有 ${r.common.sameRiver} 天的天气与水位相同。两卷共有 ${shared.length} 则同日、同地、同人且记述相同的见闻。${example ? "如第 " + example.day + " 日的《" + escape(example.title) + "》。" : ""}</p>
+    <h3>各自的后话</h3>
+    <small>各取本卷独有的见闻，沿同场人物往后找。点标题可读原文。</small>
+    <div class="fork-columns fork-stories">${thread(r.left, "甲")}${thread(r.right, "乙")}</div>
+    <p class="fork-warning">选定后从第 ${r.end} 日接续。原卷将存为上一卷，替换旧备份。关闭窗口可保留现状。</p>
+    <div class="fork-pick">${button("left", "接续甲卷", true)}${button("right", "接续乙卷", true)}${button("again", "重选条件")}</div>`;
+  }
+  function forkView(game2, page2) {
+    const state = page2.fork ??= initial(game2, page2);
+    return '<div class="fork">' + (state.result ? outcome(state.result) : form(game2, state)) + "</div>";
+  }
+  async function forkAction(game2, page2, arg) {
+    const state = page2.fork;
+    if (!state || state.busy) return;
+    if (arg === "again") {
+      state.result = null;
+      page2.scroll = 0;
+      return;
+    }
+    if (arg === "left" || arg === "right") {
+      if (!state.result) throw new Error("请先推演两卷。");
+      return state.result[arg].game;
+    }
+    if (state.result || arg !== "options" && arg !== "run") throw new Error("请先重选条件。");
+    const read2 = (id) => document.getElementById("fork-" + id).value;
+    const active = document.activeElement.id;
+    const day = Number(read2("day"));
+    const personId = read2("person");
+    const days = Number(read2("days"));
+    if (day < game2.w.day - 90 || day >= LIMIT || !find2(game2.w.people, personId)) throw new Error("起点已过期，请重选。");
+    const spans = periods(day);
+    Object.assign(state, { day, personId, days: spans.find((n) => n >= days) ?? spans.at(-1) });
+    const menu2 = actions(worldAt(game2, state), personId);
+    state.left = find2(menu2, read2("left"))?.id ?? "work";
+    state.right = find2(menu2, read2("right"))?.id ?? "watch";
+    if (arg === "options") {
+      page2.scroll = document.querySelector(".inside").scrollTop;
+      requestAnimationFrame(() => document.getElementById(active)?.focus({ preventScroll: true }));
+      return;
+    }
+    state.busy = true;
+    const run2 = document.querySelector(".fork-run button");
+    const label = run2.textContent;
+    run2.textContent = "两卷推演中…";
+    run2.disabled = true;
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 32));
+      if (!run2.isConnected) return;
+      state.result = compareForks(game2, state);
+      page2.scroll = 0;
+    } finally {
+      state.busy = false;
+      run2.textContent = label;
+      run2.disabled = false;
+    }
+  }
+
+  // src/fate.js
+  var pageSize = 4;
+  var titles = { all: "往事", plans: "筹划", memory: "恩怨", mine: "亲历" };
+  var stageLabel = ["待启程", "筹办", "转折", "收尾"];
+  var debtTags = /* @__PURE__ */ new Set(["gift", "breach", "return", "echo"]);
+  var join2 = (items, render) => items.map(render).join("");
+  var diary = (id, focus = "all~0") => "fate:" + id + ":" + focus;
+  var month = (day) => {
+    const { year, date } = dateOf(day);
+    return year + date;
+  };
+  var read = (day, label) => btn("news:" + day, label, "link");
+  var place = (w, id) => w.places.find((loc) => loc.id === id)?.name ?? "鹭江";
+  var stateOf = (arc) => arc.outcome === "done" ? "办成" : arc.outcome === "lost" ? "未成" : stageLabel[arc.stage] ?? "筹办中";
+  function entries(log, id) {
+    const groups = [];
+    const projects3 = /* @__PURE__ */ new Map();
+    for (let i = log.length - 1; i >= 0; i--) {
+      const e = log[i];
+      const own = e.tag === "plan" && e.arc && e.actors[0] === id;
+      const group = own && projects3.get(e.arc.id);
+      if (group) {
+        group.events.unshift(e);
+      } else {
+        const entry = { events: [e], day: e.day, arc: own ? e.arc : null };
+        if (own) projects3.set(e.arc.id, entry);
+        groups.push(entry);
+      }
+    }
+    return groups;
+  }
+  function portrait(game2, p) {
+    const { w } = game2;
+    return `<header class="fate-cover">
+    ${btn("person:" + p.id, face(p), "fate-portrait", 'aria-label="查看' + p.name + '小传"')}
+    <div class="fate-title">
+      <h2>${p.name}<small>${place(w, p.place)} · ${p.role}</small></h2>
+      <p>“${p.goal}。”</p>
+    </div>
+    <div class="fate-actions">
+      <label>换人<select id="fate-person" aria-label="切换命书人物">
+        ${join2(w.people, (person2) => `<option value="${person2.id}" ${p.id === person2.id ? "selected" : ""}>${person2.name}</option>`)}
+      </select></label>
+      ${btn("fork:" + p.id, "平行推演" + icon("right"), "link")}
+    </div>
+  </header>`;
+  }
+  function current(w, p, groups) {
+    const a = p.plan;
+    if (!a) return `<section><h3>眼下</h3><p>${p.name}还在${place(w, p.place)}，先顾着手边的营生。那桩心愿，得等个合适的时机。</p></section>`;
+    const groupIndex = groups.findIndex((group) => group.arc?.id === a.id);
+    const trace = groupIndex === -1 ? "" : btn(diary(p.id, "plans~" + Math.floor(groupIndex / pageSize)), "看这桩事的来路" + icon("right"), "link");
+    return `<section class="fate-plan">
+    <h3>${a.stage === 3 ? "最近一桩事" : "眼下的打算"}</h3>
+    <strong>${a.label}</strong>
+    <ol class="fate-steps" aria-label="筹划进展，${stateOf(a)}">
+      ${join2([1, 2, 3], (stage) => `<li class="${stage <= a.stage ? "inked" : ""} ${stage === 3 && a.outcome === "lost" ? "lost" : ""}">
+        ${stage === 3 && a.stage === 3 ? stateOf(a) : stageLabel[stage]}</li>`)}
+    </ol>
+    ${a.reason ? `<p>${a.reason}</p>` : ""}${trace}
+    ${w.day < LIMIT ? `<div class="fate-next">
+      ${btn("follow:" + p.id, "推演 " + Math.min(360, LIMIT - w.day) + " 日再看", "soft")}
+      <small>将推进当前世界</small></div>` : ""}
+  </section>`;
+  }
+  function keeps(p, people) {
+    if (!p.keeps?.length) return "";
+    const rows = [...p.keeps].sort((a, b) => b.day - a.day);
+    const render = (k) => {
+      const other = people.get(k.from);
+      if (!other) return "";
+      const name = btn(diary(k.from), other.name, "link");
+      return `<li>
+      ${k.tag === "gift" ? "受过" + name + "的接济" : name + "曾经背约"}
+      <div>${read(k.day, "第 " + k.day + " 日")}
+        ${k.answered ? read(k.answered, "第 " + k.answered + " 日回音") : "<small>记在心里</small>"}
+      </div></li>`;
+    };
+    return `<section class="fate-keeps"><h3>还记着的人</h3><ul>${join2(rows.slice(0, 2), render)}</ul>
+    ${rows.length > 2 ? `<details><summary>另有 ${rows.length - 2} 桩</summary><ul>${join2(rows.slice(2), render)}</ul></details>` : ""}
+  </section>`;
+  }
+  function eventRow(w, people, p, e) {
+    const reader = e.actors.includes(p.id) ? p.id : e.actors[0];
+    const contacts = [.../* @__PURE__ */ new Set([...e.actors, e.recipient])].filter((id) => id !== p.id && people.has(id));
+    const reason = e.arc?.reason;
+    const tag = e.arc ? stateOf(e.arc) : e.tag === "echo" ? "旧事回音" : e.player ? "亲历" : e.kind;
+    const links = join2(contacts, (id) => btn(diary(id), people.get(id).name + "的命书", "link"));
+    return `<li class="fate-node">
+    <div class="fate-meta"><b>${tag}</b><small>第 ${e.day} 日 · ${month(e.day)} · ${place(w, e.place)}</small></div>
+    <h4>${e.title}</h4>
+    ${reason && !e.text.includes(reason) ? `<div class="fate-reason">${reason}</div>` : ""}
+    <p>${e.text}</p>
+    <div class="fate-sources">${read(e.day, icon("news") + "当日日报")}
+      ${reader ? btn("book:" + e.day + ":" + reader, icon("book") + (p.id === reader ? "当日话本" : people.get(reader).name + "话本"), "link") : ""}
+      ${e.origin ? read(e.origin.day, "翻回第 " + e.origin.day + " 日") : ""}${links}
+    </div>
+  </li>`;
+  }
+  function groupView(w, people, p, group) {
+    const { events, arc } = group;
+    const first2 = events[0];
+    const last = events.at(-1);
+    const span = first2 === last ? "" : `<small>第 ${first2.day} 至 ${last.day} 日</small>`;
+    return `<article class="fate-entry ${arc?.outcome === "lost" ? "unfinished" : ""}">
+    ${arc ? `<div class="fate-caption">${icon("quill")}<strong>${arc.label}</strong>${span}</div>` : ""}
+    <ol class="fate-chain">${join2(events, (e) => eventRow(w, people, p, e))}</ol>
+  </article>`;
+  }
+  function pagination(id, filter2, groups, index) {
+    const last = Math.ceil(groups.length / pageSize) - 1;
+    if (last < 1) return "";
+    const go = (target, text, cls = "link") => btn(
+      diary(id, filter2 + "~" + target),
+      text,
+      cls,
+      target < 0 || target > last ? "disabled" : ""
+    );
+    const years = /* @__PURE__ */ new Map();
+    for (let i = 0; i < groups.length; i++) {
+      const y2 = Math.ceil(groups[i].day / 360);
+      if (!years.has(y2)) years.set(y2, Math.floor(i / pageSize));
+    }
+    return `<div class="fate-jump">
+    <div>${go(index - 1, icon("back") + "晚近")}
+      <small>${index + 1} / ${last + 1}</small>
+      ${go(index + 1, "更早" + icon("right"))}
+    </div>
+    ${years.size > 1 ? `<details><summary>按年份翻阅</summary><div>${join2([...years], ([year, target]) => go(target, "第" + year + "年"))}</div></details>` : ""}
+  </div>`;
+  }
+  function fateView(game2, page2) {
+    const { w } = game2;
+    if (w.rules !== 3) return "<p>此卷没有命书。新开一局即可翻阅。</p>";
+    const people = new Map(w.people.map((p2) => [p2.id, p2]));
+    const p = people.get(page2.arg);
+    if (!p) return "<p>未找到此人，请到众生录中另选一位。</p>";
+    const [key, requested] = String(page2.focus || "").split("~");
+    const filter2 = Object.hasOwn(titles, key) ? key : "all";
+    const all = entries(game2.lives?.[p.id] ?? [], p.id);
+    const plans = all.filter((group) => group.arc);
+    const filters = {
+      all,
+      plans,
+      memory: all.filter((group) => debtTags.has(group.events[0].tag)),
+      mine: all.filter((group) => group.events.some((e) => e.player))
+    };
+    const groups = filters[filter2];
+    const index = Math.max(0, Math.min(Math.ceil(groups.length / pageSize) - 1, Math.floor(Number(requested) || 0)));
+    const pager = pagination(p.id, filter2, groups, index);
+    const rows = groups.slice(index * pageSize, (index + 1) * pageSize);
+    const recent = p.memories.at(-1);
+    const blank = filter2 !== "all" ? "<p>这个门类还没记下什么事。</p>" : recent ? `<p>还没有记入命书的大事。最近一次见到${p.name}，是在${place(w, recent.place)}。</p>
+      ${groupView(w, people, p, { events: [recent] })}` : `<p>${p.name}的这一页还空着。等江上过几日，再来看那桩心愿有了什么眉目。</p>`;
+    return `<div class="fate">
+    ${portrait(game2, p)}
+    <div class="fate-spread">
+      <div class="fate-notes">${current(w, p, plans)}${keeps(p, people)}</div>
+      <section class="fate-history">
+        <div class="fate-filters" role="group" aria-label="命书分类">
+          ${join2(Object.entries(titles), ([id, title]) => btn(diary(p.id, id + "~0"), title + `<span>${filters[id].length}</span>`, "", 'aria-pressed="' + (id === filter2) + '"'))}
+        </div>
+        ${pager}
+        ${join2(rows, (group) => groupView(w, people, p, group)) || blank}
+        ${(index + 1) * pageSize < groups.length ? btn(
+      diary(p.id, filter2 + "~" + (index + 1)),
+      "翻下一页" + icon("right"),
+      "link fate-more"
+    ) : ""}
+      </section>
+    </div>
+  </div>`;
   }
 
   // src/storage.js
@@ -3577,8 +4960,8 @@ details{margin-top:11px}
         return false;
       }
     }
-    function swap2(current, next) {
-      previous = pack(current);
+    function swap2(current2, next) {
+      previous = pack(current2);
       return save(next);
     }
     return shelf2;
@@ -3645,8 +5028,8 @@ details{margin-top:11px}
   }
   function focusButton(root, cmd) {
     if (!cmd) return;
-    const button = [...root.querySelectorAll("[data-do]")].find((el) => el.dataset.do === cmd);
-    if (button) button.focus({ preventScroll: true });
+    const button2 = [...root.querySelectorAll("[data-do]")].find((el) => el.dataset.do === cmd);
+    if (button2) button2.focus({ preventScroll: true });
   }
   function clock() {
     const panel = $("#clock");
@@ -3724,7 +5107,7 @@ details{margin-top:11px}
   function desk() {
     const { seed, day } = game.w;
     return `<h2>鹭江 · 第 ${day} 日</h2><p>种子 ${seed}　${game.actions.length} 次亲历</p>
-    <p><small>${game.w.rules === 2 ? "此卷使用 1.1 规则。" : "此卷沿用 1.0 规则，另开一卷使用 1.1 新规则。"}</small></p>
+    <p><small>${game.w.rules === 3 ? "此卷使用 2.0 规则。" : "此卷沿用 " + (game.w.rules === 2 ? "1.1" : "1.0") + " 规则。另开一卷即可体验命书与长久的人情。"}</small></p>
     <p>${shelf.issue || "每次选择和推演都会自动保存在此浏览器。换设备或移动页面前，请导出存档。"}</p>
     ${shelf.damaged ? btn("damaged", "下载受保护的旧档", "soft") : ""}
     <div class="row actions">${btn("export", "导出存档", "primary")}${btn("import", "导入存档", "soft")}
@@ -3733,17 +5116,22 @@ details{margin-top:11px}
     <div class="row"><input type="number" id="seed" min="0" max="4294967295" placeholder="留空则随机" aria-label="新世界种子">${btn("new", "开启新世界", "soft")}</div>
     ${shelf.prior() ? "<p>" + btn("prior", "与上一卷互换", "link") + "</p>" : ""}
     <h3>重返旧日</h3><p>从指定日期继续，原来的进度会留在上一卷。</p>
+    <p>${btn("fork", "先看看另一条路 · 平行推演", "link")}</p>
     <div class="row"><input id="rewind" type="number" value="${Math.max(1, day - 1)}" min="1" max="${day}" aria-label="重返日期">${btn("rewind", "回到这一天", "soft")}</div>`;
   }
   function guide() {
     return `<h2>在白龙渡上岸</h2>
     <p>旧祠下有一排木桩。裴野想攒三十两银子，买下一块不用求人的系船地。今早，他先倒贴了六文钱。</p>
     <div class="row actions">${btn("bell", game.w.bell ? "再听铜铃" : "听见铜铃", "primary")}${btn("people", "找个人物", "soft")}${btn("year", "翻阅年鉴", "soft")}</div>
+    <h3>一件小事，后来怎样了</h3>
+    ${game.lives ? `<p>在年鉴里推演一年，再翻命书。每个人都有自己的打算。捎去八文钱，受助人也许在一年后还记着。若曾经散伙，重逢时也可能有人不肯再签约。</p>` : "<p>此卷保留旧版规则。在存档匣另开一卷，便可查阅百人命书。</p>"}
+    <p>平行推演从同一日出发，替一个人作两种选择。你可以先旁观后果，再决定是否接续其中一卷。</p>
+    <div class="row actions">${game.lives ? btn("fate", "翻命书", "soft") : ""}${btn("fork", "平行推演", "soft")}</div>
     <h3>从一声铃响开始</h3><p>点地图右下角的铜铃，陪裴野听一桩心愿。每次选择花一天，退出后仍可接着走。</p>
     <h3>认路，认人</h3><p>地名旁的数字是当地人数，红色标出裴野或你扮演的人所在之处。点地名看居民与米价，滚轮或加减号缩放，拖动画面游览。点头像看交情、记忆和心愿，关注后在见闻里追踪。</p>
     <h3>让日子往前走</h3><p>点下一日或按空格推演，播放键可连续旁观。翻开详情或切到后台会暂停。每月三十日，四季共三百六十日，一卷最长一百年。</p>
     <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。搜到唯一人选后，按回车查看小传。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
-    ${game.w.rules === 2 ? "<p>月底留出十顿饭钱，余钱的五分之一存进心愿积蓄。若还饿着，次日可取回积蓄补饭钱。人物小传里能查收支，势力志里能看各家替外人赈济的次数。</p><p>结缘后若起了嫌隙，两人可能写信解开误会，也可能分开。</p>" : ""}
+    ${game.w.rules >= 2 ? "<p>月底留出十顿饭钱，余钱的五分之一存进心愿积蓄。若还饿着，次日可取回积蓄补饭钱。人物小传里能查收支，势力志里能看各家替外人赈济的次数。</p><p>结缘后若起了嫌隙，两人可能写信解开误会，也可能分开。</p>" : ""}
     <h3>翻旧报，读话本</h3><p>点第几日打开年鉴，可整年推演，查看每月水位和大事。日报记录推演事实，话本据此演绎。可按日期查阅和下载。进度自动存在本机，存档页可重返旧日。按 Esc 收起窗口。</p>
     <p><small>在日报、话本或年鉴里，按左右方向键翻页。本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`;
   }
@@ -3755,11 +5143,11 @@ details{margin-top:11px}
   }
   function openPanel(type, arg = "", focus = "", replace = false, receipt = null) {
     pause();
-    const current = top();
-    if (current) {
-      current.scroll = $(".inside").scrollTop;
-      current.returnTo = document.activeElement.dataset.do;
-      if (current.type === "people") current.query = $("#query").value;
+    const current2 = top();
+    if (current2) {
+      current2.scroll = $(".inside").scrollTop;
+      current2.returnTo = document.activeElement.dataset.do;
+      if (current2.type === "people") current2.query = $("#query").value;
     }
     if (replace) stack.pop();
     if (stack.length >= 40) stack.shift();
@@ -3772,7 +5160,15 @@ details{margin-top:11px}
     const { type, arg, focus } = page2;
     const { w } = game;
     let title, body, wide = false;
-    if (type === "people") {
+    if (type === "fate") {
+      title = "人物命书";
+      wide = !!game.lives;
+      body = game.lives ? fateView(game, page2) : "<p>旧卷仍按原来的规则继续。新开一卷后，可以追踪每个人的打算、转折和结局。</p>" + btn("save", "存档与新世界", "primary");
+    } else if (type === "fork") {
+      title = "平行推演";
+      wide = true;
+      body = forkView(game, page2);
+    } else if (type === "people") {
       title = "众生录";
       wide = true;
       body = peopleView(game, page2.group || "all");
@@ -3858,6 +5254,18 @@ details{margin-top:11px}
     }
     return value;
   }
+  async function handleFork(arg) {
+    const page2 = top();
+    if (page2?.type !== "fork" || page2.fork?.busy) return;
+    try {
+      const branch = await forkAction(game, page2, arg);
+      if (page2 !== top()) return;
+      if (branch) swap(branch);
+      else renderPanel();
+    } catch (err) {
+      if (page2 === top()) toast(err.message);
+    }
+  }
   function click(command) {
     const [cmd, arg, focus] = command.split(":");
     const { w } = game;
@@ -3868,6 +5276,23 @@ details{margin-top:11px}
       case "back":
         stack.pop();
         renderPanel();
+        break;
+      case "fate":
+        openPanel("fate", arg || game.role || "pei", focus, top()?.type === "fate");
+        break;
+      case "follow": {
+        if (top()?.type !== "fate" || top().arg !== arg || w.day >= LIMIT) break;
+        closeModal();
+        filter = "day";
+        progress(Math.min(360, LIMIT - w.day));
+        openPanel("fate", arg, "plans~0");
+        break;
+      }
+      case "fork":
+        openPanel("fork", arg || game.role || "pei");
+        break;
+      case "forkdo":
+        void handleFork(arg);
         break;
       case "map":
       case "reset":
@@ -3991,7 +5416,7 @@ details{margin-top:11px}
         break;
       case "rewind": {
         const day = chosenDay("#rewind");
-        if (day) swap(restore(pack(game), day));
+        if (day) swap(rewind(game, day));
         break;
       }
       case "full":
@@ -4030,6 +5455,8 @@ details{margin-top:11px}
   });
   dlg.addEventListener("change", async (e) => {
     const el = e.target;
+    if (el.id === "fate-person") click("fate:" + el.value);
+    if (el.id.startsWith("fork-")) await handleFork("options");
     if (el.id === "group") listPeople();
     if (el.id === "focus") openPanel("book", top().day, el.value, true);
     if (el.id === "load" && el.files[0]) {
@@ -4060,10 +5487,10 @@ details{margin-top:11px}
     }
     if (dlg.open && !e.target.matches("input,select,textarea") && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
       const arrows = dlg.querySelectorAll(".issue .tool");
-      const button = arrows[e.key === "ArrowLeft" ? 0 : 1];
-      if (button) {
+      const button2 = arrows[e.key === "ArrowLeft" ? 0 : 1];
+      if (button2) {
         e.preventDefault();
-        button.click();
+        button2.click();
       }
     }
     if (!dlg.open && e.code === "Space" && e.target === document.body) {

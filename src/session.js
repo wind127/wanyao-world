@@ -3,15 +3,19 @@ import { ringBell, bellScene } from './bell.js'
 
 // Saves contain decisions only. All display text and computed state are replayed
 // from trusted rules. An imported file never supplies markup, stats or events.
-const VERSION = 'lujiang/2'
+const VERSION = 'lujiang/3'
+const SECOND = 'lujiang/2'
 const LEGACY = 'lujiang/1'
+const versions = [null, LEGACY, SECOND, VERSION]
+const lifeTags = new Set(['plan','echo','gift','return','love','part','pact','breach','letter','peace','bell'])
 export const LIMIT = 36000
 export const DEFAULT_SEED = 7321
 export function start(seed = DEFAULT_SEED, version = VERSION) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw new Error('种子须为 0 到 4294967295 的整数')
-  if (![VERSION, LEGACY].includes(version)) throw new Error('未知的存档版本')
-  const game = { w: createWorld(seed,version === LEGACY ? 1 : 2), actions: [], role: '', stars: ['pei', 'shi', 'zhi', 'shen'],
+  if (versions.indexOf(version)<1) throw new Error('未知的存档版本')
+  const game = { w: createWorld(seed,versions.indexOf(version)), actions: [], role: '', stars: ['pei', 'shi', 'zhi', 'shen'],
     years: [], bells: [], checkpoints: new Map() }
+  if (version === VERSION) game.lives = Object.fromEntries(game.w.people.map(p=>[p.id,[]]))
   chronicle(game, game.w.events)
   return game
 }
@@ -32,6 +36,12 @@ function chronicle(game, events) {
   // subject and location, so a run of weddings won't hide a flood or a pact.
   const previous = record.months.slice(Math.max(0,month-4),month)
   for (const event of events) {
+    // Keep the original record, including letters received at a distance.
+    // The index is rebuilt on import and never becomes part of a save.
+    if (game.lives && (event.player || lifeTags.has(event.tag))) {
+      for (const id of event.actors) game.lives[id].push(event)
+      if (event.recipient && !event.actors.includes(event.recipient)) game.lives[event.recipient].push(event)
+    }
     if (event.tag === 'bell') game.bells.push(event)
     if (['pact','love','breach'].includes(event.tag)) record[event.tag]++
     if (event.player) record.player++
@@ -72,7 +82,7 @@ export function step(session, id, choice) {
 }
 
 export function pack({ w, actions, role, stars }) {
-  return JSON.stringify({ version: w.rules === 2 ? VERSION : LEGACY, seed: w.seed, day: w.day, actions, role, stars })
+  return JSON.stringify({ version: versions[w.rules ?? 1], seed: w.seed, day: w.day, actions, role, stars })
 }
 
 export function restore(text, until) {
@@ -80,7 +90,7 @@ export function restore(text, until) {
   if (typeof text !== 'string' || text.length > 4000000) fail()
   let data
   try { data = JSON.parse(text) } catch { fail() }
-  if (!data || ![LEGACY,VERSION].includes(data.version) || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail()
+  if (!data || versions.indexOf(data.version)<1 || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail()
   const game = start(data.seed,data.version)
   const { actions, stars, role, day } = data
   const known = id => game.w.people.some(p => p.id === id)
@@ -102,6 +112,35 @@ export function restore(text, until) {
   game.stars = [...new Set(stars)]
   game.role = role
   return game
+}
+
+// A complete session at the requested date. Checkpoints close on a year
+// boundary. Finished event records are append-only and can share the prefix.
+// The world itself, action rows and every list that can grow are private.
+export function rewind(game, day) {
+  if (!Number.isInteger(day) || day<1 || day>game.w.day) throw Error('请选已经度过的一日')
+  const base = Math.floor(day/720)*720
+  if (!base || !game.checkpoints.has(base)) return restore(pack(game),day)
+  const fork = {
+    w:JSON.parse(game.checkpoints.get(base)), actions:game.actions.filter(a=>a[0]<=base).map(a=>a.slice()),
+    role:game.role, stars:game.stars.slice(), years:structuredClone(game.years.slice(0,base/360)),
+    bells:structuredClone(game.bells.filter(e=>e.day<=base)),
+    checkpoints:new Map([...game.checkpoints].filter(([d])=>d<=base))
+  }
+  if (game.lives) {
+    fork.lives = {}
+    for (const [id,events] of Object.entries(game.lives)) {
+      fork.lives[id] = events.filter(e=>e.day<=base)
+    }
+  }
+  for (const [when,actor,choice] of game.actions) {
+    if (when<=base) continue
+    if (when>day) break
+    while (fork.w.day<when-1) step(fork)
+    step(fork,actor,choice)
+  }
+  while (fork.w.day<day) step(fork)
+  return fork
 }
 
 export function history(game, day) {

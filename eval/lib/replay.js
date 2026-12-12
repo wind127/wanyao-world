@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { ROOT, BASE, digest } from './core.js'
+import { ROOT, BASE, LEGACY_BASE, digest } from './core.js'
 
 const state = s=>digest([s.w,s.years,s.bells])
 const reading = (story,w,d)=>digest([story.edition(w,d),story.chapter(w,d),story.chapter(w,d,'pei')])
@@ -27,9 +27,10 @@ export async function evaluate({seeds,days,session,engine,story,storage,bell}) {
     samples.push({id:'save.'+id,total:rows.length,failures:bad.slice(0,6)})
   }
   const fixtures=JSON.parse(await readFile(join(ROOT,'eval','fixtures.json'),'utf8'))
-  if (fixtures.from!==BASE || fixtures.fixtures.length!==4) throw Error('旧档样本来源不符')
-  const archived=fixtures.fixtures.map(({save,signature,nextMonth})=>{
-    const row={seed:save.seed,day:save.day}
+  const v11=JSON.parse(await readFile(join(ROOT,'eval','fixtures-11.json'),'utf8'))
+  if (fixtures.from!==LEGACY_BASE || v11.from!==BASE || [fixtures,v11].some(f=>f.fixtures.length!==4)) throw Error('旧档样本来源不符')
+  const archived=[...fixtures.fixtures,...v11.fixtures].map(({save,signature,nextMonth})=>{
+    const row={seed:save.seed,day:save.day,version:save.version}
     try {
       const s=session.restore(JSON.stringify(save))
       row.worldMatch=state(s)===signature
@@ -40,17 +41,7 @@ export async function evaluate({seeds,days,session,engine,story,storage,bell}) {
     } catch (e) {row.error=e.message}
     return row
   })
-  gate('legacy','原版存档不兼容',archived,'由指定 1.0 提交生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性')
-
-  // A fixed 1.0 timeline lets readers compare two renderers on identical facts.
-  const illustration=session.restore(JSON.stringify({
-    version:'lujiang/1',seed:7321,day:6,actions:[2,3,4,5,6].map(day=>[day,'pei','work']),
-    role:'pei',stars:[]}))
-  const pagesOfWork=[3,6].map(day=>{
-    const {paragraphs,events}=story.chapter(illustration.w,day,'pei')
-    return {day,paragraphs,fact:events[0].text}
-  })
-  samples.push({id:'example',seed:7321,pages:pagesOfWork})
+  gate('legacy','原版存档不兼容',archived,'由 1.0 与 1.1 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性')
 
   const reloads=[],rewinds=[],pages=[]
   for(const seed of seeds) {

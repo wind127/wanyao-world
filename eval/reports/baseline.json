@@ -1,11 +1,11 @@
 {
-  "schema": 1,
+  "schema": 2,
   "profile": "full",
-  "release": "37266bdbfc7f5fdff37d408d58bc73aded4fca8e",
+  "release": "880d7599705a767a65abf09dbd1495bc3d6238a6",
   "build": {
-    "version": "1.0.0",
-    "code": "b26486f5ecfd3398c1fb43f4868e0b4da109504657f9fca9a40c55b16bcf04f1",
-    "html": "5794e76c79bbb21a99977c489f1ae4d45135de14e901d6c91cf72eb7d19945ed"
+    "version": "1.1.0",
+    "code": "86f10d8eb6346d4d5b42a376039bbfca4b39ae2fa8c2f84c655a611675be1f62",
+    "html": "0a4d52661828a00c4eabbd17d4e6f5b510f412ef34c591d09ccca127da421fd6"
   },
   "plan": {
     "days": 1080,
@@ -20,7 +20,7 @@
       914003
     ]
   },
-  "evaluator": "f96cc2756e681281fc1a9517159a4ed4ef414e059135bd63081dc4172aaa6662",
+  "evaluator": "08233a236f36bca34918bd219025d0fc5ea5ed58fc18d5b5e535a2b8b7f3d82d",
   "env": {
     "node": "v22.17.1",
     "platform": "win32",
@@ -54,13 +54,13 @@
     {
       "id": "world.hostility",
       "label": "盟友或伴侣最长连续负交情",
-      "value": 775,
+      "value": 14,
       "op": "<=",
       "limit": 90,
       "unit": "日",
       "severity": "quality",
       "note": "同一方向、同一对象、同一身份逐日计算，低于零时计入。关系应在一季内修复或解除。",
-      "pass": false
+      "pass": true
     },
     {
       "id": "world.cast",
@@ -76,7 +76,7 @@
     {
       "id": "world.silence",
       "label": "最长连续缺席",
-      "value": 18,
+      "value": 17,
       "op": "<=",
       "limit": 29,
       "unit": "日",
@@ -98,7 +98,7 @@
     {
       "id": "world.mobility",
       "label": "最少实际出行居民",
-      "value": 98,
+      "value": 97,
       "op": ">=",
       "limit": 80,
       "unit": "人",
@@ -109,7 +109,7 @@
     {
       "id": "world.saturation",
       "label": "繁荣与声势触顶触底占比",
-      "value": 0.004,
+      "value": 0.012,
       "op": "<=",
       "limit": 5,
       "unit": "%",
@@ -120,7 +120,7 @@
     {
       "id": "world.wealth",
       "label": "期末前十人余钱份额峰值",
-      "value": 15.805,
+      "value": 17.045,
       "op": "<=",
       "limit": 40,
       "unit": "%",
@@ -142,29 +142,29 @@
     {
       "id": "world.hunger",
       "label": "最长连续饥饿",
-      "value": 0,
+      "value": 1,
       "op": "<=",
       "limit": 7,
       "unit": "日",
       "severity": "quality",
-      "note": "逐人统计日终饥饿值持续为正的日数，含恢复期。共0人日。",
+      "note": "逐人统计日终饥饿值持续为正的日数，含恢复期。共71人日。",
       "pass": true
     },
     {
       "id": "world.aid",
       "label": "记住接济带来的还款率增量",
-      "value": 52.083,
+      "value": 50,
       "op": ">=",
       "limit": 15,
       "unit": "个百分点",
       "severity": "quality",
-      "note": "同一接济后只移除对照组受助者的该条记忆。18日内向原出资者首次还款，重复获赠时截止。48对中保留组25次，对照组0次。",
+      "note": "同一接济后只移除对照组受助者的该条记忆。18日内向原出资者首次还款，重复获赠时截止。48对中保留组24次，对照组0次。",
       "pass": true
     },
     {
       "id": "world.dike",
       "label": "灾日修堤比接活多留的粮",
-      "value": 9.469,
+      "value": 10.172,
       "op": ">=",
       "limit": 9,
       "unit": "份",
@@ -230,46 +230,46 @@
     {
       "id": "story.observerRepeat",
       "label": "旁观话本正文雷同率",
-      "value": 60.28,
+      "value": 14.72,
       "op": "<=",
       "limit": 20,
       "unit": "%",
       "severity": "quality",
-      "note": "去掉取材原文、人地名、势力、数字标点，连续五字集合与此前29篇任一篇重合达较短集合的60%计一次，含首篇，各种子单独计（1736/2880）。",
-      "pass": false
+      "note": "去掉取材原文、人地名、势力、数字标点，连续五字集合与此前29篇任一篇重合达较短集合的60%计一次，含首篇，各种子单独计（424/2880）。",
+      "pass": true
     },
     {
       "id": "story.roleRepeat",
       "label": "连续扮演正文雷同率",
-      "value": 65.52,
+      "value": 3.23,
       "op": "<=",
       "limit": 25,
       "unit": "%",
       "severity": "quality",
-      "note": "同一判据，裴野、白栀、沈雁回、石大有各轮换行动30日，按角色与种子分组（629/960）。",
-      "pass": false
+      "note": "同一判据，裴野、白栀、沈雁回、石大有各轮换行动30日，按角色与种子分组（31/960）。",
+      "pass": true
     },
     {
       "id": "story.workRepeat",
       "label": "连续接活正文雷同率",
-      "value": 86.67,
+      "value": 19.17,
       "op": "<=",
       "limit": 65,
       "unit": "%",
       "severity": "quality",
-      "note": "同一判据，每种子裴野连续30日接同一类急差，分组统计（208/240）。",
-      "pass": false
+      "note": "同一判据，每种子裴野连续30日接同一类急差，分组统计（46/240）。",
+      "pass": true
     },
     {
       "id": "story.openingRepeat",
       "label": "旁观话本首段复用率",
-      "value": 64.17,
+      "value": 18.92,
       "op": "<=",
       "limit": 25,
       "unit": "%",
       "severity": "watch",
-      "note": "首段去名、数字与标点，逐日对比同种子此前29篇，完全相同计一次（1848/2880）。",
-      "pass": false
+      "note": "首段去名、数字与标点，逐日对比同种子此前29篇，完全相同计一次（545/2880）。",
+      "pass": true
     },
     {
       "id": "save.legacy",
@@ -279,7 +279,7 @@
       "op": "==",
       "unit": "处",
       "severity": "hard",
-      "note": "由指定 1.0 提交生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性。核验 4 例。",
+      "note": "由 1.0 与 1.1 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性。核验 8 例。",
       "pass": true
     },
     {
@@ -340,106 +340,106 @@
     {
       "id": "ui.guide",
       "label": "指南直接可达的入口",
-      "value": 0,
+      "value": 3,
       "op": "==",
       "limit": 3,
       "unit": "项",
       "note": "在指南中一次点击分别打开铜铃、众生录、年鉴。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.keyboard",
       "label": "键盘操作连贯性",
-      "value": 0,
+      "value": 7,
       "op": "==",
       "limit": 7,
       "unit": "项",
       "note": "查人、确认、关注、返回、改速、逐日、翻报，检查实际焦点和期数。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.fields",
       "label": "输入错误就地反馈",
-      "value": 0,
+      "value": 3,
       "op": "==",
       "limit": 3,
       "unit": "项",
       "note": "日期、回溯日、种子填入越界值，焦点回到输入框，有可见关联错误，修改即解除。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.repeat",
       "label": "再次做同一营生",
-      "value": 3,
+      "value": 1,
       "op": "<=",
       "limit": 2,
       "unit": "次点击",
       "note": "从裴野营生结果页再次完成一趟营生，优先用当页入口。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.receipt",
       "label": "行动结果可核对并续玩",
-      "value": 1,
+      "value": 3,
       "op": "==",
       "limit": 3,
       "unit": "项",
       "note": "第 2 日起连续做两次营生，核对日期、收支和继续入口。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.touch",
       "label": "小屏首页控件可触达",
-      "value": 32,
+      "value": 50,
       "op": "==",
       "limit": 50,
       "unit": "项",
       "note": "五组横竖屏，每组十个控件，首屏完整、中心可点击且宽高均至少 24 CSS 像素。",
       "severity": "quality",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.century",
       "label": "最后一日与终卷反馈",
-      "value": 1,
+      "value": 8,
       "op": "==",
       "limit": 8,
       "unit": "项",
       "note": "导入倒数第二日存档并实际推演至终卷，检查余日、停用操作和归档入口。",
       "severity": "hard",
-      "pass": false
+      "pass": true
     },
     {
       "id": "ui.errors",
       "label": "离线运行与输入异常",
-      "value": 3,
+      "value": 0,
       "op": "==",
       "limit": 0,
       "unit": "条",
       "note": "全部场景的页面异常、控制台错误及外部网络请求。",
       "severity": "hard",
-      "pass": false
+      "pass": true
     },
     {
       "id": "perf.size",
       "label": "离线单页体积",
-      "value": 2.23,
+      "value": 2.28,
       "op": "<=",
       "limit": 3,
       "unit": "MiB",
       "severity": "watch",
-      "note": "打包后 index.html 文件共 2339525 字节，含图片与样式。",
+      "note": "打包后 index.html 文件共 2389490 字节，含图片与样式。",
       "pass": true
     },
     {
       "id": "perf.simulation",
       "label": "连续推演",
-      "value": 201.65,
+      "value": 444.85,
       "limit": 1000,
       "op": "<=",
       "unit": "ms",
@@ -450,7 +450,7 @@
     {
       "id": "perf.restore",
       "label": "读档恢复",
-      "value": 186.44,
+      "value": 554.41,
       "limit": 1000,
       "op": "<=",
       "unit": "ms",
@@ -461,7 +461,7 @@
     {
       "id": "perf.history",
       "label": "冷查旧报",
-      "value": 67.06,
+      "value": 143.97,
       "limit": 300,
       "op": "<=",
       "unit": "ms",
@@ -477,86 +477,86 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 572,
-        "maxSilence": 17,
+        "longestHostile": 13,
+        "maxSilence": 16,
         "hungryDays": 0,
         "longestHunger": 0,
-        "saturated": 0,
-        "negativePartnerDays": 4610,
+        "saturated": 5,
+        "negativePartnerDays": 151,
         "negativeAllyDays": 0,
         "firstMonth": 100,
         "poorestQuarter": 0,
         "wealth": [
           {
             "day": 30,
-            "p10": 87,
-            "p50": 156,
-            "p90": 223,
-            "top10Pct": 23.591,
-            "medianMeals": 43.4
+            "p10": 67,
+            "p50": 120.5,
+            "p90": 169,
+            "top10Pct": 24.033,
+            "medianMeals": 33.125
           },
           {
             "day": 360,
-            "p10": 341,
-            "p50": 553.5,
-            "p90": 927,
-            "top10Pct": 18.092,
-            "medianMeals": 162.75
+            "p10": 51,
+            "p50": 89,
+            "p90": 160,
+            "top10Pct": 19.026,
+            "medianMeals": 23.833
           },
           {
             "day": 720,
-            "p10": 482,
-            "p50": 1004,
-            "p90": 1538,
-            "top10Pct": 16.377,
-            "medianMeals": 319.333
+            "p10": 37,
+            "p50": 117.5,
+            "p90": 178,
+            "top10Pct": 16.318,
+            "medianMeals": 34.333
           },
           {
             "day": 1080,
-            "p10": 770,
-            "p50": 1436,
-            "p90": 2098,
-            "top10Pct": 15.805,
-            "medianMeals": 458.667
+            "p10": 70,
+            "p50": 107.5,
+            "p90": 165,
+            "top10Pct": 16.636,
+            "medianMeals": 33.375
           }
         ],
         "aidTrials": 6,
-        "paid": 5,
+        "paid": 1,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 64,
+        "extraFood": 76,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "ferry1",
-          "day": 292
+          "id": "town13",
+          "day": 72
+        },
+        "hostileExample": {
+          "id": "gorge13",
+          "peer": "gorge11",
+          "field": "partner",
+          "day": 498,
+          "score": -12
         },
         "aidExample": {
-          "day": 2,
-          "giver": "pei",
-          "recipient": "ferry6",
+          "day": 426,
+          "giver": "dye1",
+          "recipient": "dye6",
           "paid": true,
           "control": false
         },
-        "hostileExample": {
-          "id": "ferry9",
-          "peer": "ferry1",
-          "field": "partner",
-          "day": 813,
-          "score": -32
-        },
         "weather": [
           "晴",
-          "细雨",
           "大雨",
           "多云",
+          "细雨",
           "江雾",
           "酷暑",
           "北风",
           "落雪"
         ],
         "places": 7,
-        "visitors": 100,
+        "visitors": 99,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -564,15 +564,14 @@
           3,
           4,
           5,
-          6,
-          7
+          6
         ],
         "dikeExample": {
-          "day": 87,
-          "actor": "zhi",
-          "place": "dye",
-          "water": 79,
-          "delta": 3
+          "day": 146,
+          "actor": "pei",
+          "place": "ferry",
+          "water": 85,
+          "delta": 2
         }
       },
       {
@@ -580,59 +579,59 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 332,
-        "maxSilence": 18,
-        "hungryDays": 0,
-        "longestHunger": 0,
+        "longestHostile": 13,
+        "maxSilence": 17,
+        "hungryDays": 48,
+        "longestHunger": 1,
         "saturated": 0,
-        "negativePartnerDays": 1875,
-        "negativeAllyDays": 0,
+        "negativePartnerDays": 148,
+        "negativeAllyDays": 20,
         "firstMonth": 100,
         "poorestQuarter": 0,
         "wealth": [
           {
             "day": 30,
-            "p10": 95,
-            "p50": 149,
-            "p90": 220,
-            "top10Pct": 23.958,
-            "medianMeals": 41.583
+            "p10": 60,
+            "p50": 102,
+            "p90": 154,
+            "top10Pct": 25.463,
+            "medianMeals": 27.042
           },
           {
             "day": 360,
-            "p10": 260,
-            "p50": 574,
-            "p90": 709,
-            "top10Pct": 17.283,
-            "medianMeals": 156.083
+            "p10": 61,
+            "p50": 95,
+            "p90": 132,
+            "top10Pct": 16.842,
+            "medianMeals": 25.75
           },
           {
             "day": 720,
-            "p10": 508,
-            "p50": 997.5,
-            "p90": 1277,
-            "top10Pct": 15.737,
-            "medianMeals": 333.417
+            "p10": 63,
+            "p50": 107.5,
+            "p90": 150,
+            "top10Pct": 15.889,
+            "medianMeals": 27.625
           },
           {
             "day": 1080,
-            "p10": 838,
-            "p50": 1496,
-            "p90": 1974,
-            "top10Pct": 15.253,
-            "medianMeals": 367.375
+            "p10": 73,
+            "p50": 101.5,
+            "p90": 144,
+            "top10Pct": 15.339,
+            "medianMeals": 30
           }
         ],
         "aidTrials": 6,
-        "paid": 5,
+        "paid": 4,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 82,
+        "extraFood": 68,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "dye1",
-          "day": 286
+          "id": "ferry2",
+          "day": 738
         },
         "aidExample": {
           "day": 2,
@@ -642,11 +641,11 @@
           "control": false
         },
         "hostileExample": {
-          "id": "kiln7",
-          "peer": "kiln4",
+          "id": "gorge10",
+          "peer": "gorge13",
           "field": "partner",
-          "day": 988,
-          "score": -1
+          "day": 563,
+          "score": -26
         },
         "weather": [
           "晴",
@@ -659,7 +658,7 @@
           "落雪"
         ],
         "places": 7,
-        "visitors": 98,
+        "visitors": 100,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -670,11 +669,11 @@
           6
         ],
         "dikeExample": {
-          "day": 101,
+          "day": 24,
           "actor": "pei",
           "place": "ferry",
-          "water": 95,
-          "delta": 5
+          "water": 83,
+          "delta": 3
         }
       },
       {
@@ -682,71 +681,71 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 637,
+        "longestHostile": 13,
         "maxSilence": 17,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 1,
-        "negativePartnerDays": 4061,
-        "negativeAllyDays": 403,
+        "hungryDays": 11,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 171,
+        "negativeAllyDays": 12,
         "firstMonth": 100,
         "poorestQuarter": 0,
         "wealth": [
           {
             "day": 30,
-            "p10": 77,
-            "p50": 148,
-            "p90": 213,
-            "top10Pct": 23.926,
-            "medianMeals": 42.833
+            "p10": 64,
+            "p50": 111,
+            "p90": 160,
+            "top10Pct": 24.049,
+            "medianMeals": 30.75
           },
           {
             "day": 360,
-            "p10": 383,
-            "p50": 607.5,
-            "p90": 818,
-            "top10Pct": 16.56,
-            "medianMeals": 163.25
+            "p10": 52,
+            "p50": 103,
+            "p90": 158,
+            "top10Pct": 16.842,
+            "medianMeals": 31.333
           },
           {
             "day": 720,
-            "p10": 613,
-            "p50": 1109.5,
-            "p90": 1358,
-            "top10Pct": 15.414,
-            "medianMeals": 292.625
+            "p10": 60,
+            "p50": 110,
+            "p90": 164,
+            "top10Pct": 15.59,
+            "medianMeals": 28.375
           },
           {
             "day": 1080,
-            "p10": 981,
-            "p50": 1644,
-            "p90": 1986,
-            "top10Pct": 14.587,
-            "medianMeals": 477.333
+            "p10": 82,
+            "p50": 117,
+            "p90": 158,
+            "top10Pct": 15.374,
+            "medianMeals": 30.75
           }
         ],
         "aidTrials": 6,
-        "paid": 2,
+        "paid": 1,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 71,
+        "extraFood": 72,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "town2",
-          "day": 1019
+          "id": "kiln13",
+          "day": 348
         },
         "hostileExample": {
-          "id": "gorge2",
-          "peer": "gorge7",
+          "id": "ridge4",
+          "peer": "ridge12",
           "field": "partner",
-          "day": 1042,
-          "score": -7
+          "day": 1051,
+          "score": -1
         },
         "aidExample": {
           "day": 426,
           "giver": "dye1",
-          "recipient": "dye10",
+          "recipient": "dye2",
           "paid": true,
           "control": false
         },
@@ -761,7 +760,7 @@
           "落雪"
         ],
         "places": 7,
-        "visitors": 99,
+        "visitors": 97,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -772,10 +771,10 @@
           6
         ],
         "dikeExample": {
-          "day": 12,
+          "day": 134,
           "actor": "pei",
           "place": "ferry",
-          "water": 78,
+          "water": 85,
           "delta": 3
         }
       },
@@ -784,59 +783,59 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 551,
+        "longestHostile": 14,
         "maxSilence": 17,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 0,
-        "negativePartnerDays": 3674,
+        "hungryDays": 4,
+        "longestHunger": 1,
+        "saturated": 4,
+        "negativePartnerDays": 192,
         "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 10,
         "wealth": [
           {
             "day": 30,
-            "p10": 86,
-            "p50": 150,
-            "p90": 219,
-            "top10Pct": 24.341,
-            "medianMeals": 38.733
+            "p10": 63,
+            "p50": 105,
+            "p90": 154,
+            "top10Pct": 25.256,
+            "medianMeals": 28.292
           },
           {
             "day": 360,
-            "p10": 282,
-            "p50": 502,
-            "p90": 723,
-            "top10Pct": 17.653,
-            "medianMeals": 152
+            "p10": 61,
+            "p50": 95,
+            "p90": 136,
+            "top10Pct": 16.631,
+            "medianMeals": 27.417
           },
           {
             "day": 720,
-            "p10": 607,
-            "p50": 1043.5,
-            "p90": 1404,
-            "top10Pct": 15.733,
-            "medianMeals": 260.875
+            "p10": 56,
+            "p50": 97.5,
+            "p90": 148,
+            "top10Pct": 15.873,
+            "medianMeals": 29
           },
           {
             "day": 1080,
-            "p10": 819,
-            "p50": 1560,
-            "p90": 1978,
-            "top10Pct": 15.225,
-            "medianMeals": 390.75
+            "p10": 32,
+            "p50": 107,
+            "p90": 162,
+            "top10Pct": 17.045,
+            "medianMeals": 31.417
           }
         ],
         "aidTrials": 6,
-        "paid": 3,
+        "paid": 4,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
         "extraFood": 80,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "gorge12",
-          "day": 718
+          "id": "town8",
+          "day": 118
         },
         "aidExample": {
           "day": 2,
@@ -846,11 +845,11 @@
           "control": false
         },
         "hostileExample": {
-          "id": "gorge12",
-          "peer": "gorge8",
+          "id": "gorge6",
+          "peer": "gorge5",
           "field": "partner",
-          "day": 944,
-          "score": -31
+          "day": 305,
+          "score": -10
         },
         "weather": [
           "晴",
@@ -858,101 +857,6 @@
           "大雨",
           "江雾",
           "多云",
-          "酷暑",
-          "北风",
-          "落雪"
-        ],
-        "places": 7,
-        "visitors": 100,
-        "travelDays": 1080,
-        "seasons": 4,
-        "prices": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "dikeExample": {
-          "day": 172,
-          "actor": "pei",
-          "place": "ferry",
-          "water": 90,
-          "delta": 3
-        }
-      },
-      {
-        "seed": 8675309,
-        "days": 1080,
-        "boundary": 0,
-        "invalidBonds": 0,
-        "longestHostile": 539,
-        "maxSilence": 16,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 1,
-        "negativePartnerDays": 4010,
-        "negativeAllyDays": 25,
-        "firstMonth": 100,
-        "poorestQuarter": 0,
-        "wealth": [
-          {
-            "day": 30,
-            "p10": 94,
-            "p50": 162,
-            "p90": 220,
-            "top10Pct": 22.636,
-            "medianMeals": 46.625
-          },
-          {
-            "day": 360,
-            "p10": 289,
-            "p50": 561.5,
-            "p90": 747,
-            "top10Pct": 17.203,
-            "medianMeals": 167.167
-          },
-          {
-            "day": 720,
-            "p10": 566,
-            "p50": 1078,
-            "p90": 1312,
-            "top10Pct": 15.313,
-            "medianMeals": 272
-          },
-          {
-            "day": 1080,
-            "p10": 854,
-            "p50": 1616,
-            "p90": 1926,
-            "top10Pct": 14.751,
-            "medianMeals": 449.75
-          }
-        ],
-        "aidTrials": 6,
-        "paid": 0,
-        "controlPaid": 0,
-        "invalidAid": 0,
-        "dikeTrials": 8,
-        "extraFood": 87,
-        "invalidDikes": 0,
-        "silentExample": {
-          "id": "ridge8",
-          "day": 340
-        },
-        "hostileExample": {
-          "id": "town7",
-          "peer": "town12",
-          "field": "partner",
-          "day": 1080,
-          "score": -24
-        },
-        "weather": [
-          "晴",
-          "多云",
-          "细雨",
-          "江雾",
-          "大雨",
           "酷暑",
           "北风",
           "落雪"
@@ -969,98 +873,98 @@
           6
         ],
         "dikeExample": {
-          "day": 112,
+          "day": 47,
           "actor": "pei",
           "place": "ferry",
-          "water": 78,
-          "delta": 5
+          "water": 87,
+          "delta": 3
         }
       },
       {
-        "seed": 4294967295,
+        "seed": 8675309,
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 544,
-        "maxSilence": 17,
+        "longestHostile": 11,
+        "maxSilence": 16,
         "hungryDays": 0,
         "longestHunger": 0,
         "saturated": 1,
-        "negativePartnerDays": 3341,
-        "negativeAllyDays": 19,
+        "negativePartnerDays": 155,
+        "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 3,
         "wealth": [
           {
             "day": 30,
-            "p10": 54,
-            "p50": 122,
-            "p90": 206,
-            "top10Pct": 26.902,
-            "medianMeals": 26.667
+            "p10": 71,
+            "p50": 116.5,
+            "p90": 163,
+            "top10Pct": 23.731,
+            "medianMeals": 32.292
           },
           {
             "day": 360,
-            "p10": 342,
-            "p50": 557.5,
-            "p90": 763,
-            "top10Pct": 17.103,
-            "medianMeals": 158.333
+            "p10": 70,
+            "p50": 107,
+            "p90": 200,
+            "top10Pct": 18.259,
+            "medianMeals": 33.167
           },
           {
             "day": 720,
-            "p10": 739,
-            "p50": 1099.5,
-            "p90": 1372,
-            "top10Pct": 15.405,
-            "medianMeals": 323.5
+            "p10": 64,
+            "p50": 113.5,
+            "p90": 157,
+            "top10Pct": 16.422,
+            "medianMeals": 30.417
           },
           {
             "day": 1080,
-            "p10": 948,
-            "p50": 1547.5,
-            "p90": 1941,
-            "top10Pct": 15.298,
-            "medianMeals": 397.875
+            "p10": 80,
+            "p50": 116,
+            "p90": 164,
+            "top10Pct": 14.784,
+            "medianMeals": 31.267
           }
         ],
         "aidTrials": 6,
-        "paid": 4,
+        "paid": 1,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 71,
+        "extraFood": 108,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "kiln4",
-          "day": 968
+          "id": "ferry9",
+          "day": 446
         },
         "hostileExample": {
-          "id": "town8",
-          "peer": "town12",
+          "id": "ferry12",
+          "peer": "ferry3",
           "field": "partner",
-          "day": 1080,
-          "score": -1
+          "day": 100,
+          "score": -18
         },
         "aidExample": {
           "day": 214,
           "giver": "ferry10",
-          "recipient": "ferry11",
+          "recipient": "ferry6",
           "paid": true,
           "control": false
         },
         "weather": [
           "晴",
-          "大雨",
-          "细雨",
           "多云",
+          "细雨",
+          "大雨",
           "江雾",
           "酷暑",
           "北风",
           "落雪"
         ],
         "places": 7,
-        "visitors": 100,
+        "visitors": 99,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -1071,59 +975,59 @@
           6
         ],
         "dikeExample": {
-          "day": 85,
-          "actor": "zhi",
-          "place": "dye",
+          "day": 73,
+          "actor": "pei",
+          "place": "ferry",
           "water": 78,
-          "delta": -4
+          "delta": 12
         }
       },
       {
-        "seed": 137,
+        "seed": 4294967295,
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 371,
-        "maxSilence": 16,
+        "longestHostile": 11,
+        "maxSilence": 17,
         "hungryDays": 0,
         "longestHunger": 0,
-        "saturated": 0,
-        "negativePartnerDays": 3281,
-        "negativeAllyDays": 627,
+        "saturated": 3,
+        "negativePartnerDays": 94,
+        "negativeAllyDays": 11,
         "firstMonth": 100,
         "poorestQuarter": 0,
         "wealth": [
           {
             "day": 30,
-            "p10": 66,
-            "p50": 131,
-            "p90": 202,
-            "top10Pct": 25.605,
-            "medianMeals": 36.667
+            "p10": 56,
+            "p50": 101.5,
+            "p90": 152,
+            "top10Pct": 25.49,
+            "medianMeals": 24.5
           },
           {
             "day": 360,
-            "p10": 295,
-            "p50": 509,
-            "p90": 649,
-            "top10Pct": 17.019,
-            "medianMeals": 148.975
+            "p10": 71,
+            "p50": 100.5,
+            "p90": 158,
+            "top10Pct": 16.808,
+            "medianMeals": 26
           },
           {
             "day": 720,
-            "p10": 631,
-            "p50": 973.5,
-            "p90": 1230,
-            "top10Pct": 15.838,
-            "medianMeals": 281.25
+            "p10": 59,
+            "p50": 104.5,
+            "p90": 207,
+            "top10Pct": 19.752,
+            "medianMeals": 33.125
           },
           {
             "day": 1080,
-            "p10": 853,
-            "p50": 1389.5,
-            "p90": 1759,
-            "top10Pct": 15.215,
-            "medianMeals": 406.333
+            "p10": 76,
+            "p50": 103,
+            "p90": 139,
+            "top10Pct": 15.408,
+            "medianMeals": 26.75
           }
         ],
         "aidTrials": 6,
@@ -1131,11 +1035,113 @@
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 80,
+        "extraFood": 86,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "ferry7",
-          "day": 155
+          "id": "kiln11",
+          "day": 860
+        },
+        "aidExample": {
+          "day": 2,
+          "giver": "pei",
+          "recipient": "ferry8",
+          "paid": true,
+          "control": false
+        },
+        "hostileExample": {
+          "id": "town8",
+          "peer": "shen",
+          "field": "ally",
+          "day": 108,
+          "score": -1
+        },
+        "weather": [
+          "晴",
+          "大雨",
+          "细雨",
+          "江雾",
+          "多云",
+          "酷暑",
+          "北风",
+          "落雪"
+        ],
+        "places": 7,
+        "visitors": 99,
+        "travelDays": 1080,
+        "seasons": 4,
+        "prices": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dikeExample": {
+          "day": 96,
+          "actor": "pei",
+          "place": "ferry",
+          "water": 81,
+          "delta": 3
+        }
+      },
+      {
+        "seed": 137,
+        "days": 1080,
+        "boundary": 0,
+        "invalidBonds": 0,
+        "longestHostile": 12,
+        "maxSilence": 16,
+        "hungryDays": 0,
+        "longestHunger": 0,
+        "saturated": 0,
+        "negativePartnerDays": 163,
+        "negativeAllyDays": 0,
+        "firstMonth": 100,
+        "poorestQuarter": 0,
+        "wealth": [
+          {
+            "day": 30,
+            "p10": 64,
+            "p50": 108,
+            "p90": 159,
+            "top10Pct": 24.73,
+            "medianMeals": 26.625
+          },
+          {
+            "day": 360,
+            "p10": 79,
+            "p50": 106,
+            "p90": 149,
+            "top10Pct": 16.622,
+            "medianMeals": 29.125
+          },
+          {
+            "day": 720,
+            "p10": 82,
+            "p50": 109,
+            "p90": 142,
+            "top10Pct": 14.877,
+            "medianMeals": 30.375
+          },
+          {
+            "day": 1080,
+            "p10": 56,
+            "p50": 102.5,
+            "p90": 132,
+            "top10Pct": 16.429,
+            "medianMeals": 27
+          }
+        ],
+        "aidTrials": 6,
+        "paid": 6,
+        "controlPaid": 0,
+        "invalidAid": 0,
+        "dikeTrials": 8,
+        "extraFood": 96,
+        "invalidDikes": 0,
+        "silentExample": {
+          "id": "gorge8",
+          "day": 41
         },
         "aidExample": {
           "day": 2,
@@ -1145,11 +1151,11 @@
           "control": false
         },
         "hostileExample": {
-          "id": "town11",
-          "peer": "town12",
+          "id": "ridge1",
+          "peer": "ridge2",
           "field": "partner",
-          "day": 672,
-          "score": -6
+          "day": 600,
+          "score": -17
         },
         "weather": [
           "晴",
@@ -1173,11 +1179,11 @@
           6
         ],
         "dikeExample": {
-          "day": 129,
+          "day": 87,
           "actor": "pei",
           "place": "ferry",
-          "water": 85,
-          "delta": 3
+          "water": 84,
+          "delta": 5
         }
       },
       {
@@ -1185,59 +1191,59 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 775,
+        "longestHostile": 11,
         "maxSilence": 16,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 1,
-        "negativePartnerDays": 3300,
+        "hungryDays": 8,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 95,
         "negativeAllyDays": 0,
         "firstMonth": 100,
         "poorestQuarter": 0,
         "wealth": [
           {
             "day": 30,
-            "p10": 55,
-            "p50": 134,
-            "p90": 200,
-            "top10Pct": 25.37,
-            "medianMeals": 32.417
+            "p10": 58,
+            "p50": 104.5,
+            "p90": 153,
+            "top10Pct": 24.594,
+            "medianMeals": 26.625
           },
           {
             "day": 360,
-            "p10": 321,
-            "p50": 528.5,
-            "p90": 704,
-            "top10Pct": 17.066,
-            "medianMeals": 137.5
+            "p10": 74,
+            "p50": 103.5,
+            "p90": 151,
+            "top10Pct": 16.909,
+            "medianMeals": 32
           },
           {
             "day": 720,
-            "p10": 548,
-            "p50": 1067.5,
-            "p90": 1323,
-            "top10Pct": 15.348,
-            "medianMeals": 268.25
+            "p10": 73,
+            "p50": 108,
+            "p90": 145,
+            "top10Pct": 15.368,
+            "medianMeals": 33.333
           },
           {
             "day": 1080,
-            "p10": 825,
-            "p50": 1474,
-            "p90": 1779,
-            "top10Pct": 14.72,
-            "medianMeals": 402.75
+            "p10": 79,
+            "p50": 111,
+            "p90": 167,
+            "top10Pct": 16.137,
+            "medianMeals": 34.25
           }
         ],
         "aidTrials": 6,
-        "paid": 3,
+        "paid": 4,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 71,
+        "extraFood": 65,
         "invalidDikes": 0,
         "silentExample": {
-          "id": "town4",
-          "day": 87
+          "id": "dye11",
+          "day": 121
         },
         "aidExample": {
           "day": 2,
@@ -1247,10 +1253,10 @@
           "control": false
         },
         "hostileExample": {
-          "id": "gorge5",
-          "peer": "gorge4",
+          "id": "kiln3",
+          "peer": "kiln5",
           "field": "partner",
-          "day": 1080,
+          "day": 241,
           "score": -6
         },
         "weather": [
@@ -1264,7 +1270,7 @@
           "落雪"
         ],
         "places": 7,
-        "visitors": 100,
+        "visitors": 99,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -1275,11 +1281,11 @@
           6
         ],
         "dikeExample": {
-          "day": 77,
+          "day": 117,
           "actor": "pei",
           "place": "ferry",
-          "water": 86,
-          "delta": 3
+          "water": 80,
+          "delta": -5
         }
       }
     ],
@@ -1288,250 +1294,224 @@
         "seed": 7321,
         "observe": {
           "firstPair": [
-            4,
-            7,
-            76.07
+            15,
+            19,
+            68.85
           ],
-          "repeats": 221
+          "repeats": 53
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            64.46
+            10,
+            31,
+            65.83
           ],
-          "repeats": 77
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            62.31
+            26,
+            86.07
           ],
-          "repeats": 26
+          "repeats": 5
         }
       },
       {
         "seed": 0,
         "observe": {
           "firstPair": [
-            8,
-            11,
-            87.13
+            2,
+            13,
+            75
           ],
-          "repeats": 208
+          "repeats": 51
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            63.93
+            10,
+            31,
+            65.83
           ],
-          "repeats": 79
+          "repeats": 3
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            64
+            26,
+            63.03
           ],
-          "repeats": 26
+          "repeats": 5
         }
       },
       {
         "seed": 42,
         "observe": {
           "firstPair": [
-            3,
+            9,
             11,
-            89.68
+            65.6
           ],
-          "repeats": 211
+          "repeats": 55
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            60.94
+            10,
+            31,
+            76.67
           ],
-          "repeats": 81
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            78.15
+            26,
+            100
           ],
-          "repeats": 26
+          "repeats": 6
         }
       },
       {
         "seed": 20261212,
         "observe": {
           "firstPair": [
-            2,
-            5,
-            62.62
+            10,
+            13,
+            66.13
           ],
-          "repeats": 220
+          "repeats": 69
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            64.23
+            10,
+            31,
+            65.29
           ],
-          "repeats": 78
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            89.08
+            26,
+            65.49
           ],
-          "repeats": 26
+          "repeats": 6
         }
       },
       {
         "seed": 8675309,
         "observe": {
           "firstPair": [
-            4,
-            12,
-            65.18
+            5,
+            11,
+            73.45
           ],
-          "repeats": 228
+          "repeats": 48
         },
         "mixed": {
           "firstPair": [
-            4,
-            11,
-            60.45
+            10,
+            31,
+            66.12
           ],
-          "repeats": 77
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            79.84
+            26,
+            85.25
           ],
-          "repeats": 26
+          "repeats": 6
         }
       },
       {
         "seed": 4294967295,
         "observe": {
           "firstPair": [
-            6,
-            15,
-            77.52
+            3,
+            9,
+            66.13
           ],
-          "repeats": 208
+          "repeats": 51
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            62.9
+            10,
+            31,
+            65.83
           ],
-          "repeats": 78
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            65.12
+            26,
+            85.94
           ],
-          "repeats": 26
+          "repeats": 6
         }
       },
       {
         "seed": 137,
         "observe": {
           "firstPair": [
-            5,
-            9,
-            87.96
+            2,
+            3,
+            63.28
           ],
-          "repeats": 231
+          "repeats": 53
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            62.9
+            10,
+            31,
+            68.97
           ],
-          "repeats": 79
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            89.43
+            26,
+            61.67
           ],
-          "repeats": 26
+          "repeats": 6
         }
       },
       {
         "seed": 914003,
         "observe": {
           "firstPair": [
-            13,
-            20,
-            60.5
+            7,
+            35,
+            62.12
           ],
-          "repeats": 209
+          "repeats": 44
         },
         "mixed": {
           "firstPair": [
-            2,
-            9,
-            60.31
+            10,
+            31,
+            62.7
           ],
-          "repeats": 80
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
-            6,
-            89.08
+            26,
+            66.37
           ],
-          "repeats": 26
+          "repeats": 6
         }
       }
     ],
     "save": [
       {
         "id": "save.legacy",
-        "total": 4,
+        "total": 8,
         "failures": []
-      },
-      {
-        "id": "example",
-        "seed": 7321,
-        "pages": [
-          {
-            "day": 3,
-            "paragraphs": [
-              "“慢着，等我把这只鞋倒一倒。”",
-              "白龙渡的石阶给水泡得滑溜。贴岸停船的都晓得，先把右脚伸出去试一试。裴野金鸡独立，往地上磕了磕鞋底。围着看的人好心，劝留几粒沙子在里头，免得跑上大半日，连点本钱也没带回家。",
-              "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
-              "天上的云翻了个面，底下的人影也淡了。转过身来，脚底又硌得慌。裴野这回学乖了，先低头看了看。好家伙，鞋底豁了个口，本钱是从底下进的。"
-            ],
-            "fact": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。"
-          },
-          {
-            "day": 6,
-            "paragraphs": [
-              "“慢着，等我把这只鞋倒一倒。”",
-              "白龙渡口，两条乌篷磕了个头。船家各骂半句，一照面认出是亲家，后半句都改成了请吃茶。裴野金鸡独立，往地上磕了磕鞋底。围着看的人好心，劝留几粒沙子在里头，免得跑上大半日，连点本钱也没带回家。",
-              "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
-              "浓雾从江面漫了上来，连远山也一口吞了。转过身来，脚底又硌得慌。裴野这回学乖了，先低头看了看。好家伙，鞋底豁了个口，本钱是从底下进的。"
-            ],
-            "fact": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。"
-          }
-        ]
       },
       {
         "id": "save.repeat",
@@ -1563,138 +1543,75 @@
       {
         "id": "ui.guide",
         "total": 3,
-        "failed": [
-          "bell",
-          "people",
-          "year"
-        ]
+        "failed": []
       },
       {
         "id": "ui.keyboard",
         "total": 7,
-        "failed": [
-          "打开众生录即能输入",
-          "确定唯一搜索结果",
-          "关注后仍能操作同一按钮",
-          "返回结果时焦点还在原人物",
-          "改速后仍能继续改速",
-          "逐日推演保持焦点",
-          "键盘翻到上期"
-        ]
+        "failed": []
       },
       {
         "id": "ui.fields",
         "total": 3,
-        "failed": [
-          "page-day",
-          "rewind",
-          "seed"
-        ]
+        "failed": []
       },
       {
         "id": "ui.receipt",
         "total": 3,
-        "failed": [
-          "结果页明确显示人物收支",
-          "结果页可继续当前角色"
-        ]
+        "failed": []
       },
       {
         "id": "ui.touch",
         "total": 50,
-        "failed": [
-          "320×568 year",
-          "320×568 fast",
-          "375×667 year",
-          "375×667 fast",
-          "390×844 year",
-          "390×844 fast",
-          "667×375 play:pei",
-          "667×375 bell",
-          "667×375 year",
-          "667×375 fast",
-          "667×375 toggle",
-          "667×375 speed",
-          "667×375 step",
-          "667×375 filter:day",
-          "667×375 filter:stars",
-          "667×375 filter:mine",
-          "844×390 year",
-          "844×390 fast"
-        ]
+        "failed": []
       },
       {
         "id": "ui.century",
         "total": 8,
-        "failed": [
-          "最后一天的快进没有超额承诺",
-          "年鉴可选时长不超余日",
-          "百年终点有常驻说明",
-          "推演按钮停用",
-          "不再提供无效行动",
-          "没有无法兑现的听铃选择",
-          "年鉴停止快进"
-        ]
+        "failed": []
       },
       {
         "id": "ui.errors",
-        "examples": [
-          "操作 · Error: 请填写 0 到 4294967295 的整数",
-          "操作 · Error: 请输入 1 到 2 之间的日期",
-          "操作 · Error: 请输入 1 到 2 之间的日期"
-        ]
+        "examples": []
       }
     ],
     "perf": [
       {
         "seed": 7321,
-        "simulation": 196.24,
-        "restore": 186.44,
-        "history": 67.06
+        "simulation": 397.84,
+        "restore": 554.41,
+        "history": 143.97
       },
       {
         "seed": 0,
-        "simulation": 190.12,
-        "restore": 205.29,
-        "history": 64.74
+        "simulation": 444.85,
+        "restore": 415.83,
+        "history": 116.24
       },
       {
         "seed": 42,
-        "simulation": 204.42,
-        "restore": 180.36,
-        "history": 70.04
+        "simulation": 402.51,
+        "restore": 503.87,
+        "history": 114.36
       },
       {
         "seed": 20261212,
-        "simulation": 201.65,
-        "restore": 200.55,
-        "history": 82.28
+        "simulation": 467.75,
+        "restore": 775.97,
+        "history": 174.11
       },
       {
         "seed": 8675309,
-        "simulation": 207.27,
-        "restore": 185.31,
-        "history": 65.72
+        "simulation": 717.09,
+        "restore": 660.58,
+        "history": 202.33
       }
     ]
   },
   "gates": {
     "total": 34,
-    "passed": 22,
-    "failed": [
-      "world.hostility",
-      "story.observerRepeat",
-      "story.roleRepeat",
-      "story.workRepeat",
-      "ui.guide",
-      "ui.keyboard",
-      "ui.fields",
-      "ui.repeat",
-      "ui.receipt",
-      "ui.touch",
-      "ui.century",
-      "ui.errors"
-    ],
+    "passed": 34,
+    "failed": [],
     "watches": 6
   }
 }

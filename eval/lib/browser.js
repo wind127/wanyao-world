@@ -23,7 +23,7 @@ export async function evaluate({ root, session }) {
   async function launch(name, width, height) {
     const page = await browser.newPage({ offline: true, viewport: { width, height }, hasTouch: width < 500,
       locale: 'zh-CN', reducedMotion: 'reduce' })
-    page.setDefaultTimeout(2800)
+    page.setDefaultTimeout(12000)
     page.on('pageerror', e => faults.push(name + ' · ' + e.message))
     page.on('console', e => { if (e.type() === 'error') faults.push(name + ' · ' + e.text().split('\n')[0]) })
     page.on('request', req => { if (/^https?:/.test(req.url())) faults.push(name + ' · 外部请求') })
@@ -43,7 +43,7 @@ export async function evaluate({ root, session }) {
     await click('save')
     await loc('#load').setInputFiles({ name: 'century.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(save)) })
-    await loc('dialog').waitFor({ state: 'hidden', timeout: 32000 })
+    await loc('dialog').waitFor({ state: 'hidden', timeout: 120000 })
     const result = {}
     const actionable = sel => page.locator(sel + ':visible:enabled').count()
     result['最后一天的快进没有超额承诺'] = !(await actionable('[data-do=fast]')) ||

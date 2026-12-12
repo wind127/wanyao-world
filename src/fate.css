@@ -1,0 +1,100 @@
+/* 枝头题名，卷内左侧写人，右侧记事。 */
+.fate {
+  container-type:inline-size;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.fate ul,.fate ol { list-style:none; margin:0; padding:0 }
+.fate-cover {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; gap:21px; padding:17px 21px;
+  background:linear-gradient(105deg,#fff5db5e,#fff8e7f7 22%,#fff9e9e8 65%,#f4efd8ae),var(--painting) center 54%/cover;
+  border-block:1px solid #b59560;
+}
+.fate-cover .face {width:78px; height:78px}
+.fate-portrait { border-radius:50% }
+.fate-portrait:hover { filter:brightness(1.09) }
+.fate-title h2 {font-size:30px; color:var(--dark); display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.fate-title h2 small {color:#4a503e}
+.fate-title p {font:19px/1.65 var(--kai); margin:6px 0 0 -.35em; color:#683826}
+.fate-actions {display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.fate-actions label {font-size:13px;display:flex;align-items:center;gap:7px}
+.fate-actions select {max-width:100%;font-size:14px;height:35px;padding:3px 6px}
+.fate-actions .link {min-height:30px;color:var(--dark)}
+.fate-actions .link:hover {color:var(--red)}
+.fate-spread {display:grid;grid-template-columns:27% 1fr;gap:28px;margin-top:24px}
+.fate-notes {border-right:1px solid var(--line);padding-right:24px;min-width:0}
+.fate-notes h3 {color:var(--red);margin:0 0 9px;letter-spacing:2px}
+.fate-notes p {font:16px/1.75 var(--song);margin:9px 0;text-wrap:balance}
+.fate-notes strong {color:var(--dark);font-size:18px}
+.fate-notes .link {min-height:32px}
+.fate .fate-steps {display:flex;justify-content:space-between;position:relative;margin-top:13px}
+.fate-steps li {position:relative;text-align:center;color:var(--muted);font-size:13px}
+.fate-steps:before {content:"";position:absolute;inset:5px 14px auto;height:1px;background:#baa477}
+.fate-steps li:before,.fate-node:before {
+  content:"";display:block;transform:rotate(45deg);box-sizing:border-box;
+  width:10px;height:10px;border:1px solid #b69663;background:var(--paper);margin:0 auto 6px
+}
+.fate-steps .inked {color:var(--teal);font-weight:600}
+.fate-steps .inked:before {background:var(--teal);border-color:currentColor}
+.fate-steps .lost {color:var(--red)}
+.fate-steps .lost:before {background:var(--red)}
+.fate-keeps {border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.fate-keeps li+li {margin-top:9px}
+.fate-keeps li>div {display:flex;align-items:center;gap:0 9px;flex-wrap:wrap}
+.fate-keeps li>div .link {font-weight:400;font-size:13px;min-height:26px}
+.fate-history {min-width:0}
+.fate-filters {display:flex;gap:1px 22px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.fate-filters button {font:18px var(--kai);min-height:38px;gap:5px;border-bottom:2px solid transparent}
+.fate-filters span {font:12px/1.5 system-ui;font-variant-numeric:tabular-nums}
+.fate-filters [aria-pressed="true"],.fate-filters button:hover {color:var(--red);border-color:var(--red);font-weight:600}
+.fate-jump {display:flex;gap:0 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding-top:4px}
+.fate-jump>div {display:flex;align-items:center;gap:14px}
+.fate-jump details {margin:0}
+.fate-jump details[open] {flex-basis:100%}
+.fate-jump details>div {max-height:143px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(73px,1fr));padding:4px}
+.fate-jump summary {padding:6px 0}
+.fate-jump button,.fate-sources button {min-height:33px}
+.fate-entry {margin:19px 0 14px}
+.fate-entry+.fate-entry {padding-top:20px;border-top:1px solid var(--line)}
+.fate-caption {display:flex;align-items:center;gap:8px;color:var(--teal);flex-wrap:wrap;margin-bottom:14px}
+.fate-caption strong {font-size:21px}
+.fate-caption small {margin-left:auto}
+.fate-node {position:relative;padding-left:22px}
+.fate-node:not(:last-child) {padding-bottom:19px}
+.fate-node:not(:last-child):after {content:"";position:absolute;top:15px;bottom:-7px;left:5px;border-left:1px solid #bda674}
+.fate-node:before {position:absolute;top:7px;left:1px;margin:0;background:var(--teal);border-color:var(--teal)}
+.unfinished .fate-node:last-child:before {background:var(--red);border-color:var(--red)}
+.fate-meta {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.fate-meta b {font:600 16px/1.5 var(--kai);color:var(--red)}
+.fate-node h4 {font:600 19px/1.5 var(--kai);margin:5px 0}
+.fate-node p {font:16px/1.85 var(--song);margin:4px 0}
+.fate-reason {font-size:14px;line-height:1.7;color:#645632}
+.fate-sources {display:flex;flex-wrap:wrap;gap:0 17px}
+.fate-more {width:100%;padding:9px 2px;border-top:1px solid var(--line)}
+@container (max-width:680px) {
+  .fate-spread {grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .fate-notes {border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+  .fate-notes h3,.fate-notes strong {display:inline;font-size:18px;letter-spacing:0;margin-right:9px}
+  .fate .fate-steps {max-width:270px}
+  .fate-keeps {margin-top:10px;padding-top:10px}
+  .fate-keeps li {display:flex;align-items:baseline;gap:0 8px;flex-wrap:wrap}
+  .fate-keeps li+li {margin-top:1px}
+  .fate-cover {gap:14px;padding:14px}
+  .fate-cover .face {width:59px;height:59px}
+  .fate-title h2 {font-size:25px;gap:3px 9px}
+  .fate-title p {font-size:17px}
+  .fate-filters {gap:0 14px}
+}
+@container (max-width:460px) {
+  .fate-cover {grid-template-columns:auto minmax(0,1fr);gap:9px 14px}
+  .fate-actions {grid-column:1 / -1;align-items:center;justify-content:space-between;flex-direction:row;flex-wrap:wrap}
+  .fate-filters {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .fate-filters button {font-size:16px;gap:3px;flex-wrap:wrap}
+  .fate-filters span {font-size:11px}
+  .fate-node {padding-left:17px}
+  .fate-sources {gap:0 13px}
+  .fate-sources button {min-height:38px}
+  .fate-meta,.fate-jump>div {gap:0 9px}
+  .fate-meta small {font-size:12px}
+}

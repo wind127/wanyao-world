@@ -1,3 +1,5 @@
+import { initPlans, pursue } from './intent.js'
+import { remember, decline, gratitude } from './keeps.js'
 import { residents } from './cast.js'
 
 // All randomness enters through this generator. A save consists entirely of
@@ -50,9 +52,9 @@ function record(w, kind, place, participants, title, text, weight, player = fals
   return e
 }
 
-export function createWorld(seed = 7321, rules = 2) {
+export function createWorld(seed = 7321, rules = 3) {
   if (!Number.isSafeInteger(seed)) throw new RangeError('山河种子须为整数')
-  if (rules !== 1 && rules !== 2) throw new RangeError('未知的世界规则')
+  if (![1,2,3].includes(rules)) throw new RangeError('未知的世界规则')
   const w = {
     seed, rng: seed >>> 0, serial: 0, day: 1, weather: '晴', water: 47,
     places: valley.map(([id, name, desc, food, prosperity, roads]) =>
@@ -68,7 +70,7 @@ export function createWorld(seed = 7321, rules = 2) {
     generous: /热心|仗义|厚道|护短|心软|温厚|大方|豪爽/.test(p.trait)
   }))
   // Existing saves replay the exact 1.0 data shape and sequence of RNG calls.
-  if (rules === 2) {
+  if (rules >= 2) {
     w.rules = rules
     for (const p of w.people) Object.assign(p, {
       outlay: 0, invested: 0, lastInvestment: 0, strains: {}
@@ -97,7 +99,12 @@ export function createWorld(seed = 7321, rules = 2) {
     '白栀把一匹花了色的布裁成了十二条围裙。“怕染坏了？这匹便是我昨儿染的。”', 4)
   record(w, '奇遇', 'town', [shen], '县衙旧图多了一道河',
     '沈雁回揭开县志上粘住的两页，指腹一抹，细细一道青线从纸缝里伸出来，绕过了整座县城。', 4)
+  if (rules===3) {
+    for (const p of w.people) p.keeps=[]
+    initPlans(w)
+  }
   dailyScenes(w, null)
+  if (rules===3) remember(w,w.events)
   return w
 }
 
@@ -247,7 +254,7 @@ function morningRoster(w) {
 
 // The valley trades beyond its borders. Nearby farms, passing merchants and
 // patrons supply food and wages. Scarcity changes prices, pay and power.
-function economy(w, groups) {
+function economy(w, groups, morningFood) {
   const risk = w.water > 77 || w.water < 24
   const short = []
   const losses = []
@@ -266,7 +273,7 @@ function economy(w, groups) {
       const org = byId(w.factions, p.faction)
       const pay = 2 + roll(w, 5) + (loc.prosperity >= 70 ? 1 : 0) - (harm ? 2 : 0)
       p.coins += pay
-      if (w.rules === 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
+      if (w.rules >= 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
         const emergency = Math.min(p.invested, 3 * loc.price - p.coins)
         p.coins += emergency
         p.invested -= emergency
@@ -281,17 +288,17 @@ function economy(w, groups) {
         // If a household still hasn't eaten after a missed meal, the other
         // houses can buy food on the open market. Keep one project's cost
         // in reserve and charge the actual sponsor, never conjure free food.
-        const donor = w.rules === 2 && p.hunger > 0 && org.coins < loc.price
+        const donor = w.rules >= 2 && p.hunger > 0 && org.coins < loc.price
           ? w.factions.reduce((a,b) => a.coins >= b.coins ? a : b)
           : org
         if (donor.coins >= loc.price + (donor === org ? 0 : 18)) {
           donor.coins -= loc.price
           if (donor !== org) donor.relief = (donor.relief ?? 0) + 1
-          p.hunger = w.rules === 2 ? Math.max(0, p.hunger - 1) : Math.min(8,p.hunger)
+          p.hunger = w.rules >= 2 ? Math.max(0, p.hunger - 1) : Math.min(8,p.hunger)
           if (random(w) < .2) donor.power = clamp(donor.power - 1)
         } else p.hunger = Math.min(p.hunger + 1, 9)
       }
-      if (w.rules === 2) settle(w, p, loc)
+      if (w.rules >= 2) settle(w, p, loc)
       if (!p.hunger && (p.coins > 40 || p.generous)) p.progress += random(w) < .25 ? 1 : 0
     }
     loc.price = clamp(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8)
@@ -300,8 +307,11 @@ function economy(w, groups) {
     loc.prosperity = clamp(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0))
     // A damaged village with full granaries needn't displace a hungry one
     // on the relief route. Allow a three-day safety margin after a disaster.
-    const needsAid = w.rules === 2 ? loc.food < group.length * (harm ? 3 : 1)
-      : harm || loc.food < group.length
+    // In 2.0 the relief boat sets out before workers finish repairing the
+    // bank. Use the morning stock and common forecast, so protecting a
+    // village doesn't cancel a delivery already on its way.
+    const needsAid = w.rules===3 && risk ? morningFood.get(loc.id) < group.length * 3 :
+      w.rules >= 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length
     if (needsAid) short.push(loc)
     if (harm) losses.push(loc)
   }
@@ -319,9 +329,11 @@ export function advance(w, action = null) {
   const start = w.events.length
   w.day++
   weather(w)
+  const morningFood = w.rules===3 && (w.water>77 || w.water<24) ?
+    new Map(w.places.map(l=>[l.id,l.food])) : null
   if (actor) play(w, actor, selected)
   const groups = morningRoster(w)
-  const { short, losses } = economy(w, groups)
+  const { short, losses } = economy(w, groups, morningFood)
   // A frequently controlled resident would never enter the automatic cast.
   // Incorporate the reward into this very turn so the player needn't wait.
   if (actor && actor.progress >= 100) {
@@ -341,6 +353,7 @@ export function advance(w, action = null) {
   }
   dailyScenes(w, actor, short, groups)
   const today = w.events.slice(start)
+  if (w.rules===3) remember(w,today)
   // Reports append in chronological order, so only a prefix can expire.
   let first = 0
   while (first < start && w.events[first].day <= w.day - 45) first++
@@ -463,6 +476,10 @@ function encounter(w, a, pool, loc) {
     return emit('情缘', both + '互赠信物', x + '给' + y + '递了根红绳，伸回来的手腕上竟多了一根一模一样的。两人约好往后的年节一块儿过。', 5, 'love')
   }
   if (!a.ally && !b.ally && respect >= 28 && random(w) < .65) {
+    if (w.rules===3) {
+      const refused = decline(w,a,b,record)
+      if (refused) return refused
+    }
     a.ally = b.id
     b.ally = a.id
     change(a, b, 15)
@@ -680,8 +697,13 @@ function dailyScenes(w, actor, short = [], groups = morningRoster(w)) {
   }
   journey(w)
   council(w, short)
-  const letter = w.rules === 2 && correspondence(w)
-  const extra = 1 + roll(w, 3) - Number(letter)
+  const letter = w.rules >= 2 && correspondence(w)
+  let extra = 1 + roll(w, 3) - Number(letter)
+  if (w.rules===3 && w.day>1) {
+    const thanks = !letter && gratitude(w,record,change)
+    const plans = pursue(w,record,letter || thanks ? 1 : 2)
+    extra -= plans.length + Number(thanks)
+  }
   for (let i = 0; i < extra; i++) {
     const a = select(w, w.people.filter(p => p.last !== w.day), p => p.lead ? 3 : 0)
     if (!a) break

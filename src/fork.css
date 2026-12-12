@@ -1,0 +1,44 @@
+.fork{--fork-a:#245e56;--fork-b:#974126;container-type:inline-size}
+.fork .fork-intro{font:700 23px/1.5 var(--kai);margin:0 0 10px;color:var(--dark)}
+.fork .fork-inputs,.fork .fork-columns,.fork .fork-pick{display:grid;gap:14px}
+.fork .fork-inputs{grid-template-columns:1fr 1.3fr .75fr;margin-top:18px}
+.fork label{display:block;color:var(--muted);font-size:14px}
+.fork select{display:block;width:100%;margin-top:6px;font-size:16px;color:var(--ink)}
+.fork .fork-context{margin:14px 0;color:var(--dark)}
+.fork .fork-columns{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 20px}
+.fork .fork-columns>div{border-top:2px solid currentColor;background:#b8986220;padding:14px 16px;color:var(--fork-a)}
+.fork .fork-columns>div+div{color:var(--fork-b)}
+.fork .fork-columns label,.fork .fork-columns b{font:700 18px/1.5 var(--kai);color:inherit}
+.fork .fork-columns p{color:var(--ink);font-size:14px;margin:7px 0 0}
+.fork .fork-run{display:flex;align-items:center;gap:15px}
+.fork .fork-run button{flex:none}
+.fork table{width:100%;table-layout:fixed;border-collapse:collapse;margin:15px 0 20px;line-height:1.4;font-variant-numeric:tabular-nums}
+.fork th,.fork td{border-bottom:1px solid var(--line);padding:9px;text-align:center;overflow-wrap:anywhere}
+.fork th:first-child{width:31%;text-align:left}
+.fork tbody th{font-weight:400}
+.fork th small,.fork td small{display:block;margin-top:2px;font-weight:400}
+.fork thead th{background:#b7985e20;font-size:17px}
+.fork thead th:nth-child(2),.fork .fork-stories>div:first-child{color:var(--fork-a);background:#43776f12}
+.fork thead th:nth-child(3),.fork .fork-stories>div+div{color:var(--fork-b);background:#ad652116}
+.fork .fork-stories details{border-top:1px solid var(--line);padding-top:8px}
+.fork summary{color:var(--ink);line-height:1.7}
+.fork summary small{display:inline-block;margin-right:7px}
+.fork .fork-stories p{font-family:var(--song);font-size:16px}
+.fork .fork-warning{font-size:14px;line-height:1.65;color:var(--muted)}
+.fork .fork-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fork .fork-pick button:first-child{background:var(--fork-a);border-color:var(--dark);box-shadow:inset 0 0 0 2px var(--fork-a),inset 0 0 0 3px #dfc58d85}
+@container (max-width:580px){
+  .fork .fork-inputs,.fork .fork-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fork .fork-inputs label:nth-child(2){grid-column:1/-1;grid-row:1}
+  .fork .fork-columns{grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+  .fork .fork-columns>div{padding:10px}
+  .fork .fork-intro{font-size:19px}
+  .fork .fork-run{display:grid;gap:6px}
+  .fork .fork-pick button{font-size:16px;padding:7px}
+  .fork .fork-pick button:last-child{grid-column:1/-1}
+  .fork th,.fork td{padding:7px 3px;font-size:14px}
+  .fork th small,.fork td small{font-size:12px}
+  .fork select{padding:8px 4px;font-size:14px}
+  .fork .fork-context,.fork .fork-warning{font-size:13px;margin:10px 0}
+  .fork .fork-columns label{font-size:16px}
+}
