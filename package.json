@@ -18,6 +18,7 @@
     "eval:compare": "npm run build && node eval/run.js compare",
     "eval:record": "npm run build && node eval/run.js record",
     "eval:verify": "node eval/verify.js",
+    "pack:offline": "npm run eval:verify && node scripts/pack.js",
     "check": "npm run build && npm test && npm run test:ui && npm run test:layout"
   },
   "devDependencies": {
