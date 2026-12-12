@@ -19,7 +19,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#142f30">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>万妖山 · 鹭江绘卷</title>
+<title>万妖山 · 归山札记</title>
 <style>
 :root{--painting:${await asset('lujiang')};--portraits:${await asset('faces')}}
 ${css}

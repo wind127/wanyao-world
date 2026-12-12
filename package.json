@@ -1,9 +1,9 @@
 {
   "name": "wanyao-world",
-  "version": "1.1.0",
+  "version": "1.1.0+homecoming",
   "private": true,
   "type": "module",
-  "description": "万妖山 · 鹭江绘卷，一百位人妖共同生活的离线世界模拟器",
+  "description": "万妖山 · 归山札记，基于鹭江绘卷 1.1 的离线续演扩展",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -12,13 +12,15 @@
     "test": "node --test test/*.test.js",
     "test:ui": "node scripts/smoke.js",
     "test:layout": "node scripts/preview.js",
+    "test:continuity": "node scripts/continuity.js",
+    "test:postcard": "node scripts/postcard-check.js",
     "test:century": "node scripts/century.js",
     "eval": "npm run build && node eval/run.js full",
     "eval:quick": "node eval/run.js quick",
     "eval:compare": "npm run build && node eval/run.js compare",
     "eval:record": "npm run build && node eval/run.js record",
     "eval:verify": "node eval/verify.js",
-    "check": "npm run build && npm test && npm run test:ui && npm run test:layout"
+    "check": "npm run build && npm test && npm run test:ui && npm run test:layout && npm run test:continuity"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

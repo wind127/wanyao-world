@@ -1,13 +1,17 @@
 import { $, get, btn, tool, nav, drawMap, drawClock, drawFeed, roster, filterRoster, peopleView,
-  locationView, factionView, actionView, personView, eventView, bellView, reading, readingText, yearView } from './views.js'
+  locationView, factionView, actionView, personView, eventView, bellView, reading, readingText, yearView,
+  awayControls, journalView } from './views.js'
 import { history, pack, restore, start, step, LIMIT } from './session.js'
-import { openShelf } from './storage.js'
+import { openShelf, SLOT } from './storage.js'
+import { dispatch } from './continuity.js'
+import { attachPostcard } from './postcard.js'
 
 const shelf = openShelf({
   getItem: key => localStorage.getItem(key),
   setItem: (key, value) => localStorage.setItem(key, value)
 })
 let game, timer, notice, filter = 'day', speed = 1
+let returning = false
 const dlg = $('#dialog')
 const stack = []
 const top = () => stack[stack.length-1]
@@ -50,7 +54,7 @@ function download(name, text) {
 function paint() {
   drawMap(game)
   frame()
-  drawFeed(game,filter)
+  drawFeed(game,filter,shelf.clock)
   clock()
 }
 function focusButton(root, cmd) {
@@ -133,6 +137,7 @@ function desk() {
     ${shelf.damaged?btn('damaged','下载受保护的旧档','soft'):''}
     <div class="row actions">${btn('export','导出存档','primary')}${btn('import','导入存档','soft')}
     <input type="file" id="load" hidden accept=".json,application/json"></div>
+    ${awayControls(shelf, day)}
     <h3>另开一卷</h3><p>相同的种子和选择会重现相同的经历。新开或导入会将当前世界留作上一卷，只保留最近一份备份。</p>
     <div class="row"><input type="number" id="seed" min="0" max="4294967295" placeholder="留空则随机" aria-label="新世界种子">${btn('new','开启新世界','soft')}</div>
     ${shelf.prior()?'<p>'+btn('prior','与上一卷互换','link')+'</p>':''}
@@ -149,7 +154,8 @@ function guide() {
     <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。搜到唯一人选后，按回车查看小传。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
     ${game.w.rules===2 ? '<p>月底留出十顿饭钱，余钱的五分之一存进心愿积蓄。若还饿着，次日可取回积蓄补饭钱。人物小传里能查收支，势力志里能看各家替外人赈济的次数。</p><p>结缘后若起了嫌隙，两人可能写信解开误会，也可能分开。</p>' : ''}
     <h3>翻旧报，读话本</h3><p>点第几日打开年鉴，可整年推演，查看每月水位和大事。日报记录推演事实，话本据此演绎。可按日期查阅和下载。进度自动存在本机，存档页可重返旧日。按 Esc 收起窗口。</p>
-    <p><small>在日报、话本或年鉴里，按左右方向键翻页。本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`
+    <h3>离山后让众生自己过日子</h3><p>默认离开就暂停。在存档匣开启「离线续演」，关闭或切到后台后每满十分钟计一日。回来时会补演至多三十日。翻看归山札记里的消息，可以下载、分享，也可以在下一日前撤回。</p>
+    <p><small>在日报、话本或年鉴里，按左右方向键翻页。本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行。</small></p>`
 }
 function closeModal() {
   stack.length = 0
@@ -211,6 +217,10 @@ function renderPanel() {
   } else if(type==='save') {
     title='存档与新世界'
     body=desk()
+  } else if(type==='journal') {
+    title='归山札记'
+    page.note ??= dispatch(shelf.departure(game),game)
+    body=journalView(page.note,shelf.clock.receipt)
   } else if(type==='news'||type==='book') {
     page.day=Number(arg)||w.day
     title=type==='news'?'往期与今日':'话本阁'
@@ -219,6 +229,7 @@ function renderPanel() {
   } else throw new Error('未找到这一页')
   dlg.className=wide?'wide':''
   dlg.innerHTML=`<div class="panel-head">${stack.length>1?tool('back','back','返回'):''}<h2 id="heading">${title}</h2>${tool('close','close','关闭')}</div><div class="inside scroll">${body}</div>`
+  if(type==='journal') attachPostcard($('#postcard'),page.note)
   if(type==='people') {
     $('#query').value=page.query||''
     listPeople()
@@ -264,6 +275,7 @@ function chosenDay(selector) {
   return value
 }
 function click(command) {
+  if (returning) return
   const [cmd,arg,focus]=command.split(':')
   const {w}=game
   switch(cmd) {
@@ -272,7 +284,7 @@ function click(command) {
     case 'map':case 'reset': zoom=1;x=y=0;frame();break
     case 'in': magnify(.25);break
     case 'out': magnify(-.25);break
-    case 'filter': filter=arg;drawFeed(game,filter);focusButton($('#feed'),command);break
+    case 'filter': filter=arg;drawFeed(game,filter,shelf.clock);focusButton($('#feed'),command);break
     case 'toggle': if(timer)pause();else run();break
     case 'speed': speed=speed===4?1:speed*2;if(timer){pause();run()}else clock();break
     case 'step':case 'fast':pause();filter='day';progress(cmd==='fast'?10:1);break
@@ -297,7 +309,7 @@ function click(command) {
       const pos=game.stars.indexOf(arg)
       if(pos<0)game.stars.push(arg)
       else game.stars.splice(pos,1)
-      store();drawFeed(game,filter)
+      store();drawFeed(game,filter,shelf.clock)
       top().scroll=$('.inside').scrollTop
       top().returnTo=command
       renderPanel()
@@ -320,6 +332,40 @@ function click(command) {
     case 'text':
       download((top().type==='book'?'鹭江话本':'万妖山日报')+'-第'+top().day+'日.txt',readingText(top().source,top().type,top().day,top().focus));break
     case 'export':download('万妖山-'+w.seed+'-第'+w.day+'日.save.json',pack(game));break
+    case 'away':{
+      const ok=shelf.toggle(game)
+      $('#nav').classList.toggle('unsaved',!ok)
+      drawFeed(game,filter,shelf.clock)
+      top().returnTo=command
+      top().scroll=$('.inside').scrollTop
+      renderPanel()
+      toast(!ok?shelf.issue:shelf.clock.enabled?'离线续演已开启，离山后开始计时。':'离线续演已关闭。')
+      break
+    }
+    case 'copy-journal':case 'download-journal':{
+      const text=top().note.text
+      const saveNote=()=>download('归山札记-第'+w.day+'日.txt',text)
+      if(cmd==='download-journal')saveNote()
+      else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(
+        ()=>toast('札记已复制，可粘贴给朋友。'),
+        ()=>{saveNote();toast('未能复制，已改为下载文字。')})
+      else {saveNote();toast('当前浏览器不支持复制，已改为下载文字。')}
+      break
+    }
+    case 'undo-away':{
+      const prev=shelf.undo(game)
+      if(!prev){
+        $('#nav').classList.toggle('unsaved',!!shelf.issue)
+        toast(shelf.issue||'这份札记已不能撤回。')
+        break
+      }
+      game=prev
+      filter='day'
+      closeModal()
+      paint()
+      toast('已撤回续演，回到第 '+game.w.day+' 日。')
+      break
+    }
     case 'import':$('#load').click();break
     case 'new':{
       const input=$('#seed')
@@ -364,7 +410,50 @@ dlg.addEventListener('change',async e=>{
     el.value=''
   }
 })
-document.addEventListener('visibilitychange',()=>{ if(document.hidden && timer)pause() })
+function storageWarning() {
+  $('#nav').classList.toggle('unsaved',!!shelf.issue)
+  if(shelf.issue)toast(shelf.issue)
+}
+function depart() {
+  if(timer)pause()
+  if(shelf.clock.enabled) {
+    shelf.depart(game,Date.now())
+    if(shelf.issue)storageWarning()
+  }
+}
+async function arrive() {
+  if(document.hidden || returning || shelf.clock.since===null) return
+  const resume=()=>{
+    if(document.hidden)return
+    const next=shelf.resume(game,Date.now())
+    storageWarning()
+    if(!next)return
+    game=next
+    filter='day'
+    closeModal()
+    paint()
+    openPanel('journal')
+  }
+  returning=true
+  try {
+    // Two tabs may open the same dormant volume at once. Recheck the saved
+    // bytes inside the lock, immediately before and after local simulation.
+    if(navigator.locks) await navigator.locks.request(SLOT,resume)
+    else resume()
+  } catch(err) {
+    toast('未能完成续演，请重新打开本页。')
+    console.error(err)
+  } finally { returning=false }
+}
+document.addEventListener('visibilitychange',()=>document.hidden?depart():arrive())
+window.addEventListener('pagehide',depart)
+window.addEventListener('pageshow',arrive)
+window.addEventListener('storage',event=>{
+  if((event.key === SLOT || event.key === null) && !shelf.check()){
+    if(timer)pause()
+    storageWarning()
+  }
+})
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
   if(e.key==='Enter' && e.target.id==='query'){
@@ -386,3 +475,4 @@ $('#nav').innerHTML=nav()
 $('#nav').classList.toggle('unsaved',!!shelf.issue)
 if(shelf.issue)toast(shelf.issue)
 paint()
+arrive()

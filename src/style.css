@@ -448,4 +448,35 @@ details{margin-top:11px}
   .zoom .tool{width:29px;height:29px}
   .zoom .tool+.tool{border-top:none;border-left:1px solid var(--line)}
 }
+.feed-links{display:flex;align-items:center;gap:12px}
+.feed-links .link{min-height:28px;white-space:nowrap}
+.feed-links .link:first-child{color:var(--red)}
+.away,.journal-ledger{margin:22px 0;padding:16px 20px;background:#faf2d9aa;border:1px solid #b89f724f;border-left:3px solid var(--teal)}
+.away h3{margin-top:0}
+.away p,.journal-ledger p{margin:7px 0}
+.away .row{margin-top:14px}
+.journal .journey{border-bottom:3px double #a98755;text-align:center}
+.journey small{font:17px var(--kai);color:var(--red);letter-spacing:1px;text-wrap:balance}
+.journey h2{font-size:32px;color:var(--dark);margin-top:10px;text-wrap:balance}
+.journey p{margin:7px 0;text-wrap:balance}
+.journal h3 .link{margin-left:auto}
+.journal h3,.journal .link{flex-wrap:wrap}
+.journal .link{text-align:left}
+.journal .story h2{font-size:25px;margin-top:12px}
+.journal .actions{margin:16px 0 8px}
+.journal-ledger p:last-child{margin-bottom:0}
+#postcard button{border:1px solid var(--teal);border-radius:4px;min-height:39px;padding:6px 14px;color:var(--teal);font:700 17px/1.3 var(--kai)}
+#postcard button:hover{background:#295c5610}
+#postcard button[hidden]{display:none}
+#postcard [role=status]{font-size:13px;color:var(--muted);margin-top:6px}
+@media(max-width:480px),(max-height:650px) and (orientation:landscape) {
+  .away,.journal-ledger{padding:12px}
+  .journey h2{font-size:25px}
+  .journey small{font-size:15px;letter-spacing:0}
+  .journal .passage{font-size:16px}
+  .journal .primary,.journal .soft{padding-inline:10px;font-size:16px}
+  #postcard button{font-size:16px;padding-inline:10px}
+  .feed-links{gap:7px}
+  .feed-title h2 .icon{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

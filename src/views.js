@@ -1,6 +1,7 @@
 import { icon } from './icons.js'
 import { choices } from './engine.js'
 import { dateOf, LIMIT } from './session.js'
+import { DAY_MS, MAX_DAYS } from './continuity.js'
 import { bellScene } from './bell.js'
 import { edition, chapter } from './story.js'
 
@@ -43,7 +44,7 @@ const finalNotice = () => '<p>百年卷终。仍可翻阅旧闻、导出存档�
 
 export function nav() {
   const tabs = [['map','山河图'],['people','众生录'],['faction','势力志'],['news','万妖山日报'],['book','话本阁']]
-  return `<div class="brand"><span>万妖山</span><i>鹭江</i></div>
+  return `<div class="brand"><span>万妖山</span><i>归山</i></div>
   <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + name, id === 'map' ? 'on' : ''))}</nav>
   <div class="tools">${tool('save','save','存档与新世界')}${tool('help','help','游玩指南')}${document.fullscreenEnabled ? tool('full','expand','切换全屏') : ''}</div>`
 }
@@ -84,16 +85,54 @@ export function timeline(w, events, today = false) {
   })
 }
 
-export function drawFeed(game, filter) {
+export function drawFeed(game, filter, clock) {
   const { w, stars } = game
   const events = sorted(w.events.filter(e => filter === 'day' ? e.day === w.day :
     filter === 'stars' ? e.actors.some(id => stars.includes(id)) : e.player))
-  $('#feed').innerHTML = `<div class="feed-title"><h2>${icon('quill')}江湖见闻</h2>${btn('news','读日报'+icon('right'),'link')}</div>
+  const journal = clock?.receipt ? link('journal','归山札记') : link('save', clock?.enabled ? '续演已开' : '离线续演')
+  $('#feed').innerHTML = `<div class="feed-title"><h2>${icon('quill')}江湖见闻</h2>
+    <div class="feed-links">${journal}${btn('news','读日报'+icon('right'),'link')}</div></div>
   <div class="tabs">${join([['day','今日'],['stars','关注'],['mine','亲历']], ([id,name]) => btn('filter:'+id,name+(filter===id?' '+events.length:''),filter===id?'on':'','aria-pressed="'+(filter===id)+'"'))}</div>
   <div class="scroll stream">${filter==='day'?'':'<small class="range">近 45 日</small>'}
     ${timeline(w,events,filter==='day') || (filter==='stars' ? empty('还没收到关注的人的消息。') + btn('people','去众生录看看','soft') :
     w.day>=LIMIT ? empty('近 45 日没有亲历，可翻阅年鉴查找往事。') + btn('year','翻阅年鉴','soft') :
     empty('扮演一位居民，亲手做个决定，这里就会记下你的故事。') + btn('play:pei','扮演裴野','soft'))}</div>`
+}
+
+export function awayControls({clock, issue}, day) {
+  const { enabled, carry, receipt } = clock
+  const label = enabled ? '关闭续演' : '开启离线续演'
+  const button = btn('away',label,enabled?'soft':'primary',`aria-pressed="${enabled}" ${issue||day>=LIMIT?'disabled':''}`)
+  const status = day >= LIMIT ? '百年卷终' : enabled ? '已开启' : '已关闭'
+  return `<section class="away">
+    <h3>离线续演<small>${status}</small></h3>
+    <p>关闭页面或切到后台后，现实每 ${DAY_MS/60000} 分钟，山中过一日。回来时再推演，一次最多 ${MAX_DAYS} 日。零头会累积，超出上限的时间不留。</p>
+    <p><small>仅本机此卷有效。关闭续演会清掉零头。换卷需重新开启。回来可读归山札记，继续过日前能撤回一次。</small></p>
+    <div class="row">${button}${receipt?link('journal','翻开归山札记'):''}
+      ${enabled&&carry?'<small>已攒 '+Math.floor(carry/60000)+' 分钟</small>':''}</div>
+  </section>`
+}
+
+export function journalView(note, receipt) {
+  const { lead, other, summary, person, spot, pocket, market, title, excerpt, focus } = note
+  const { from, to, capped } = receipt
+  const reason = to === LIMIT ? '百年卷终，鹭江停在这一日。' : capped ? '已补足三十日，多出的时间不再计入。' : ''
+  return `<article class="journal">
+    <div class="journey"><small>第 ${from} 日离山　·　第 ${to} 日归来</small>
+      <h2>${lead.title}</h2><p>${summary}${reason}</p></div>
+    <h3>${spot.name}来报 ${link('news:'+lead.day,'第 '+lead.day+' 日日报')}</h3>
+    <p class="passage">${lead.text}</p>
+    <div class="row actions">${btn('copy-journal','复制札记','primary')}${btn('download-journal','存为文字','soft')}
+      ${link('undo-away','撤回至第 '+from+' 日')}</div>
+    <small>仅能撤回最近一次续演，继续过日或换卷后失效。上一卷不受影响。</small>
+    <div id="postcard"></div>
+    <div class="journal-ledger">${personLink(person)}<p>${pocket}</p>
+      ${link('place:'+spot.id,'去'+spot.name+'看账')}<p>${market}</p></div>
+    ${other ? '<h3>别处的消息</h3>'+link('event:'+other.id,'第 '+other.day+' 日 · '+other.title)+'<p>'+other.text+'</p>' : ''}
+    <h3>话本节选<small>据当日见闻演绎</small></h3>
+    <div class="story"><h2>${title}</h2>${join(excerpt,p=>'<p>'+p+'</p>')}</div>
+    <div class="row actions">${btn('book:'+lead.day+':'+(focus||''),'读完这篇','soft')}${link('close','回到山河图')}</div>
+  </article>`
 }
 
 export function drawClock(w, playing, speed) {

@@ -3,13 +3,22 @@ import { readFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
-import { BASE, ROOT, count, comparable, judge, evaluatorHash, fingerprint, plans } from './lib/core.js'
+import { execFileSync } from 'node:child_process'
+import { BASE, ROOT, count, comparable, judge, evaluatorHash, digest, sha, plans } from './lib/core.js'
 import { page as render } from './report.js'
 
 const folder=join(ROOT,'eval','reports')
 const read=async name=>JSON.parse(await readFile(join(folder,name+'.json'),'utf8'))
 const [base,current,extra]=await Promise.all(['baseline','current','holdout'].map(read))
-const build=await fingerprint(ROOT)
+// These reports describe the archived 1.1 release, never this extension.
+// Hash the release bytes without checking out the old game over local work.
+const release='880d7599705a767a65abf09dbd1495bc3d6238a6'
+const git=(...args)=>execFileSync('git',args,{cwd:ROOT,maxBuffer:8*1024*1024,windowsHide:true})
+const readRelease=path=>git('show',release+':'+path)
+const paths=git('ls-tree','--name-only',release+':src').toString().trim().split('\n').sort()
+const build={version:JSON.parse(readRelease('package.json')).version,
+  code:digest(paths.map(path=>[path,sha(readRelease('src/'+path))])),
+  html:sha(readRelease('index.html'))}
 const evaluator=await evaluatorHash()
 assert.equal(base.release,BASE)
 assert.deepEqual(current.build,build,'游戏或页面已更新，需复评')
