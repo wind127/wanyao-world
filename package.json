@@ -1,0 +1,23 @@
+{
+  "name": "wanyao-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "万妖山 · 鹭江绘卷，一百位人妖共同生活的离线世界模拟器",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js",
+    "test:ui": "node scripts/smoke.js",
+    "test:layout": "node scripts/preview.js",
+    "test:century": "node scripts/century.js",
+    "check": "npm run build && npm test && npm run test:ui && npm run test:layout"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

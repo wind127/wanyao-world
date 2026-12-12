@@ -1,0 +1,7 @@
+node_modules/
+.test-output/
+face-preview.webp
+*.log
+.env*
+*.local
+*.save.json
