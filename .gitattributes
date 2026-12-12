@@ -2,3 +2,4 @@
 *.png binary
 *.webp binary
 index.html linguist-generated=true
+eval/reports/* linguist-generated=true

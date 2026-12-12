@@ -163,3 +163,58 @@ test('铜铃支线四种收束互不串线，可追溯所听到的心愿，后�
   }
   assert.equal(endings.size, 4)
 })
+
+test('同权头条优先昨日少见的题材，玩家当天的行动仍优先', () => {
+  const w = world()
+  w.events = [news(4), news(5), news(5, { id: 'trek', kind: '行旅' })]
+  assert.equal(edition(w).items[0].id, 'trek')
+  assert.equal(chapter(w).events[0].id, 'trek')
+  w.events[1].player = true
+  assert.equal(edition(w).items[0].id, 'e5')
+  assert.equal(chapter(w).events[0].id, 'e5')
+})
+
+test('相隔七日的旧事放满三十日仍逐字一致，包含最早一期的前日题材', () => {
+  const w = world()
+  w.day = 23
+  w.events = [news(7), news(8), news(9), news(9, { id: 'alt', kind: '行旅' }),
+    news(16, { actors: ['a'] }), news(23, { actors: ['c'] })]
+  const page = chapter(w, 23, 'a')
+  assert.equal(page.events[0].day, 16)
+  assert.match(page.title, /旧事/)
+  w.day += 29
+  w.events = w.events.filter(e => e.day > w.day - 45)
+  assert.equal(w.events[0].day, 8)
+  assert.deepEqual(chapter(w, 23, 'a'), page)
+})
+
+test('异地传信不会把收信人写成寄件人，旁人回看不会颠倒还钱方向', () => {
+  const w = world()
+  for (const [tag, kind, text, clue] of [
+    ['part', '纷争', '简行把红绳和伞一起寄还苏绾。', '简行抚平了'],
+    ['letter', '交游', '简行写信，请苏绾再谈一次。', '简行把笔尖']
+  ]) {
+    w.events = [news(5, { actors: ['a'], tag, kind, recipient: 'b', text })]
+    assert.ok(chapter(w).paragraphs[1].includes(clue))
+    assert.deepEqual(chapter(w, 5, 'b').events, [])
+  }
+  w.events = [news(5, { tag: 'return', text: '简行归还了欠苏绾的八文钱。' })]
+  const prose = chapter(w, 5, 'b').paragraphs.join('').replace(w.events[0].text, '')
+  assert.match(prose, /简行/)
+  assert.doesNotMatch(prose, /苏绾/)
+})
+
+test('连续两周接急差时，开场和收束都随活计变化', () => {
+  const w = createWorld(37)
+  const first = new Set(), last = new Set()
+  for (let i = 0; i < 14; i++) {
+    advance(w, { personId: 'pei', id: 'work' })
+    const page = chapter(w)
+    const ending = page.paragraphs.at(-1)
+    first.add(page.paragraphs[0])
+    last.add(ending.slice(-24))
+    assert.ok(page.paragraphs.join('').includes(page.events[0].text))
+  }
+  assert.equal(first.size, 14)
+  assert.equal(last.size, 14)
+})

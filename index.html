@@ -199,6 +199,13 @@ input[type=number]{width:148px}
 .person-link:hover{color:var(--red)}
 .person-link .face{height:32px;width:32px}
 .actions{margin:19px 0}
+.input-error{margin:7px 0;color:#912e20;font-size:14px}
+input[aria-invalid=true]{border-color:var(--red);outline-color:var(--red)}
+.receipt{border-block:1px solid var(--line);padding:13px 0 16px;margin:16px 0}
+.receipt strong{color:var(--teal);font-size:19px;margin-right:12px}
+.receipt small{display:inline-block}
+.receipt .row,.ledger{margin-top:10px}
+.ledger{display:block}
 .wish{padding:15px 18px;margin:20px 0;background:#b8975b1c;border-left:2px solid #a8864d}
 .wish h3{margin-top:0}
 meter{display:block;width:100%;height:11px;border:0;margin-top:8px;accent-color:var(--teal)}
@@ -397,6 +404,59 @@ details{margin-top:11px}
 }
 @media(max-width:360px){
   .calendar{scale:.86}
+}
+.time .year-link,.time .link{min-height:25px}
+.finished{justify-content:space-between;color:var(--teal)}
+#clock>.primary{width:100%}
+@media(max-width:790px),(max-aspect-ratio:1/1) {
+  #clock>.primary{width:auto}
+  .receipt .row{gap:7px}
+  .receipt button{font-size:16px;padding:8px 12px}
+}
+@media(max-width:370px){
+  .receipt button{padding-inline:8px}
+  .time.finished{gap:2px}
+}
+/* In phone landscape the feed sits beside the map. The map handles its
+   own drag gestures, so a page-length map would trap vertical swipes. */
+@media(min-width:580px) and (max-width:790px) and (orientation:landscape) and (max-height:650px) {
+  body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:51px minmax(0,1fr)}
+  #nav{display:flex;padding:0 12px;gap:10px}
+  .brand span{font-size:26px}
+  .brand i{font-size:10px}
+  nav{flex:1;height:100%;border:none;gap:7px;justify-content:space-evenly}
+  nav button{font-size:14px;padding-bottom:0}
+  .tools{gap:0}
+  .tools .tool{width:30px}
+  main{grid-template-columns:minmax(0,1fr) clamp(236px,38vw,286px);grid-template-rows:minmax(0,1fr)}
+  #clock{display:block;padding:6px 10px 9px}
+  #clock>.primary{width:100%}
+  .time{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px}
+  .control .primary{width:auto;flex:1}
+  .control .tool,.speed{width:38px}
+  .tabs{gap:5px;margin:0 9px}
+  .stream{padding-inline:11px}
+  .event{gap:9px}
+  .event .face{width:32px;height:32px}
+  .excerpt-link strong{font-size:16px}
+  .feed-title{padding-inline:10px}
+}
+@media(min-width:580px) and (max-width:960px) and (orientation:landscape) and (max-height:650px) {
+  .mark{padding:0;transform:translate(-50%,-60%) scale(var(--inverse))}
+  .mark span{font-size:14px;padding:5px 8px;letter-spacing:0}
+  .mark small,.calendar .season{display:none}
+  .mark[data-do="place:ridge"]{top:27%!important}
+  .mark[data-do="place:gorge"]{top:29%!important}
+  .mark[data-do="place:kiln"]{top:72%!important}
+  .calendar{top:6px;left:8px;scale:.91;padding:5px 9px;height:32px}
+  .calendar div{display:flex;align-items:center;gap:6px}
+  .calendar strong{font-size:13px}
+  .calendar div span{font-size:11px;gap:3px}
+  .avatar-dock{left:8px;bottom:8px;scale:.67;transform-origin:left bottom}
+  .bell{right:9px;bottom:8px;scale:.66;transform-origin:right bottom}
+  .zoom{top:6px;right:8px;flex-direction:row}
+  .zoom .tool{width:29px;height:29px}
+  .zoom .tool+.tool{border-top:none;border-left:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -661,8 +721,9 @@ details{margin-top:11px}
     }
     return e;
   }
-  function createWorld(seed = 7321) {
+  function createWorld(seed = 7321, rules = 2) {
     if (!Number.isSafeInteger(seed)) throw new RangeError("山河种子须为整数");
+    if (rules !== 1 && rules !== 2) throw new RangeError("未知的世界规则");
     const w = {
       seed,
       rng: seed >>> 0,
@@ -692,6 +753,15 @@ details{margin-top:11px}
       bold: /好强|好胜|精明|急性子|泼辣|果断|火爆|固执/.test(p.trait),
       generous: /热心|仗义|厚道|护短|心软|温厚|大方|豪爽/.test(p.trait)
     }));
+    if (rules === 2) {
+      w.rules = rules;
+      for (const p of w.people) Object.assign(p, {
+        outlay: 0,
+        invested: 0,
+        lastInvestment: 0,
+        strains: {}
+      });
+    }
     for (const p of w.people) {
       const neighbours = present(w, p.home).filter((b) => b !== p);
       for (let i = 0; i < 3; i++) {
@@ -846,12 +916,30 @@ details{margin-top:11px}
     const flow = { 大雨: 16, 细雨: 6, 晴: -3, 酷暑: -12, 北风: -5, 落雪: 2, 江雾: 1, 多云: 0 };
     w.water = clamp(w.water + Math.round(([45, 53, 52, 46][s] - w.water) * 0.16) + flow[w.weather] + roll(w, 5) - 2);
   }
-  function economy(w) {
+  function settle(w, p, loc) {
+    const lodging = p.home !== loc.id && (w.day + p.age) % 3 === 0;
+    const charcoal = season(w) === 3 && (w.day + p.age) % 5 === 0;
+    const pool = p.coins < 30 * loc.price && (w.day + p.age) % 2 === 1;
+    const cost = Number(!pool) + Number(lodging) + Number(charcoal);
+    p.outlay = Math.min(Math.max(0, p.coins - 2 * loc.price), cost);
+    p.coins -= p.outlay;
+    const spare = Math.max(0, p.coins - 10 * loc.price);
+    p.lastInvestment = w.day % 30 ? 0 : Math.floor(spare / 5);
+    p.coins -= p.lastInvestment;
+    p.invested += p.lastInvestment;
+  }
+  function morningRoster(w) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const loc of w.places) groups.set(loc.id, []);
+    for (const resident of w.people) groups.get(resident.place).push(resident);
+    return groups;
+  }
+  function economy(w, groups) {
     const risk = w.water > 77 || w.water < 24;
     const short = [];
     const losses = [];
     for (const loc of w.places) {
-      const group = present(w, loc.id);
+      const group = groups.get(loc.id);
       const harm = risk && !loc.levee;
       if (loc.levee) loc.levee--;
       const loss = harm ? 6 : 0;
@@ -864,26 +952,35 @@ details{margin-top:11px}
         const org = byId(w.factions, p.faction);
         const pay = 2 + roll(w, 5) + (loc.prosperity >= 70 ? 1 : 0) - (harm ? 2 : 0);
         p.coins += pay;
+        if (w.rules === 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
+          const emergency = Math.min(p.invested, 3 * loc.price - p.coins);
+          p.coins += emergency;
+          p.invested -= emergency;
+          p.drawn = (p.drawn ?? 0) + emergency;
+        }
         if (loc.food > 0 && p.coins >= loc.price) {
           loc.food--;
           p.coins -= loc.price;
           p.hunger = Math.max(0, p.hunger - 1);
           if (random(w) < 0.25) org.coins++;
         } else {
-          p.hunger = Math.min(p.hunger + 1, 9);
-          if (org.coins >= loc.price) {
-            org.coins -= loc.price;
-            p.hunger--;
-            if (random(w) < 0.2) org.power = clamp(org.power - 1);
-          }
+          const donor = w.rules === 2 && p.hunger > 0 && org.coins < loc.price ? w.factions.reduce((a, b) => a.coins >= b.coins ? a : b) : org;
+          if (donor.coins >= loc.price + (donor === org ? 0 : 18)) {
+            donor.coins -= loc.price;
+            if (donor !== org) donor.relief = (donor.relief ?? 0) + 1;
+            p.hunger = w.rules === 2 ? Math.max(0, p.hunger - 1) : Math.min(8, p.hunger);
+            if (random(w) < 0.2) donor.power = clamp(donor.power - 1);
+          } else p.hunger = Math.min(p.hunger + 1, 9);
         }
+        if (w.rules === 2) settle(w, p, loc);
         if (!p.hunger && (p.coins > 40 || p.generous)) p.progress += random(w) < 0.25 ? 1 : 0;
       }
       loc.price = clamp(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8);
       const trend = loc.food < group.length * 2 ? -2 : loc.food >= 100 ? 1 : 0;
       const drift = Math.round((56 - loc.prosperity) / 20);
       loc.prosperity = clamp(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0));
-      if (harm || loc.food < group.length) short.push(loc);
+      const needsAid = w.rules === 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length;
+      if (needsAid) short.push(loc);
       if (harm) losses.push(loc);
     }
     for (const org of w.factions) {
@@ -900,14 +997,15 @@ details{margin-top:11px}
     w.day++;
     weather(w);
     if (actor) play(w, actor, selected);
-    const { short, losses } = economy(w);
+    const groups = morningRoster(w);
+    const { short, losses } = economy(w, groups);
     if (actor && actor.progress >= 100) {
       grant(w, actor);
       w.events[start2].text += "街坊还替" + actor.name + "的心愿凑了三十六文。";
     }
     if (losses.length) {
       const loc = pick(w, losses);
-      const observer = pick(w, present(w, loc.id).filter((a) => a.last !== w.day));
+      const observer = pick(w, groups.get(loc.id).filter((a) => a.last !== w.day));
       if (observer) {
         const flood = w.water > 77;
         record(
@@ -921,9 +1019,11 @@ details{margin-top:11px}
         );
       }
     }
-    dailyScenes(w, actor, short);
+    dailyScenes(w, actor, short, groups);
     const today = w.events.slice(start2);
-    w.events = w.events.filter((e) => e.day > w.day - 45);
+    let first = 0;
+    while (first < start2 && w.events[first].day <= w.day - 45) first++;
+    if (first) w.events = w.events.slice(first);
     return today;
   }
   function select(w, list, score) {
@@ -1195,11 +1295,69 @@ details{margin-top:11px}
     const title = p.name + (p.wishes === 1 ? "的心愿有了眉目" : "又攒下一笔心愿钱");
     record(w, "心愿", p.place, [p], title, "“" + p.goal + "。”" + p.name + "向众人说完这句话，" + sponsors + "。", 4);
   }
-  function dailyScenes(w, actor, short = []) {
+  function correspondence(w) {
+    let oldest = 0, sender, other;
+    for (const a2 of w.people) {
+      for (const id in a2.strains) {
+        if (a2.partner !== id && a2.ally !== id || a2.relations[id] >= 0) delete a2.strains[id];
+      }
+      for (const id of [a2.partner, a2.ally]) {
+        if (!id || a2.relations[id] >= 0) continue;
+        const since = a2.strains[id] ??= w.day;
+        const delay = w.day - since;
+        if (delay < 10 || delay <= oldest || a2.last === w.day) continue;
+        const b2 = byId(w.people, id);
+        if (b2.last === w.day) continue;
+        oldest = delay;
+        sender = a2;
+        other = b2;
+      }
+    }
+    if (!sender) return false;
+    const a = sender, b = other;
+    const present2 = a.place === b.place ? [a, b] : [a];
+    const sever = a.partner === b.id && Math.min(opinion(a, b), opinion(b, a)) <= -20;
+    const mark = a.ally === b.id && !sever ? "铺子里那场争执" : "上回的气话";
+    let event;
+    if (sever) {
+      a.partner = b.partner = null;
+      const shop = a.ally === b.id;
+      if (shop) a.ally = b.ally = null;
+      event = record(
+        w,
+        "纷争",
+        a.place,
+        present2,
+        a.name + "寄还了旧日的红绳",
+        a.name + "把红绳卷在信里，托人交给" + b.name + "。“往后各过各的。你落在我这儿的那把伞，一道捎回去了。”" + (shop ? "两个人合开的铺子也分了账。" : ""),
+        5,
+        false,
+        "part"
+      );
+    } else {
+      change(a, b, 22, 22);
+      event = record(
+        w,
+        "交游",
+        a.place,
+        present2,
+        a.name + "请人捎去一封家书",
+        a.name + "提笔写起" + mark + "，写了三张纸，最后只给" + b.name + "捎去一行字。“我那天也有不对。赶集时，留个空给我说两句。”",
+        3,
+        false,
+        "letter"
+      );
+    }
+    event.recipient = b.id;
+    delete a.strains[b.id];
+    delete b.strains[a.id];
+    return true;
+  }
+  function dailyScenes(w, actor, short = [], groups = morningRoster(w)) {
     if (actor) actor.last = w.day;
     milestone(w);
     for (const loc of w.places) {
-      const pool = present(w, loc.id).filter((p) => p.last !== w.day);
+      const pool = groups.get(loc.id).filter((p) => p.last !== w.day);
       const a = select(w, pool, (p) => (w.day - p.last) * 0.9 + (p.lead ? 3 : 0) + p.hunger * 2);
       if (!a) continue;
       if (pool.length === 1 || random(w) < (short.includes(loc) ? 0.36 : 0.15)) harvest(w, loc, a);
@@ -1207,7 +1365,8 @@ details{margin-top:11px}
     }
     journey(w);
     council(w, short);
-    const extra = 1 + roll(w, 3);
+    const letter = w.rules === 2 && correspondence(w);
+    const extra = 1 + roll(w, 3) - Number(letter);
     for (let i = 0; i < extra; i++) {
       const a = select(w, w.people.filter((p) => p.last !== w.day), (p) => p.lead ? 3 : 0);
       if (!a) break;
@@ -1481,7 +1640,7 @@ details{margin-top:11px}
     if (optionId === "reed" || optionId === "kiln") s.route = optionId;
     pei.coins -= choice.cost;
     if (!choice.action) pei.last = w.day + 1;
-    const wishes = pei.wishes;
+    const wishes2 = pei.wishes;
     const today = advance(w, choice.action ? { personId: "pei", id: choice.action } : null);
     if (optionId === "pay") source.prosperity = cap(source.prosperity + 3);
     const actors = [pei];
@@ -1502,7 +1661,7 @@ details{margin-top:11px}
       kind: s.ending ? "心愿" : "奇遇",
       actors: actors.map((p) => p.id),
       title,
-      text: wages + dike + report + (pei.wishes > wishes ? "街坊还替裴野的心愿凑了三十六文。" : ""),
+      text: wages + dike + report + (pei.wishes > wishes2 ? "街坊还替裴野的心愿凑了三十六文。" : ""),
       weight: 5,
       player: true,
       tag: "bell",
@@ -1523,13 +1682,15 @@ details{margin-top:11px}
   }
 
   // src/session.js
-  var VERSION = "lujiang/1";
+  var VERSION = "lujiang/2";
+  var LEGACY = "lujiang/1";
   var LIMIT = 36e3;
   var DEFAULT_SEED = 7321;
-  function start(seed = DEFAULT_SEED) {
+  function start(seed = DEFAULT_SEED, version = VERSION) {
     if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw new Error("种子须为 0 到 4294967295 的整数");
+    if (![VERSION, LEGACY].includes(version)) throw new Error("未知的存档版本");
     const game2 = {
-      w: createWorld(seed),
+      w: createWorld(seed, version === LEGACY ? 1 : 2),
       actions: [],
       role: "",
       stars: ["pei", "shi", "zhi", "shen"],
@@ -1585,7 +1746,7 @@ details{margin-top:11px}
     } else chronicle(session, advance(w));
   }
   function pack({ w, actions, role, stars }) {
-    return JSON.stringify({ version: VERSION, seed: w.seed, day: w.day, actions, role, stars });
+    return JSON.stringify({ version: w.rules === 2 ? VERSION : LEGACY, seed: w.seed, day: w.day, actions, role, stars });
   }
   function restore(text, until) {
     const fail = () => {
@@ -1598,8 +1759,8 @@ details{margin-top:11px}
     } catch {
       fail();
     }
-    if (!data || data.version !== VERSION || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail();
-    const game2 = start(data.seed);
+    if (!data || ![LEGACY, VERSION].includes(data.version) || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail();
+    const game2 = start(data.seed, data.version);
     const { actions, stars, role, day } = data;
     const known = (id) => game2.w.people.some((p) => p.id === id);
     if (!Array.isArray(stars) || stars.length > 100 || !stars.every(known) || role !== "" && !known(role)) fail();
@@ -1623,7 +1784,7 @@ details{margin-top:11px}
     if (day >= game2.w.day - 29) return game2.w;
     if (game2.recent && day <= game2.recent.day && day >= game2.recent.day - 29) return game2.recent;
     const base = Math.floor(day / 720) * 720;
-    const world = base ? JSON.parse(game2.checkpoints.get(base)) : createWorld(game2.w.seed);
+    const world = base ? JSON.parse(game2.checkpoints.get(base)) : createWorld(game2.w.seed, game2.w.rules ?? 1);
     const end = day + 14;
     for (const [when, actor, choice] of game2.actions) {
       if (when <= world.day) continue;
@@ -1653,7 +1814,22 @@ details{margin-top:11px}
   var cast = (world, e) => e.actors.map((id) => byId2(world.people, id)).filter(Boolean);
   var priority = (e) => 10 * e.weight + (e.player ? 24 : 0);
   var newsOrder = (a, b) => priority(b) - priority(a);
-  var issue = (world, day) => day > world.day || day < 1 ? [] : world.events.filter((e) => e.day === day);
+  function ranked(world, items) {
+    items.sort(newsOrder);
+    if (items.length > 1 && items[0].day > 1 && !newsOrder(items[0], items[1])) {
+      const tied = items.filter((e) => !newsOrder(e, items[0]));
+      const seen = /* @__PURE__ */ new Map();
+      for (const e of world.events) {
+        if (e.day === items[0].day - 1) seen.set(theme(e), (seen.get(theme(e)) ?? 0) + 1);
+      }
+      const times = (e) => seen.get(theme(e)) ?? 0;
+      const fewest = Math.min(...tied.map(times));
+      const top2 = pick2(tied.filter((e) => times(e) === fewest), `front/${world.seed}/${items[0].day}`);
+      items.unshift(...items.splice(items.indexOf(top2), 1));
+    }
+    return items;
+  }
+  var issue = (world, day) => day > world.day || day < 1 ? [] : ranked(world, world.events.filter((e) => e.day === day));
   var count = (events) => new Set(events.flatMap((e) => e.actors)).size;
   function pick2(values, key) {
     let n = 2166136261;
@@ -1669,7 +1845,7 @@ details{margin-top:11px}
     return [...groups.values()].sort((a, b) => b.length - a.length)[0];
   }
   function edition(world, day = world.day) {
-    const items = issue(world, day).sort(newsOrder);
+    const items = issue(world, day);
     const first = items[0];
     if (!first) {
       return { headline: "此期未存", lead: "请翻阅有记录的日子。", items, columns: [] };
@@ -1997,6 +2173,60 @@ details{margin-top:11px}
         "“喊一嗓子给街坊听听！”",
         "@还没张嘴，外头便有人替着吆喝起来。隔壁开铺子的连声叫好，笑说以后再没人帮着看铺，只管隔墙喊一声。",
         "新牌子还散着木头的香气。隔壁先探了个脑袋过来，压低嗓子问：“眼下能匀一个人过来不？我实在憋不住了。”"
+      ],
+      [
+        "门槛上两只脚",
+        "“你先进，咱俩别在这儿耗着。”",
+        "两人让了又让，最后@喊了声起，一左一右，同时抬脚。两边鞋跟一道落下，差点踩到伏在门里的小花猫。",
+        "头个进门的是谁？伙计后来作证，那日第一个迈过去的，有四只脚。"
+      ],
+      [
+        "头一笔买卖",
+        "“给个开张的便宜，成不成？”",
+        "上门讨便宜的，偏是挂招牌的老木匠。@笑问哪有这么早来讨价的，连铺面上写着什么都还没看见。",
+        "木匠拍了拍怀里的墨斗。“我能不知道？打头一个字起，都是我落的墨。”"
+      ],
+      [
+        "两串钥匙",
+        "“锁只买一把，钥匙配两把。”",
+        "锁匠临走时，从围裙兜里摸出两把黄澄澄的钥匙。@拿起一把走了两步，又转回来，把另外一把试了试。",
+        "两把钥匙都好用。临到关门，又一同掏了出来，碰在一起，活像门边多添了一只铃铛。"
+      ],
+      [
+        "开张扫帚",
+        "“往里扫，哪有开张头一天就往外扫的？”",
+        "门前的木屑还没收拾，便有老街坊来教生意经。@把扫帚掉了个头，殷勤地请教起来。",
+        "两堆木屑扫到一处。老街坊夸完两句，正要走，背后又有人喊。“老人家，如今这一堆，往谁家搁啊？”"
+      ],
+      [
+        "借个肩膀",
+        "“再往上托一托，差一根指头！”",
+        "梯子短了一截，@一低头，瞧见有人把肩膀送了过来。底下说只管踩，顶上倒迟疑了好半天。",
+        "那块肩头留了个鞋印。@抬手去拍，叫人拦住了。“等回家让小的瞧瞧，这块招牌我也出过力。”"
+      ],
+      [
+        "半张红纸",
+        "“笔给我，让我也写半张。”",
+        "@接过笔，抿了抿笔锋。来贺喜的秀才早写满头半张，剩下巴掌大的地方，还得挤两家的名字。",
+        "匾上两个名字一样大。纸上两个名字也一样大，只是写得太小，来看的人一个个凑得鼻尖挨着了纸。"
+      ],
+      [
+        "招牌先见水",
+        "“借个盆来，我得先看看正不正。”",
+        "@在门前摆了半盆水，等水纹静下来，仰头看看，又低头看看。木匠蹲在一边，也跟着往水里瞧。",
+        "水里的字忽然抖了起来。两人赶忙去扶门框。远处一头小毛驴甩着尾巴踱过来，蹄声得得。"
+      ],
+      [
+        "谁记账",
+        "“你管进，我管出，算盘摆当中。”",
+        "@把算盘往桌子中间一搁，划出两块地方。正巧一只燕子从梁底下掠过去，叼了草根来搭窝。",
+        "燕子进进出出忙了半日。开门头一天，梁底下那宗买卖倒做得最勤。"
+      ],
+      [
+        "只接一桩",
+        "“招牌挂上去，头一桩买卖可得一起做。”",
+        "老街坊听了，偷偷拉住@，说就怕同时进来两个主顾。话还没说完，两个主顾果真并肩到了。",
+        "两位客人对望一眼，笑出了声。原是一家子，路上商量好，要看看新铺子里谁说了算。"
       ]
     ],
     breach: [
@@ -2016,7 +2246,61 @@ details{margin-top:11px}
         "散伙饭",
         "“谁来付这顿饭钱？”",
         "送饭的拎着两层食盒，在门槛前站了好久。@望了眼食盒上的字，一层写着一家姓，倒跟门头上的铺牌很配。",
-        "食盒又原样拎了回去。次日一早，饭铺门口添了行新字。合点的饭菜，劳烦先付了再送。"
+        "食盒又原样拎了回去。当晚饭铺门口添了行新字。合点的饭菜，劳烦先付了再送。"
+      ],
+      [
+        "柜台的中线",
+        "“粉线在哪儿？照旧弹一道。”",
+        "@在柜台底下摸了半日，摸到一截打了结的旧棉线。开张那天，两人拿这根线量过地方。",
+        "线一抖，桌面上便多了道白印子。正巧压在两个圆圆的茶渍中间，泾渭分明。"
+      ],
+      [
+        "柜底那把尺",
+        "“这把尺是谁带来的？”",
+        "来帮着收拾的伙计高高举起一根竹尺。@瞧着眼熟，想了又想，实在说不上来。",
+        "伙计把尺翻过来，背面两行小字，记的是两人初回摆摊那天，连桌带凳要占的地方。"
+      ],
+      [
+        "对门听见了",
+        "“别关门。让对门的人听个明白。”",
+        "@伸手抵住门框，对面三家铺子却都安安静静，原先站在门边的人也悄悄退了回去。",
+        "一直到收市，对门才有个小徒弟怯生生跑来。“我师父问，两家往后，还能来同一家买茶叶么？”"
+      ],
+      [
+        "一本账分几册",
+        "“把我写的那几页揭下来。”",
+        "书脊上还缠着新麻线。@用指甲把线挑起来，翻开发觉头一页上就有两个人的字。",
+        "翻到末了一页，两种笔迹还挨在一块儿。线松了，纸也散了，一张也没带走。"
+      ],
+      [
+        "一盏灯归谁",
+        "“桌椅分好了，梁上那盏怎么算？”",
+        "@抬头看去，那盏积了一层灰的油灯还挂在老地方。灯芯短得没法再剪，底下倒存着半指深的油。",
+        "两人走了，伙计把灯点上。火苗晃了两晃，把铺子里照得格外空。"
+      ],
+      [
+        "请人带句话",
+        "“告诉来送菜的，明儿少送一份。”",
+        "@交代完这句，又喊住跑腿的。想添一句话，到底没说出口。跑腿的年纪小，傻站着等。",
+        "跑到街口，那孩子忽然又折回来。一份菜还得留下，那留下的这份，该往哪里送呢？"
+      ],
+      [
+        "分开走",
+        "“你走大道，我走小路。”",
+        "@从柜下拿出两双木屐，各摆在门槛的一头。咬住嘴唇，没再提那句沿路搭个伴的话。",
+        "大道小路在半里外头碰了头。两个从来赶着抄近道的人，今儿谁都走得极慢。"
+      ],
+      [
+        "最后一张凳",
+        "“留一张吧。歇口气再搬。”",
+        "长凳已经堆到墙边，@又拖出来一张。凳面中间微微凹下去，坐在两头的人，总要往当中滑。",
+        "凳子终究没派上用场。搬走的时候，伙计特意将它放在最上头，怕路颠，把那两条老腿也颠散了。"
+      ],
+      [
+        "再喊一声",
+        "“今儿算谁当家？”",
+        "外头老主顾还拿开张那天的话逗趣。@听了，伸手挑起帘子，张了张嘴，把人让进屋里。",
+        "老主顾沉默了好久。临走没叫掌柜，隔着门帘，把两个人的名字各喊了一遍。"
       ]
     ],
     return: [
@@ -2031,6 +2315,90 @@ details{margin-top:11px}
         "“你信不信，钱也认得回家的路？”",
         "案上八枚铜钱码得整齐，@拨出一枚，边沿磕了个米粒大的缺。原先那一把里头也有这么一枚。两人低头瞧了又瞧。",
         "钱收进了荷包，还听见轻轻一响。隔着布摸一摸，那个小缺口恰好冲外头。"
+      ],
+      [
+        "只差个谢字",
+        "“让我先把话说完，今儿不许抢。”",
+        "@在路上练得熟，连拱手该拱多高都想好了。真见了面，那双手往上一抬，差点撞翻人家端着的茶碗。",
+        "说好的一声谢，倒还是叫人家抢了先。两人对着半盏打翻的茶水，争着拿袖子去擦。"
+      ],
+      [
+        "铜钱上的米香",
+        "“闻闻，新米香不香？”",
+        "@摸出的荷包瘪瘪的，哪里装得下一把米？旁人凑过去闻，竟真有股米香。",
+        "原来这八文攒一枚，就往家里米瓮里头放一枚。拿的时候用筛子一筛，筛得出铜钱，筛不掉那点香气。"
+      ],
+      [
+        "桥南桥北",
+        "“幸好你走得慢。再晚一步，我可要过桥追你了。”",
+        "@一手捂着腰间的口袋，一手撑膝，弯腰喘了三口气。等在桥头的那位笑了，“又没催你，跑什么？”",
+        "到了该分手的时候，谁都不急着走了。两人在桥栏上一倚，一直聊到旁边的人借过，才肯挪窝。"
+      ],
+      [
+        "藏在帽沿里",
+        "“先替我接着，万一滚了只管喊。”",
+        "@把草帽摘下来，倒扣在膝头。手指顺着帽沿一捋，两束缠在一起的草茎下面，还真有个小口袋。",
+        "草帽戴回头顶，帽沿往上翘了一大截。@抬手压了两次，忍不住笑起来。“怪不得这几日老觉着脑袋沉。”"
+      ],
+      [
+        "隔墙的咳嗽声",
+        "“借一步说话，别惊动隔壁。”",
+        "隔壁是个出了名的快嘴。@看着墙头那顶动来动去的小帽，索性把人引到一旁，凑到近处才肯开口。",
+        "回去路上快嘴探出头来问，什么稀奇事要背着人？@笑道：“哪敢背着您，这话还等着您帮我传出去呢。”"
+      ],
+      [
+        "掌柜的耳朵",
+        "“这回请掌柜的听个响。”",
+        "掌柜的一辈子跟钱打交道，爱夸自家耳力。@背过身，把手里的铜钱一枚一枚落到柜上。",
+        "“八文钱。”掌柜的闭着眼睛答，停了停，又说，“还有一句好话。”"
+      ],
+      [
+        "铜子底下的毛边",
+        "“等会儿，这一个先别拿。”",
+        "@从当中挑出个长了毛边的，在石头上轻轻磨。那一小圈铜边磨得再也不扎手了，才肯松口气。",
+        "“怕我嫌弃？”@摇头，往那只旧荷包上一指。“你那底儿，可经不起这么个刮法。”"
+      ],
+      [
+        "八个纸包",
+        "“先拆最小的，那个好拆。”",
+        "打开一只小纸包，里头一文钱。再开一只，还是一文钱。@带来的纸包一个比一个大，拆到后来，纸摊了一地。",
+        "有人问这又是什么讲究。@拾起地上的旧纸，叠了叠。“从前手上有一个花一个，得给自己添点儿麻烦。”"
+      ],
+      [
+        "捎个口信",
+        "“脚下留一步！还有句话托你带回去。”",
+        "@从后头追上来，手心都是汗。当初垫钱那天，旁边一个拖着鼻涕的小娃还问过，借出去的钱能不能长大。",
+        "“替我回那小的，钱没长大。下回要是轮到我垫，我记得怎么垫了。”"
+      ],
+      [
+        "这一笔划哪儿",
+        "“你那本账呢？我可得亲手划。”",
+        "账本倒是带了。@从前往后翻了半天，夹在里头的枯叶落下来一片，没见哪页上有自己的名字。",
+        "“没写，怕你瞧着不舒坦。”@拿手在心口比了一下。“那我在这儿划，你可瞧好了。”"
+      ],
+      [
+        "鱼篓当盘子",
+        "“借只深些的篓子，眼下正有用处。”",
+        "@找了只旧鱼篓，搁在两人中间。这条小路靠着水，铜钱一滚，便不知便宜了哪条鱼。",
+        "当真滑下去一枚，落进篓底，咕噜噜转了两圈。蹲在旁边的馋猫白等了这一回，甩甩尾巴走了。"
+      ],
+      [
+        "换只手接",
+        "“换那只手接。上回你用的是左手。”",
+        "@记得清楚，那天有只左手伸过来，拇指上有一圈刚磨破的茧。眼下那地方已经长出一小片粉红的新肉。",
+        "“这么点事你都记得？”@点点头。“不光记得，还记得你那日把我袖子也拉破了。这个就算了。”"
+      ],
+      [
+        "拣出个圆满",
+        "“你瞧，铜钱摆成花，正中间还少一个。”",
+        "@一边说，一边将铜钱排成一圈。旁边的孩子伸长了颈子，等那第九个落下来。",
+        "当中那点空白，末了落下一瓣野花。孩子收回手，认真地说：“这才齐了。”"
+      ],
+      [
+        "包袱掂一掂",
+        "“先不忙着走，我也来送你一程。”",
+        "@接过最沉的那包，放在脚边。想说几句好听的话，开口却只挤出一声短笑。",
+        "行李再拎起来时，竟有些轻了。路边的人说是站稳了的缘故，@迈步走出几十丈，脚下还是轻快得很。"
       ]
     ],
     relief: [
@@ -2112,6 +2480,176 @@ details{margin-top:11px}
       "那根竹尺终于落了底，只比胳膊长一点。藕丝从缸沿一路牵到门口，三把尺子接起来也量不完。"
     ]
   };
+  var witnesses = {
+    gorge: [
+      "三道水纹",
+      "“这一块地方，从前能站人么？”",
+      "@卷起裤腿，探脚点了点新冒出来的泥。水里几道浅纹荡出去，越过脚面，一直铺到对岸。",
+      "最后一圈水纹散了。泥上留下两个浅浅的脚窝，一个朝着岸，一个朝着那条小鱼游远的地方。"
+    ],
+    town: [
+      "试着往井里喊",
+      "“底下那位，多谢啦！”",
+      "好些人伏在井沿，等着听一句回话。@把绳子一匝一匝绕在辘轳上，绳头还挂着几根雪白的细须。",
+      "原声儿兜了好大一个圈，叫井壁还了回来。井里的人也道了声谢，就是听着，嗓子跟@一般无二。"
+    ],
+    ridge: [
+      "开在脚底的茶花",
+      "“沿着这条路，能走回原处么？”",
+      "一路上最怕迷路的挑夫扯了扯@的袖子。@指着脚底，叫人轻轻抬脚。草鞋底上沾了好些细白的花粉。",
+      "去时跟着旁人的脚印，回来只消找自己的。挑夫走在头里，逢人便说，今日走了条开花的路。"
+    ],
+    ferry: [
+      "船板底下的秋天",
+      "“把耳朵贴上来，听听谁在船上走路。”",
+      "船身一晃，底下便有一阵沙沙声。@按住船板，明明一个人也没有，偏像一群穿软鞋的孩子在跑。",
+      "袋子从船舱里抬出去，声响也跟着上了岸。一个孩子光脚追着听，拍着手说，原来米也会走路。"
+    ],
+    reed: [
+      "唱低了半拍",
+      "“头一句是打哪头起的？”",
+      "@把两手合成个小小的喇叭，贴着耳根往四面转。左边的芦花动了动，右边的也跟着动，前后只差半拍。",
+      "后来有人问哪头唱得好。@指着菱角上两只尖，“你问它去，左右两边，它都听着了。”"
+    ],
+    kiln: [
+      "听穗子远行",
+      "“眼睛闭上。说说看，咱们到了哪儿？”",
+      "@朝几个做泥坯的招招手，叫他们挨个儿听。一个说到了渡口，一个说像是到了家门前的小溪边。",
+      "年纪最大的窑工听得眼眶都红了。离家二十年，今儿靠着一捧谷子，一眨眼便回去了。"
+    ],
+    dye: [
+      "一缸两种青",
+      "“你们瞧，这缸青里还藏了一种青。”",
+      "@捞起袖口，水珠顺着胳膊淌到手腕上。有人拿了刚上色的布来比，怎么比都差了那么一丝。",
+      "那一丝青色兀自在缸里摇晃。拿布的人莞尔，“我说怎么染不出来。咱们这缸里，怕还得添几条游鱼。”"
+    ]
+  };
+  var redThreads = [
+    ...scenes.情缘,
+    [
+      "结打在里头",
+      "“让我看看，是哪只手？”",
+      "@把手往身后一背，走近两步，又忍不住笑着伸出来。两只手腕碰到一处，脉搏跳得极快。",
+      "打结的地方藏在里头，旁人看不见。每回抬手，那块小小的凸起就往腕上一碰，提醒一回。"
+    ],
+    [
+      "药铺外头的红线",
+      "“这颜色，洗几回会褪？”",
+      "卖绳的药铺伙计拿手蘸了点水，往自个儿袖子上一抹。@瞧着白袖口半点没染，才松一口气。",
+      "药铺伙计瞧见这一幕，翻起袖口，里头一道浅浅的红印。臊得躲进门去，半天没敢探头。"
+    ],
+    [
+      "先认个暗号",
+      "“往后人多了，怎么找得着你？”",
+      "隔着来来往往的人，@举起一只手，试着挥了挥。远处也跟着举起一只手，像水里一双试飞的鸟。",
+      "回去时谁也没用上那个暗号。两只袖口挨在一处，过桥时才略微松开，给人让了让。"
+    ],
+    [
+      "年节往哪边去",
+      "“先把头一回上谁家吃饭说清楚。”",
+      "@拿根细枝在地上划，一边一个灶头。中间那段路倒好办，脚程快的，半日便能走个来回。",
+      "细枝又在地上划了一横。一头搭个灶，一头搭个灶，把桌子搬到当中，谁家也不用抢了。"
+    ],
+    [
+      "胭脂借了光",
+      "“胭脂省下了。你拿镜子来瞧。”",
+      "梳头的婆婆把小铜镜往外一递。@往里头一瞧，镜子里两张脸，脸颊都是红的。",
+      "镜子早还回去了。婆婆打帘进去时忍不住又笑，“早知道你俩凑一块儿有这等好处，哪还用买我的胭脂。”"
+    ],
+    [
+      "半句话换一根绳",
+      "“这话你先说一半，剩下的我来。”",
+      "@几次开口，才说到往后两个字，另一个声音便赶上来。两个人你让一句，我让一句，谁也没说全。",
+      "等走了老远，才听见两个声音并作一个。先前那半句话，总算说到一块儿去了。"
+    ],
+    [
+      "把绳藏好",
+      "“袖子往下拉。隔壁那位眼睛可尖了。”",
+      "@低头捋了捋袖子。隔壁那位果然倚着门框望过来，等到两人都转过身了，才慢慢把头缩回去。",
+      "门框后头传来个年轻声音。“别藏啦。今早那两截红绳，都是打我摊上买走的。”"
+    ],
+    [
+      "长一寸短一寸",
+      "“你先试试，太长了还能再绕一圈。”",
+      "@用手指捏着两头，试了又试。另一个人也捏着拳头不肯松，直到两只手心都攥热了。",
+      "一握拳头，两处绳结都落在腕子内侧，刚好碰到一处。原先多算的那一寸，留得实在好。"
+    ],
+    [
+      "问个吉日",
+      "“今儿宜不宜说件大事？”",
+      "摆摊看日子的老先生翻了半本书，看@等得急，索性把书往旁边一推。先说说，愿意听这件大事的人，可已经来了？",
+      "老先生给那一页书折了个小角。后来有人问起，便指着说，亲眼见过了，这天好。"
+    ]
+  ];
+  var wishes = [
+    ...scenes.心愿,
+    [
+      "先算够几步",
+      "“念得慢点，我好拿石子记。”",
+      "旁边有个不识字的老人，听@说一句，便在手边放下一颗小石头。一直摆到膝前，还有人怕不够，又捧了一把来。",
+      "老人用鞋尖轻轻一拨，一行石子让开个缺口。“这一步，今儿算你走过去了。”"
+    ],
+    [
+      "一字比一字响",
+      "“再说一遍，叫后头的人也听听。”",
+      "@头一回说只动了动嘴唇，第二回有近处的跟着点头。第三回，索性站到了石头上。",
+      "人堆散开，远处还有句话荡回来。@拿手贴着耳朵，等自己的声音走了老远。"
+    ],
+    [
+      "鞋带松了",
+      "“先别忙着恭喜，帮我挡一挡。”",
+      "@忽然蹲下去系鞋带。熟人替着挡了半晌，低头瞧了瞧，鞋带好端端系着，两滴水倒先落在了鞋面上。",
+      "等鞋带终于解开，又扎紧了，@站起身，笑眯眯地冲熟人拱手。“方才那声恭喜，再说一次。”"
+    ],
+    [
+      "一只旧布袋",
+      "“这个袋子，今儿可算用得着了。”",
+      "@抖开个巴掌大的布袋，针脚密密匝匝，布上的花样还是好多年前街上最时兴的那一种。",
+      "旁人劝换个新的。@却摸了摸袋底那一排歪针脚，笑着说，“这袋子陪着我等到今天，总得叫它也高兴一回。”"
+    ],
+    [
+      "来听个尾音",
+      "“我爹叫我来听个尾音，回去好学给他。”",
+      "人堆里钻出来个缺牙的孩子，扯了扯@的衣角。他爹腿脚不便，平日最爱听街坊说起谁家有了好消息。",
+      "孩子踮着脚听完，一溜烟跑出去几丈远，又停在路口，把众人喝彩的那一声也牢牢记下了。"
+    ],
+    [
+      "改日请你吃饼",
+      "“今儿不买。改日头一炉，给我留个大的。”",
+      "经过饼摊，@摸了摸钱袋，硬生生把脚步拐了个弯。饼摊师傅早晓得缘由，特意把锅盖压得紧紧的。",
+      "众人散去，饼香才从锅盖底下漏出来。@深吸了一口，朝卖饼的眨眨眼。“再早一会儿，我可真要忍不住了。”"
+    ],
+    [
+      "小算盘拨到头",
+      "“你教我个法子，这么些珠子，哪一排先动？”",
+      "@把算盘搁上膝头。隔壁的学徒弯下腰，手指一拨，熟练得很，偏偏拨到末了一格，忽然停了下来。",
+      "学徒摸摸后脑勺。“这格我来前还空着。现在嘛，你自己添上去。”"
+    ],
+    [
+      "堵在喉咙口",
+      "“有口凉茶么？就一口。”",
+      "茶碗递到眼前，@只把嘴唇沾湿了一点。原先有好些话，想起来一句挨着一句，临出口，竟全堵住了。",
+      "再喝时，滚过喉咙的那口凉茶带着甜味。茶摊主人赌咒，壶里没搁一粒糖。"
+    ],
+    [
+      "话藏在纸背",
+      "“我昨儿都写好了，劳驾念给大伙儿听。”",
+      "接纸的瞧了一会儿，低声说字认得，事也晓得，可要把这话说得叫人肯听，还得@亲自来。",
+      "纸翻到背面，另有一行小字。字比正面还小，凑近了看，写的是一声早早备好的多谢。"
+    ],
+    [
+      "这一回不许赖账",
+      "“说好了，真有这一天，要让我第一个知道。”",
+      "来人气喘吁吁，鞋还有一只没穿好。@把人往身边一拉，挨着站稳，“还没开口呢。等的就是你。”",
+      "那位赶来的亲友一直竖着耳朵听，这会儿才舍得蹲下去把鞋穿好。抬起头来，眼睛比来的时候亮。"
+    ],
+    [
+      "拿个大碗来",
+      "“拿小了，这回换个大些的来。”",
+      "摊主将信将疑，端来只盛汤的粗瓷碗。@拿手指头往碗沿轻轻一敲，声音传到远处，招来好几个看热闹的。",
+      "钱落在碗里，叮叮咚咚，听着格外热闹。那只大海碗，叫@捧在手上小心地晃了好几圈。"
+    ]
+  ];
   var projects2 = {
     pei: [
       "今日的渡钱",
@@ -2400,31 +2938,281 @@ details{margin-top:11px}
       ];
     }
   }
+  var shifts = {
+    急差: [
+      [
+        "饭凉了几回",
+        "“替我把碗扣上，苍蝇多。”",
+        "@打饭摊前跑了三回。头回说等会儿吃，第二回说快了，第三回连话都顾不上，伸出两根指头比了比。",
+        "摊主揭开扣碗，底下一碗饭一碗汤。“两碗。猜着你饿啦。”@接了筷子，没好意思说，比的是还剩两趟。"
+      ],
+      [
+        "捆绳的活扣",
+        "“这个结谁打的？当真跟我有仇。”",
+        "@咬着绳头，两只手把死扣松开半寸。雇主急着催，说割了也成。@只问他，明儿的货拿什么捆？",
+        "收工的时候，原先那条绳子好端端盘在门口。当中藏着个活扣，往外一拽，像蛇一样顺顺溜溜地游了出来。"
+      ],
+      [
+        "搭错了肩",
+        "“别催，让我匀匀这两头的分量。”",
+        "一头大一头小两包东西，旁人都说大的沉。@把小包往秤上一挂，秤杆子嗖地翘起来，险些刮着掌柜的鼻子。",
+        "小包解开，里头一摞铜铸的大锁。大包也解开了，满满当当一兜子，都是包锁用的稻草。"
+      ],
+      [
+        "错一扇门",
+        "“东头第三家？这儿明明有两家都写着三。”",
+        "@把货搁在门槛上，朝两边各探了半个脑袋。东边的老人说往西，西边的孩子伸手往东指。",
+        "两扇门同时往里一开，一老一小隔着同一个院子大声招呼。@靠着门框笑了好一阵，白跑这半条街。"
+      ],
+      [
+        "短半寸的扁担",
+        "“借你这副担子使使。谁说短了挑不动？”",
+        "活儿堆在巷口，偏那条巷子最窄处，横着也就一根扁担长。@在人堆里挑了半日，挑出个旁人不要的。",
+        "扁担递回来时两头都带着墙灰。主人拇指一抹，掂了掂，回身给它找了个最顺手的地方挂着。"
+      ],
+      [
+        "招牌朝里",
+        "“劳驾把招牌翻一面，要不今晚回不了家。”",
+        "@这头才接下活计，那头又有人来问可还接得下。旧木牌一翻面，背后干干净净，门前这才消停。",
+        "临走把牌子翻回来，正面朝外。转过街角，回头一瞧，牌子又翻过去了。大约掌柜的也想早点回家。"
+      ],
+      [
+        "不响的铃铛",
+        "“有个小铃铛么？给这车装一个。”",
+        "车轮一动，咯吱声听得半条街都往回望。@偏要拴铃。雇主拿手一指前头，说凭这响动，谁还能听不见？",
+        "搬空了货，轮轴没了分量，车从背后滑过来，果真一点儿声也没有。倒是那粒小铜铃，叮的一声，替大伙儿让开了路。"
+      ],
+      [
+        "泥手印",
+        "“等一下！我这一手泥，拿不了钱。”",
+        "@跑完最后一趟，往褂子上擦了两下，越擦越黑。东家递过来一张粗麻纸，先叫按个印。",
+        "纸上五根手指印得分明，唯独中间一截空白。@翻过掌心一看，磨破的那道口子，自己倒先合上了。"
+      ],
+      [
+        "够不够一炷香",
+        "“你那炷香，拣支粗的点成不成？”",
+        "雇主笑着把香往灰里一插。@捋了袖口，低头就干。时不时抬眼瞟一眼，香头红得好生起劲。",
+        "拿钱时@忍不住问，还剩多少？雇主把香炉递过来，炉里歪歪扭扭一小截红香，底下接着一大截没烧着的。"
+      ],
+      [
+        "一车空篓",
+        "“别一趟趟跑，全摞到一块儿去。”",
+        "话听着容易。@看着满地篓子，先伸手挑起一只，在里头试了三回，才找到个能套进去的。",
+        "原先摆满半个院子的篓子，挪到车上只占一小角。@往车边一坐，正好给自个儿也留了个座。"
+      ],
+      [
+        "水还热着",
+        "“讨一瓢水。别舀井里的，牙疼。”",
+        "茶铺伙计从大壶里倒了满满一瓢，眨眼的工夫，@又让人叫走了。伙计拿个小碗，严严实实盖住瓢口。",
+        "等到领完钱回来，水还烫嘴。@奇道：“你这水倒不肯凉。”伙计抬起三根手指，悄悄往身后的空壶指了指。"
+      ],
+      [
+        "帮我看住这双鞋",
+        "“劳驾替我看着鞋，别让狗叼了去。”",
+        "过泥地的这趟活儿没人肯接。@往水里探出一只脚，回身把两只鞋的带子系作一个结，托给了看门的小孩。",
+        "回去一看，小孩倒尽心，怀里抱着条小黄狗。鞋搁在原处，一只干干净净，一只盛着几粒新剥的花生。"
+      ],
+      [
+        "头回走背街",
+        "“问个道儿。哪条街上今儿没摆摊？”",
+        "@要送的是根老长的竹竿，走正街往哪个方向一拐，都能替人挑下一面铺幌。巷口卖烧饼的给指了条背街。",
+        "雇主见竹竿头上多了片青叶子，问哪儿沾上的。@回头指了指，“那条街上没门脸儿，全是树。”"
+      ],
+      [
+        "手心的茧子",
+        "“慢着，先把这点硬皮削平。”",
+        "@翻过手掌给掌柜的看。那一摞绢怕刮，手上翻起来的硬茧子要是勾出一缕丝，今日这趟活就白干了。",
+        "掌柜的查验完货，一把握住@的手。握了又握，只说下回还有这样的活，一定给你留着。"
+      ],
+      [
+        "一根竹片报平安",
+        "“看见这头翘起来，就把绳子松了。”",
+        "墙太高，两头接货的人谁也瞧不见谁。@找来根长竹片，从墙根的小洞里送过去，一拽一放，那头就明白了。",
+        "活干完了，竹片还在点头。墙那边的孩子蹲在地上，一个接一个排着队，要学怎么隔着墙跟人打招呼。"
+      ],
+      [
+        "倒着走的那位",
+        "“你看前头，我看后头，咱俩谁也别回头。”",
+        "两个人抬块门板，麻烦全在门板上那一摞刚捏好的泥娃娃。@站在前头，索性转过身来，朝着同伴倒退着走。",
+        "泥娃娃一个没歪。走到地方一瞧，那一排小脸都朝着@，倒像一群坐轿的客人，等着喊声赏。"
+      ],
+      [
+        "干一趟湿一趟",
+        "“这趟差事多带件褂子，总没错。”",
+        "盐袋子压在最底下，要走过一条漏水的小沟。@先拿旧褂子裹紧袋口，一手托底，一手举过头顶。",
+        "褂子湿得能拧出水，袋口的盐还是散的。掌柜的捻了两粒放在舌尖上，@抹掉滚到嘴边的一滴汗，一样咸。"
+      ],
+      [
+        "一个不肯走的客人",
+        "“跟它说硬话没用，你们都退远些。”",
+        "要送过去的是头小毛驴，认准了旧门口那方石头，半步也不肯挪。@把石头翻过来，底下竟真压着样宝贝。",
+        "那块旧盐砖一挪地方，毛驴的脾气也跟着挪了。送到门口，@特地嘱咐，砖藏得再严实也别忘了是哪一块。"
+      ],
+      [
+        "送信的规矩",
+        "“要是两家都说是自家的信，听谁的？”",
+        "信封上只写了个姓。@还没出门，先把来人的口音学了两遍，学到第三遍，连来人都笑着说像。",
+        "原来东家西家虽同姓，隔着半条街，一家说山里话，一家说江上话。@刚朝门里喊了一声，里头就有人叫出了寄信人的小名。"
+      ],
+      [
+        "香灰托了一路",
+        "“这炉子别倒，底下还存着点火呢。”",
+        "@隔着两层厚布捧了只小炉，跟几位赶着回家生火做饭的擦肩而过。炉里暗沉沉的，出门时埋下的炭星看不出一点红。",
+        "收炉的拿扇子扇了两下，炉心亮起来。@把脸往边上一偏，半边眉毛都给热气熏得发烫。"
+      ],
+      [
+        "第一次坐空轿",
+        "“里头没人？那让我先坐坐。”",
+        "说好替人试一顶新轿。@坐进去便发觉不对劲，往哪边歪，耳边都咯吱响。挪开坐垫，底下两片榫头还松着。",
+        "木匠垫了块薄竹片，叫再坐一回。任凭轿杆子怎么晃，里头鸦雀无声。挑帘一看，@实在累了，差点睡过去。"
+      ],
+      [
+        "缸里的影子",
+        "“把那架梯子扶稳，我下去捞。”",
+        "戒指掉进半人高的缸，几个人挽起袖子摸了好一阵，越摸水越浑。@索性蹲在梯级上，叫大伙儿等一等。",
+        "水一静，缸底金光一闪。戒指正套在梯子腿底下的一截细钉上，谁抬梯子，谁就把它带上来了。"
+      ],
+      [
+        "谁在替谁扇风",
+        "“扇子再借两把，一把扇不匀。”",
+        "赶着收摊前把一排新糊的纸灯笼吹干。@一手执一柄蒲扇，坐在灯笼堆当中，左右开弓。",
+        "两只手都酸了，刚要歇口气，背后忽然来了阵凉风。一群看热闹的小孩，一人折了把纸扇，正卖力地替@扇着。"
+      ]
+    ],
+    去寻: [
+      [
+        "两张嘴的约定",
+        "“我跟你商量件事，你先别接话。”",
+        "@朝对面递去一把瓜子，打的是让那张嘴忙一阵的主意。谁知半碗瓜子下去，桌上竟没留下一片壳。",
+        "对面那只手一张，掌心全是剥好的瓜子仁。“方才嘴里忙，你先说的。现在换你听了。”"
+      ],
+      [
+        "酒盏先空着",
+        "“先借一只空杯，我试试到时候怎么敬你。”",
+        "@把杯子举高，又放低。想了半日，还是头一回登门讨茶那样，往桌子当间一推。",
+        "杯沿轻轻一磕，对面也递来个空杯。两个杯子撞得极响，连外头卖酒的都忍不住掀帘进来问，喝的什么酒？"
+      ],
+      [
+        "一笔画到哪儿",
+        "“我比给你看。喏，从这儿，到这儿。”",
+        "@蘸了点茶水，在桌子上画出一条歪歪扭扭的线。刚画到尽头，起头那点水痕已经干了。",
+        "另一根手指接着往下画，兜了个圈，又绕回开头。“酒在这儿吃，省得你还要找我的门。”"
+      ]
+    ],
+    五份米: [
+      [
+        "米粒往哪边滚",
+        "“你先别付钱，把这斗米放平瞧瞧。”",
+        "第一位挑米的客人蹲下来，见一颗米往东滚，便说米斗有鬼。@把斗转了半圈，又有一颗朝东滚。",
+        "收摊前，客人特意回来，送了块薄木片。垫进桌脚底下，米粒果然不滚了。"
+      ],
+      [
+        "一勺不差",
+        "“说好是平勺。老伯，拿你的尺来刮。”",
+        "头回赶这个集的老木匠带了把曲尺。@把米舀得冒尖，交给他自个儿来刮。尺子一过，雪白的米铺开个平面。",
+        "木匠走出半条街，又折回来问，还需不需要找个帮忙的？给人刮平这几勺，比刨木头还过瘾。"
+      ],
+      [
+        "收口的辫子",
+        "“哪家要打活结？哪家捎去送人？”",
+        "@把五根草绳铺开，第一家的米袋扎了个活扣，第二家要带远路，便把绳尾编了个能提在手里的小辫子。",
+        "最后一个主顾走远，那根小辫子还在眼前晃。一群孩子追着看，学着把自己兜里的零碎也扎成了一包。"
+      ]
+    ],
+    gift: [
+      [
+        "别叫钱响",
+        "“掌心朝上。轻些，隔墙听得见。”",
+        "旁边便是熟人的摊子。@侧过身，用自己的身子挡了挡，又拿袖口遮住两人的手。",
+        "墙那头有人吆喝收摊，声气极大，恰好把几声轻响遮了个干净。两人往那边看一眼，谁也没拆穿。"
+      ],
+      [
+        "几寸袖口",
+        "“借你袖子量个长短。”",
+        "@把来人的袖口抻平，一端挽上去，留出一只空空的手。针线摊上那位还真递了把尺过来。",
+        "等那只手又缩回袖子里，尺子也递还了。卖针线的摇头道：“我头次见量个袖子，连人的腰杆都给量直了。”"
+      ],
+      [
+        "有借有还",
+        "“你欠我的东西，好像还不少。”",
+        "@拨起手指头，一碗茶，一把葱，一支指错路的手指头。对面那人原本绷着脸，数到第三样，绷不住了。",
+        "“这回倒记得清楚。头两样是我给你的，第三样我明儿就补，保管给你指条最近的路。”"
+      ]
+    ],
+    山水: [
+      [
+        "小石头派大用场",
+        "“大的都给你们，碎的给我留一筐。”",
+        "@拎着筐跟在旁人后头，专挑石与石挨不拢的地方下手。两锤下去，稳得能站人了。",
+        "收工时还剩一颗。@捏着转了半天，顺手往脚下的缝里一楔。那点水声终于停了。"
+      ],
+      [
+        "一条草绳撑得住",
+        "“两头拽紧。谁松了手，今儿谁洗大伙儿的裤子。”",
+        "砌堤要直，@特地扯了条长绳。怕人踩，索性请两个最爱看热闹的孩子各拿一头。",
+        "孩子们撒手时两条胳膊都酸了。往堤边一瞧，堤是直的。再低头一瞧，两条裤子都得洗。"
+      ],
+      [
+        "堤上量步数",
+        "“把鞋脱了试一遍，漏不漏，脚底先晓得。”",
+        "@打头，后边跟了七八双赤脚。人人只顾着低头看，走到半截，忽地停了下来。",
+        "待那截石堤摸着也干了，才发觉最小的那双脚还在往前走，边走边把自己的名字写在新泥上。"
+      ]
+    ]
+  };
   function theme(e) {
     if (e.player) {
       if (e.tag === "project") return "project-" + e.actors[0];
       const action = ["急差", "五份米", "去寻"].find((word) => e.title.includes(word));
-      return "player-" + (action || e.tag || e.kind);
+      return action || e.tag || e.kind;
     }
     if (e.tag) return e.tag;
     if (e.title.includes("拨钱救济")) return "relief";
     if (e.title.includes("重议")) return "fee";
     return e.kind;
   }
+  function collection(e) {
+    if (e.kind === "心愿") return wishes;
+    if (e.tag === "love") return redThreads;
+    return motifs[theme(e)] ?? scenes[e.kind] ?? scenes.奇遇;
+  }
   function frame(world, main) {
     const topic = theme(main);
-    const base = motifs[topic] ?? scenes[main.kind] ?? scenes.奇遇;
+    if (main.tag === "part") return [
+      "一把旧伞",
+      "“劳驾，信跟伞搁一处，别落下了。”",
+      "@抚平了翘起的一角伞面。伞骨上的细绳打着两个结，头一个是旧的，前些日子又在旁边补了一个。解了怕散，索性留着。",
+      "送信的把伞横搁在担上，慢慢走出一截路。@也转身往回走，一直走到听不见扁担响，才松开攥着衣角的手。"
+    ];
+    if (main.tag === "letter") return [
+      "余下的两张纸",
+      "“还有没有空白的信纸？再借两张。”",
+      "@把笔尖上将落未落的那滴墨抹在砚边。头一句最难写，下笔轻了，总怕人家瞧不见，下笔重了，又怕像吵架。",
+      "信捎走了，余下的两张纸还在桌上。@把纸摊平，翻到背面，重新磨起墨来。下一回，说不定就知道怎么开口了。"
+    ];
+    const base = collection(main);
     const set = main.tag === "breach" && !main.text.includes("扔进了水里") ? base.slice(1) : base;
-    const special = main.tag === "wonder" ? marvels[main.place] : actionScene(main, cast(world, main));
-    const block = Math.floor((main.day - 1) / 8);
-    const days = /* @__PURE__ */ new Set();
-    for (const e of world.events) {
-      if (e.day <= 8 * block || e.day >= main.day || theme(e) !== topic) continue;
-      if (main.tag !== "wonder" || e.place === main.place) days.add(e.day);
+    const alternate = Math.floor((main.day - 1) / 16) % 2;
+    const special = main.tag === "wonder" ? (alternate ? witnesses : marvels)[main.place] : actionScene(main, cast(world, main));
+    if (main.player) {
+      const pool = special ? [special, ...shifts[topic] ?? set] : set;
+      const repeated = world.events.some((e) => e.player && e.actors[0] === main.actors[0] && e.day < main.day && e.day >= main.day - 7 && theme(e) === topic);
+      return pool[repeated ? 1 + (main.day - 2) % (pool.length - 1) : 0];
     }
-    if (special && !days.size) return special;
+    if (special) return special;
+    const block = Math.floor((main.day - 1) / 8);
+    const days = /* @__PURE__ */ new Map();
+    for (const e of world.events) {
+      if (e.day <= 8 * block || e.day >= main.day) continue;
+      if (!days.has(e.day)) days.set(e.day, []);
+      days.get(e.day).push(e);
+    }
+    const used = [...days.values()].filter((rows) => {
+      const old = ranked(world, rows)[0];
+      return !old.player && old.tag !== "wonder" && collection(old) === base;
+    }).length;
     const offset = pick2([0, 1, 2], `${world.seed}/${topic}`);
-    return set[(days.size + block + offset) % set.length];
+    return set[(used + block * Math.ceil(set.length / 4) + offset) % set.length];
   }
   function flashback(world, main, before, name) {
     const time = ago[main.day - before.day];
@@ -2443,13 +3231,14 @@ details{margin-top:11px}
   }
   function retell(world, main, person) {
     const key = `${world.seed}/${main.id}/${person?.id ?? ""}`;
-    const name = person?.name ?? "跑腿的小伙计";
+    const actor = main.player || ["part", "letter", "gift", "return"].includes(main.tag) ? cast(world, main)[0] : person;
+    const name = actor?.name ?? "跑腿的小伙计";
     const [title, quote, setup, ending] = frame(world, main);
     const plain = main.kind === "行旅" || main.tag === "project";
     const place = plain ? "" : pick2(settings[main.place] ?? ["鹭江两岸的人，隔着水也爱说上几句闲话。"], key);
     const air = plain ? "" : pick2(skies2[main.weather] ?? [""], `air/${key}`);
     const address = (sentence) => sentence.replaceAll("@", () => name);
-    const before = echo(world, main, person?.id);
+    const before = echo(world, main, actor?.id);
     const paragraphs = [quote, place + address(setup)];
     if (before) paragraphs.push(flashback(world, main, before, name));
     paragraphs.push(before && !main.text.startsWith("“") ? "到了今日，" + main.text : main.text);
@@ -2466,7 +3255,7 @@ details{margin-top:11px}
       const lastDay = Math.max(...recent.map((e) => e.day));
       candidates = recent.filter((e) => e.day === lastDay);
     }
-    const [main] = candidates.sort(newsOrder);
+    const [main] = person ? ranked(world, candidates) : candidates;
     if (!main || focusId && !person) {
       const message = person && daily.length ? `这几日未见${person.name}的消息。可翻阅当天的山中见闻。` : "这页没有留下故事，请换个日子或人物。";
       return { title: "暂缺一页", paragraphs: [message], events: [] };
@@ -2517,6 +3306,7 @@ details{margin-top:11px}
   var mood = (kind) => ({ 纷争: "rust", 势力: "rust", 交游: "jade", 生计: "jade", 情缘: "plum", 奇遇: "violet", 心愿: "plum", 山水: "blue" })[kind] || "blue";
   var sorted = (events) => [...events].sort((a, b) => b.day - a.day || Number(!!b.player) - Number(!!a.player) || b.weight - a.weight);
   var heading = (e) => `<em class="kind ${mood(e.kind)}">${e.kind}</em>${e.player ? '<em class="kind rust">亲历</em>' : ""}`;
+  var finalNotice = () => "<p>百年卷终。仍可翻阅旧闻、导出存档，或重返旧日继续游历。</p>" + btn("save", "存档与新世界", "primary");
   function nav() {
     const tabs = [["map", "山河图"], ["people", "众生录"], ["faction", "势力志"], ["news", "万妖山日报"], ["book", "话本阁"]];
     return `<div class="brand"><span>万妖山</span><i>鹭江</i></div>
@@ -2526,6 +3316,7 @@ details{margin-top:11px}
   function drawMap(game2) {
     const { w, role } = game2;
     const p = get(w.people, role || "pei");
+    const done = w.day >= LIMIT;
     const { date, season: season2, year } = dateOf(w.day);
     const sky = /雨|雪/.test(w.weather) ? "rain" : /晴|酷暑/.test(w.weather) ? "sun" : "cloud";
     $("#map").dataset.weather = w.weather;
@@ -2544,7 +3335,7 @@ details{margin-top:11px}
     <span>${icon(sky)}${w.weather}<i></i>${icon("wave")}水位 ${w.water}</span></div></div>
     <div class="zoom">${tool("in", "plus", "放大地图")}${tool("out", "minus", "缩小地图")}${tool("reset", "compass", "地图归位")}</div>
     <div class="avatar-dock">${btn("person:" + p.id, face(p), "portrait", `aria-label="查看${p.name}"`)}
-    ${btn(role ? "act:" + role : "play:pei", `<span><small>${role ? p.name + " · " + region(w, p.place) : "旁观模式"}</small><strong>${role ? "今日行动" : "扮演裴野"}${icon("right")}</strong></span>`, "enter")}
+    ${btn(done ? "person:" + p.id : role ? "act:" + role : "play:pei", `<span><small>${role ? p.name + " · " + region(w, p.place) : "旁观模式"}</small><strong>${done ? "人物小传" : role ? "今日行动" : "扮演裴野"}${icon("right")}</strong></span>`, "enter")}
     ${role ? tool("leave", "eye", "回到旁观模式") : ""}</div>
     ${btn("bell", `<span>${icon("bell")}</span><b>${w.bell?.ending ? "铃声余韵" : w.bell ? "再听铜铃" : "听见铜铃"}</b>`, "bell")}`;
   }
@@ -2563,14 +3354,19 @@ details{margin-top:11px}
     const { w, stars } = game2;
     const events = sorted(w.events.filter((e) => filter2 === "day" ? e.day === w.day : filter2 === "stars" ? e.actors.some((id) => stars.includes(id)) : e.player));
     $("#feed").innerHTML = `<div class="feed-title"><h2>${icon("quill")}江湖见闻</h2>${btn("news", "读日报" + icon("right"), "link")}</div>
-  <div class="tabs">${join([["day", "今日"], ["stars", "关注"], ["mine", "亲历"]], ([id, name]) => btn("filter:" + id, name + (filter2 === id ? " " + events.length : ""), filter2 === id ? "on" : ""))}</div>
+  <div class="tabs">${join([["day", "今日"], ["stars", "关注"], ["mine", "亲历"]], ([id, name]) => btn("filter:" + id, name + (filter2 === id ? " " + events.length : ""), filter2 === id ? "on" : "", 'aria-pressed="' + (filter2 === id) + '"'))}</div>
   <div class="scroll stream">${filter2 === "day" ? "" : '<small class="range">近 45 日</small>'}
-    ${timeline(w, events, filter2 === "day") || (filter2 === "stars" ? empty("还没收到关注的人的消息。") + btn("people", "去众生录看看", "soft") : empty("扮演一位居民，亲手做个决定，这里就会记下你的故事。") + btn("play:pei", "扮演裴野", "soft"))}</div>`;
+    ${timeline(w, events, filter2 === "day") || (filter2 === "stars" ? empty("还没收到关注的人的消息。") + btn("people", "去众生录看看", "soft") : w.day >= LIMIT ? empty("近 45 日没有亲历，可翻阅年鉴查找往事。") + btn("year", "翻阅年鉴", "soft") : empty("扮演一位居民，亲手做个决定，这里就会记下你的故事。") + btn("play:pei", "扮演裴野", "soft"))}</div>`;
   }
   function drawClock(w, playing, speed2) {
+    if (w.day >= LIMIT) {
+      $("#clock").innerHTML = `<div class="time finished">${btn("year", "第 " + w.day + " 日" + icon("right"), "year-link", 'title="翻开鹭江年鉴"')}<b>百年卷终</b></div>
+      ${btn("save", "存档与新世界", "primary")}`;
+      return;
+    }
     $("#clock").innerHTML = `<div class="time">${btn("year", "第 " + w.day + " 日" + icon("right"), "year-link", 'title="翻开鹭江年鉴"')}<span>${playing ? "推演中" : "已暂停"}</span>
     ${btn("year", "鹭江年鉴", "link year-open")}
-    ${btn("fast", "快进 10 日", "link")}</div>
+    ${btn("fast", "快进 " + Math.min(10, LIMIT - w.day) + " 日", "link")}</div>
   <div class="control">${tool("toggle", playing ? "pause" : "play", playing ? "暂停推演" : "自动推演")}
     ${btn("speed", speed2 + "×", "speed", 'title="切换推演速度" aria-label="切换推演速度"')}
     ${btn("step", "下一日" + icon("next"), "primary")}</div>`;
@@ -2597,14 +3393,17 @@ details{margin-top:11px}
     const starred = stars.includes(p.id);
     const bonds = Object.entries(p.relations).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
     return `<div class="profile">${face(p)}<div><h2>${p.name}
-    ${btn("star:" + p.id, icon("star") + (starred ? "已关注" : "关注"), "star " + (starred ? "lit" : ""))}</h2>
+    ${btn("star:" + p.id, icon("star") + (starred ? "已关注" : "关注"), "star " + (starred ? "lit" : ""), 'aria-pressed="' + starred + '"')}</h2>
     <p>${p.age} 岁 · ${p.kind === "人" ? "人" : p.species + "妖"} · ${p.role} · ${p.trait}</p>
     <div class="row">${link("place:" + p.place, icon("pin") + region(w, p.place))}${link("faction:" + p.faction, get(w.factions, p.faction).name)}<small>${p.coins} 文</small></div></div></div>
     <p>${p.bio}</p>
-    <div class="row actions">${btn((role === p.id ? "act:" : "play:") + p.id, role === p.id ? "今日行动" : "扮演" + p.name, "primary")}
+    <div class="row actions">${w.day >= LIMIT ? "" : btn((role === p.id ? "act:" : "play:") + p.id, role === p.id ? "今日行动" : "扮演" + p.name, "primary")}
     ${btn("book:" + w.day + ":" + p.id, "读人物话本", "soft")}${role === p.id ? link("leave", "回到旁观") : ""}</div>
     <div class="wish">${section("心愿", `<small>${p.wishes ? "已获资助 " + p.wishes + " 回 · " : ""}进度 ${Math.min(100, p.progress)}%</small>`)}
-    ${p.goal}${meter(p.progress)}<details><summary>藏在心里的事</summary>${p.secret}。</details></div>
+    ${p.goal}${meter(p.progress)}
+    ${w.rules === 2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn ?? 0} 文买粮。
+      ${w.day > 1 ? "当日存入 " + p.lastInvestment + " 文，生活开支 " + p.outlay + " 文，饭钱另计。" : ""}</small>` : ""}
+    <details><summary>藏在心里的事</summary>${p.secret}。</details></div>
     ${section("交情", "<small>从疏远到亲近，范围为 −100 到 100</small>")}
     <div class="ties">${join(bonds, ([id, n]) => {
       const other = get(w.people, id);
@@ -2617,7 +3416,7 @@ details{margin-top:11px}
   function locationView({ w, role }, loc) {
     const [x2, y2] = marks[loc.id];
     const group = w.people.filter((p) => p.place === loc.id);
-    const move = role && choices(w, role).find((a) => a.id === "move-" + loc.id);
+    const move = w.day < LIMIT && role && choices(w, role).find((a) => a.id === "move-" + loc.id);
     return `<div class="vista" style="background-position:${x2}% ${y2}%"><strong>${loc.name}</strong></div>
     <p>${loc.desc}</p>
     <div class="metrics">${badge("存粮", loc.food + " 份")}${badge("粮价", loc.price + " 文")}${badge("繁荣", loc.prosperity)}${badge("堤防", loc.levee)}</div>
@@ -2632,18 +3431,31 @@ details{margin-top:11px}
     <div class="houses">${join(rows, (org) => btn(
       "faction:" + org.id,
       `<div class="house-title">${icon("faction")}${org.name}${icon("right")}</div><p>${org.desc}</p>
-      <small>公账 ${org.coins} 文　声势 ${org.power}</small>${meter(org.power)}`,
+      <small>公账 ${org.coins} 文　声势 ${org.power}${w.rules === 2 ? "<br>替其他势力赈济 " + (org.relief ?? 0) + " 次" : ""}</small>${meter(org.power)}`,
       "house"
     ))}</div>`;
     const f = get(w.factions, id);
     const list = w.people.filter((p) => p.faction === id);
     return `<p>${f.desc}</p><div class="metrics">${badge("声势", f.power)}${badge("公账", f.coins + " 文")}${badge("成员", list.length + " 位")}</div>
+    ${w.rules === 2 ? '<small class="ledger">迄今替其他势力赈济 ' + (f.relief ?? 0) + " 次。</small>" : ""}
     ${section("同道")}<div class="roster">${roster(w, list)}</div>
     ${section("成员近闻")}${timeline(w, sorted(w.events.filter((e) => e.actors.some((a) => list.some((p) => p.id === a)))).slice(0, 5))}`;
   }
-  function eventView(w, e) {
+  function eventView(w, e, receipt) {
+    let result = "";
+    if (receipt) {
+      const { actor, delta, action } = receipt;
+      const repeat = action === "work" || action === "repair";
+      const label = action === "work" ? "再做一趟" : "再修一次堤";
+      result = `<div class="receipt"><strong>${actor.name} · 当日收支 ${delta > 0 ? "+" : ""}${delta} 文</strong>
+      <small>现有 ${actor.coins} 文 · ${region(w, actor.place)}</small>
+      ${actor.lastInvestment ? "<small>当日存入心愿积蓄 " + actor.lastInvestment + " 文。</small>" : ""}
+      ${w.day >= LIMIT ? finalNotice() : `<div class="row">
+        ${repeat ? btn("choice:" + action, label + "（一日）", "primary") : ""}
+        ${btn("act:" + actor.id, repeat ? "换个行动" : "继续行动", repeat ? "soft" : "primary")}</div>`}</div>`;
+    }
     return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link("place:" + e.place, region(w, e.place))}</div>
-    <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>
+    <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>${result}
     <div class="row">${join(e.actors, (id) => personLink(get(w.people, id)))}</div>
     <div class="row actions">${btn("news:" + e.day, "翻阅当日日报", "soft")}${btn("book:" + e.day + ":" + (e.actors[0] || ""), "读当日话本", "soft")}</div>`;
   }
@@ -2661,12 +3473,14 @@ details{margin-top:11px}
     const b = bellScene(w);
     return `<div class="story bell-story"><small>裴野 · ${b.ending ? "终章" : "铜铃支线"}</small>
     <h2>${b.title}</h2>${join(b.text.split("\n").filter(Boolean), (s) => "<p>" + s + "</p>")}</div>
-    ${b.ending ? btn("close", "回到鹭江", "primary") : "<p><small>选定后将扮演裴野，度过一日。随时可回山河图，稍后续听。</small></p>" + options(b.options, "ring")}
+    ${b.ending ? btn("close", "回到鹭江", "primary") : w.day >= LIMIT ? finalNotice() : "<p><small>选定后将扮演裴野，度过一日。随时可回山河图，稍后续听。</small></p>" + options(b.options, "ring")}
     ${w.bell ? section("听铃往事") + timeline(w, [...bells2].reverse()) : ""}`;
   }
   function yearView(game2, number) {
     const record2 = game2.years[number - 1];
     const end = game2.years.length;
+    const remaining = LIMIT - game2.w.day;
+    const periods = [...new Set([30, 90, 360].map((n) => Math.min(n, remaining)))];
     return `<div class="issue year-line">
     ${btn("year:" + (number - 1), icon("back"), "tool", 'aria-label="上一年" ' + (number === 1 ? "disabled" : ""))}
     <h2>第 ${number} 年</h2>
@@ -2681,8 +3495,7 @@ details{margin-top:11px}
        <span><i style="left:${low}%;width:${high - low}%"></i></span></span>
        <span class="month-event">${e.title}</span>${icon("right")}`, "month")
     )}</div>
-    ${section("推演山河")}<p><small>从第 ${game2.w.day} 日继续旁观，人物自行生活。当前世界会随之推进。</small></p>
-    <div class="row">${join([30, 90, 360], (n) => btn("skip:" + n, "推演 " + n + " 日", "soft"))}</div>`;
+    ${remaining ? section("推演山河") + "<p><small>从第 " + game2.w.day + ' 日继续旁观，人物自行生活。当前世界会随之推进。</small></p><div class="row">' + join(periods, (n) => btn("skip:" + n, "推演 " + n + " 日", "soft")) + "</div>" : finalNotice()}`;
   }
   function reading(w, lastDay, mode, day, focus = "") {
     const prev = day > 1, next = day < lastDay;
@@ -2830,8 +3643,16 @@ details{margin-top:11px}
     drawFeed(game, filter);
     clock();
   }
+  function focusButton(root, cmd) {
+    if (!cmd) return;
+    const button = [...root.querySelectorAll("[data-do]")].find((el) => el.dataset.do === cmd);
+    if (button) button.focus({ preventScroll: true });
+  }
   function clock() {
+    const panel = $("#clock");
+    const target = panel.contains(document.activeElement) && document.activeElement.dataset.do;
     drawClock(game.w, !!timer, speed);
+    focusButton(panel, target && game.w.day >= LIMIT ? "save" : target);
   }
   function pause() {
     clearInterval(timer);
@@ -2903,6 +3724,7 @@ details{margin-top:11px}
   function desk() {
     const { seed, day } = game.w;
     return `<h2>鹭江 · 第 ${day} 日</h2><p>种子 ${seed}　${game.actions.length} 次亲历</p>
+    <p><small>${game.w.rules === 2 ? "此卷使用 1.1 规则。" : "此卷沿用 1.0 规则，另开一卷使用 1.1 新规则。"}</small></p>
     <p>${shelf.issue || "每次选择和推演都会自动保存在此浏览器。换设备或移动页面前，请导出存档。"}</p>
     ${shelf.damaged ? btn("damaged", "下载受保护的旧档", "soft") : ""}
     <div class="row actions">${btn("export", "导出存档", "primary")}${btn("import", "导入存档", "soft")}
@@ -2916,12 +3738,14 @@ details{margin-top:11px}
   function guide() {
     return `<h2>在白龙渡上岸</h2>
     <p>旧祠下有一排木桩。裴野想攒三十两银子，买下一块不用求人的系船地。今早，他先倒贴了六文钱。</p>
+    <div class="row actions">${btn("bell", game.w.bell ? "再听铜铃" : "听见铜铃", "primary")}${btn("people", "找个人物", "soft")}${btn("year", "翻阅年鉴", "soft")}</div>
     <h3>从一声铃响开始</h3><p>点地图右下角的铜铃，陪裴野听一桩心愿。每次选择花一天，退出后仍可接着走。</p>
     <h3>认路，认人</h3><p>地名旁的数字是当地人数，红色标出裴野或你扮演的人所在之处。点地名看居民与米价，滚轮或加减号缩放，拖动画面游览。点头像看交情、记忆和心愿，关注后在见闻里追踪。</p>
     <h3>让日子往前走</h3><p>点下一日或按空格推演，播放键可连续旁观。翻开详情或切到后台会暂停。每月三十日，四季共三百六十日，一卷最长一百年。</p>
-    <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
+    <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。搜到唯一人选后，按回车查看小传。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
+    ${game.w.rules === 2 ? "<p>月底留出十顿饭钱，余钱的五分之一存进心愿积蓄。若还饿着，次日可取回积蓄补饭钱。人物小传里能查收支，势力志里能看各家替外人赈济的次数。</p><p>结缘后若起了嫌隙，两人可能写信解开误会，也可能分开。</p>" : ""}
     <h3>翻旧报，读话本</h3><p>点第几日打开年鉴，可整年推演，查看每月水位和大事。日报记录推演事实，话本据此演绎。可按日期查阅和下载。进度自动存在本机，存档页可重返旧日。按 Esc 收起窗口。</p>
-    <p><small>本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`;
+    <p><small>在日报、话本或年鉴里，按左右方向键翻页。本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`;
   }
   function closeModal() {
     stack.length = 0;
@@ -2929,16 +3753,17 @@ details{margin-top:11px}
     dlg.close();
     dlg.innerHTML = "";
   }
-  function openPanel(type, arg = "", focus = "", replace = false) {
+  function openPanel(type, arg = "", focus = "", replace = false, receipt = null) {
     pause();
     const current = top();
     if (current) {
       current.scroll = $(".inside").scrollTop;
+      current.returnTo = document.activeElement.dataset.do;
       if (current.type === "people") current.query = $("#query").value;
     }
     if (replace) stack.pop();
     if (stack.length >= 40) stack.shift();
-    stack.push({ type, arg, focus, scroll: 0 });
+    stack.push({ type, arg, focus, scroll: 0, receipt });
     renderPanel();
   }
   function renderPanel() {
@@ -2968,7 +3793,7 @@ details{margin-top:11px}
       title = "江湖见闻";
       const e = get(w.events, arg) || get(game.bells, arg) || w.people.flatMap((p) => p.memories).find((e2) => e2.id === arg) || stack.slice().reverse().map((p) => p.source && get(p.source.events, arg)).find(Boolean);
       if (!e) throw new Error("这页旧闻已归档，请翻阅当日日报");
-      body = eventView(w, e);
+      body = eventView(w, e, page2.receipt);
     } else if (type === "bell") {
       title = "山门铜铃";
       body = bellView(w, game.bells);
@@ -2996,6 +3821,8 @@ details{margin-top:11px}
     if (!dlg.open) dlg.showModal();
     else $(".panel-head .tool").focus({ preventScroll: true });
     $(".inside").scrollTop = page2.scroll;
+    if (page2.returnTo) focusButton(dlg, page2.returnTo);
+    else if (type === "people" && !navigator.maxTouchPoints) $("#query").focus({ preventScroll: true });
   }
   function listPeople() {
     const page2 = top();
@@ -3004,9 +3831,31 @@ details{margin-top:11px}
     $("#roster").innerHTML = roster(game.w, rows);
     $("#heading").textContent = "众生录 · " + rows.length + " 位";
   }
-  function chosenDay(input) {
-    const value = $(input).valueAsNumber;
-    if (!Number.isInteger(value) || value < 1 || value > game.w.day) throw new Error("请输入 1 到 " + game.w.day + " 之间的日期");
+  function clearError(input) {
+    if (!input.hasAttribute("aria-invalid")) return;
+    document.getElementById(input.getAttribute("aria-errormessage"))?.remove();
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-errormessage");
+  }
+  function invalid(input, text) {
+    clearError(input);
+    const hint = document.createElement("p");
+    hint.id = input.id + "-error";
+    hint.className = "input-error";
+    hint.setAttribute("role", "alert");
+    hint.textContent = text;
+    input.closest(".row,.issue").after(hint);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-errormessage", hint.id);
+    input.focus();
+    hint.scrollIntoView({ block: "nearest" });
+  }
+  function chosenDay(selector) {
+    const input = $(selector);
+    const value = input.valueAsNumber;
+    if (!Number.isInteger(value) || value < 1 || value > game.w.day) {
+      return invalid(input, "请输入 1 到 " + game.w.day + " 之间的整数日期。");
+    }
     return value;
   }
   function click(command) {
@@ -3035,6 +3884,7 @@ details{margin-top:11px}
       case "filter":
         filter = arg;
         drawFeed(game, filter);
+        focusButton($("#feed"), command);
         break;
       case "toggle":
         if (timer) pause();
@@ -3076,9 +3926,8 @@ details{margin-top:11px}
         closeModal();
         paint();
         const delta = actor.coins - money;
-        toast(actor.name + " · 今日收支 " + (delta > 0 ? "+" : "") + delta + " 文");
         const item = w.events.find((e) => e.day === w.day && e.player);
-        if (item) openPanel("event", item.id);
+        if (item) openPanel("event", item.id, "", false, { actor, delta, action: arg });
         break;
       }
       case "ring":
@@ -3097,6 +3946,7 @@ details{margin-top:11px}
         store();
         drawFeed(game, filter);
         top().scroll = $(".inside").scrollTop;
+        top().returnTo = command;
         renderPanel();
         break;
       }
@@ -3113,9 +3963,11 @@ details{margin-top:11px}
         openPanel("year", Math.min(game.years.length, Math.ceil((last + Number(arg) / 2) / 360)));
         break;
       }
-      case "jump":
-        openPanel(top().type, chosenDay("#page-day"), top().focus, true);
+      case "jump": {
+        const day = chosenDay("#page-day");
+        if (day) openPanel(top().type, day, top().focus, true);
         break;
+      }
       case "text":
         download((top().type === "book" ? "鹭江话本" : "万妖山日报") + "-第" + top().day + "日.txt", readingText(top().source, top().type, top().day, top().focus));
         break;
@@ -3127,7 +3979,7 @@ details{margin-top:11px}
         break;
       case "new": {
         const input = $("#seed");
-        if (!input.validity.valid) throw new Error("请填写 0 到 4294967295 的整数");
+        if (!input.validity.valid) return invalid(input, "请填写 0 到 4294967295 的整数，留空则随机。");
         swap(start(input.value === "" ? crypto.getRandomValues(new Uint32Array(1))[0] : input.valueAsNumber));
         break;
       }
@@ -3137,9 +3989,11 @@ details{margin-top:11px}
       case "damaged":
         download("万妖山-旧档备份.json", shelf.damaged);
         break;
-      case "rewind":
-        swap(restore(pack(game), chosenDay("#rewind")));
+      case "rewind": {
+        const day = chosenDay("#rewind");
+        if (day) swap(restore(pack(game), day));
         break;
+      }
       case "full":
         (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => toast("当前浏览器暂不支持全屏"));
         break;
@@ -3171,6 +4025,7 @@ details{margin-top:11px}
     closeModal();
   });
   dlg.addEventListener("input", (e) => {
+    clearError(e.target);
     if (e.target.id === "query") listPeople();
   });
   dlg.addEventListener("change", async (e) => {
@@ -3193,9 +4048,23 @@ details{margin-top:11px}
   });
   document.addEventListener("keydown", (e) => {
     if (e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Enter" && e.target.id === "query") {
+      const matches = dlg.querySelectorAll("#roster .member");
+      e.preventDefault();
+      matches[0]?.focus();
+      if (matches.length === 1) matches[0].click();
+    }
     if (e.key === "Enter" && e.target.id === "page-day") {
       e.preventDefault();
       $('#dialog [data-do="jump"]').click();
+    }
+    if (dlg.open && !e.target.matches("input,select,textarea") && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      const arrows = dlg.querySelectorAll(".issue .tool");
+      const button = arrows[e.key === "ArrowLeft" ? 0 : 1];
+      if (button) {
+        e.preventDefault();
+        button.click();
+      }
     }
     if (!dlg.open && e.code === "Space" && e.target === document.body) {
       e.preventDefault();

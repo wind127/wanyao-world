@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>万妖山 · 评测簿</title>
+<style>
+:root{--ink:#153334;--rust:#9a3928;--dim:#676759;--line:#d8d2be;--jade:#156451;--kai:KaiTi,STKaiti,serif}
+*{box-sizing:border-box}
+body{background:#f7f4eb;color:var(--ink);font:15px/1.7 "Microsoft Yahei","PingFang SC",system-ui,sans-serif;margin:0}
+header{background:linear-gradient(90deg,#102d2e 15%,#102d2eee 33%,#102d2e66 62%,#102d2e05),url('data:image/webp;base64,/*ART*/') right 49%/78% auto no-repeat,#102d2e;border-bottom:4px solid #bb975f;color:#fff4d7}
+.wrap{max-width:1190px;width:92%;margin:auto}
+header .wrap{padding:33px 0 30px}
+h1,h2,h3,p{margin:0}h1{font:normal 52px/1.3 STXingkai,var(--kai);letter-spacing:.08em;margin-bottom:8px}
+h1 span{font:600 19px var(--kai);writing-mode:vertical-rl;background:var(--rust);color:#ffefd4;border:1px solid #f9d2a1;border-radius:3px;vertical-align:middle;letter-spacing:1px;padding:4px 3px}
+h2{font:700 26px var(--kai);letter-spacing:1px}h3{font:700 20px var(--kai)}
+header p{font-size:15px;letter-spacing:1px}header small{color:#ead3ab}
+main{padding-bottom:55px}
+section{margin-top:34px}
+#lead{display:flex;gap:22px;align-items:center;margin:25px 0;border-block:1px solid var(--line);padding:15px 0}
+#lead b{font:600 37px Georgia,serif;display:block;white-space:nowrap}
+#lead div:nth-child(2){display:grid;gap:4px;border-left:1px solid var(--line);padding-left:25px}
+#lead strong{font-size:17px}
+small,.hint,.secondary{font-size:13px;color:var(--dim)}
+.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.control h2{margin-right:auto}
+button,select{padding:8px 12px;border:1px solid #b2ad96;background:#fffdf5;border-radius:4px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+:focus-visible{outline:3px solid #c77429;outline-offset:3px}
+button.on{background:var(--ink);color:white;border-color:var(--ink)}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left;width:38%}
+th{background:#eae5d7;color:#515949;font-weight:500;font-size:13px}
+td{border-bottom:1px solid var(--line);font-size:14px}
+tr.row:hover td{background:#f2ebd8}
+td button{font-weight:500;background:none;text-align:left;border:0;padding:0}
+td button:before{content:"＋";font-size:15px;color:var(--jade);padding-right:8px}
+td button[aria-expanded=true]:before{content:"−";padding:0 10px 0 2px}
+.notes td{text-align:left;padding:15px 25px;background:#f0ebdb;font-size:14px}
+.notes small{display:block;margin-top:5px}
+.dim{color:#777461}
+.yes{color:var(--jade)}
+.no{color:var(--rust)}
+.watch{color:#775511}
+.grouprow td{text-align:left;font:600 19px var(--kai);padding:20px 12px 9px;color:var(--ink);background:#f7f4eb}
+.grouprow small{margin-left:10px;font:13px sans-serif}
+.hint{margin:10px 0}
+#sample{background:#eae7d8;padding:22px 25px;border-left:4px solid var(--jade)}
+#sample table td,#sample table th{background:none}
+#sample th:first-child,#sample td:first-child{width:35%}
+.trace{font-size:14px;margin-top:16px}
+#foot{border-top:1px solid var(--line);margin-top:36px;padding:18px 0;font-size:13px;color:#635f4f;overflow-wrap:anywhere}
+code{font-size:13px;overflow-wrap:anywhere}
+#notes p{font-size:14px;margin-top:11px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;font-size:13px}
+summary{cursor:pointer}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:0 0 35px}
+#facts article{min-width:0}
+#facts strong{font-size:15px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;font-size:13px;margin-top:6px}
+.bars i{height:7px;display:block;background:#e4ddcb}
+.bars em{display:block;height:100%;background:var(--jade)}
+.bars.old em{background:#b49365}
+.bars.old{color:var(--dim)}
+.prose{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin-top:18px}
+.prose h3{border-bottom:2px solid #b39362;padding-bottom:8px}
+.prose p{font:16px/1.85 SimSun,serif;margin-top:8px}
+.prose b{display:block;margin-top:16px;color:var(--jade)}
+.source{background:#eae4d0}
+#proof{font-size:14px;margin-top:20px}
+@media(max-width:720px){
+ body{font-size:14px}
+ header{background-size:cover,cover}header .wrap{padding:21px 0}
+ header p,header small{text-shadow:1px 1px 3px #012b28}header small{display:block;max-width:70%}
+ h1{font-size:39px}h2{font-size:23px}
+ .wrap{width:94%}
+ #lead{gap:12px}#lead b{font-size:26px}#lead strong{font-size:15px}#lead div:nth-child(2){padding-left:12px}
+ .control h2{width:100%}
+ .control:has(#profile){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .control:has(#profile) h2{grid-column:1/-1}
+ .control:has(#profile[hidden]) button{grid-column:1/-1}
+ .control button,select{font-size:13px;padding:7px}
+ th,td{padding:9px 3px;font-size:12px}
+ td button{font-size:13px}
+ td button:before{font-size:12px;padding-right:3px}
+ th:first-child,td:first-child{width:31%}
+ .notes td{padding:13px}
+ #sample{padding:16px 10px}
+ #sample th:first-child,#sample td:first-child{width:30%}
+ .grouprow td{font-size:17px}
+ #facts,.prose{grid-template-columns:1fr;gap:18px}
+}
+@media print{
+ .control button,.control select,#proof{display:none}
+ header{color:var(--ink);background:none} header small{color:var(--ink)}
+ section{margin-top:12px}tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>万妖山 <span>评测簿</span></h1><p id="caption"></p><small id="sub"></small></div></header>
+<main class="wrap">
+<div id="lead" aria-live="polite"></div>
+<div id="facts"></div>
+<section>
+<div class="control"><h2>逐项核验</h2><select id="profile" aria-label="样本组"></select><select id="area" aria-label="指标分类"></select><select id="filter" aria-label="筛选结果"><option value="all">全部结果</option><option value="fix">修复项</option><option value="fail">未过门槛</option><option value="watch">观察项</option></select>
+<button id="expand">展开口径</button></div>
+<p class="hint">点指标名查看计算方法。硬性约束和质量目标均须通过。观察项只供判断趋势，耗时会受机器负载影响。</p>
+<table id="results"></table>
+</section>
+<section id="sample">
+<div class="control"><h2>回看一个世界</h2><select id="seed" aria-label="世界种子"></select></div>
+<div id="samplebody"></div>
+</section>
+<section id="reading" hidden>
+  <h2>同一趟急差，两版话本</h2>
+  <p class="hint">固定 1.0 规则与种子 7321，裴野连续接活。选取基线试读时曾重复的第 3、6 日。底色标出当日事实，余下是两版的演绎。</p>
+  <div class="prose" id="comparison"></div>
+</section>
+<section id="notes"><h2>怎样读这份评测</h2>
+<p>旁观世界逐日演化。另从同一日分出两份副本，分别保留和移去受助者的这条记忆，观察接下来十八日是否还钱。水旱日让同一人分别修堤与接活，核对日终存粮差。</p>
+<p>话本先去掉取材原文、人地名、势力名、数字和标点，再看连续五个汉字组成的集合。对照此前二十九篇，交集占较短集合六成以上计一次雷同。此值能发现套用场景，无法给文采或情感打分。</p>
+<p>同一种子可复现同一套规则。规则改动后，人物际遇会逐步分岔。版本差异反映样本整体表现，单个居民的命运不宜直接归因于某一条修改。</p>
+<details id="proof"><summary>查看本组原始数据与指纹</summary><pre id="raw"></pre></details>
+</section><div id="foot"></div>
+</main>
+<script>
+const data=/*DATA*/
+const {current,base,extra,names,level}=data
+const $=id=>document.getElementById(id)
+let active=current,compare=base,expanded=false
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const addOption=(to,text,id)=>$(to).add(new Option(text,id))
+const measurement=m=>m?esc(m.value)+esc(m.unit):'—'
+const labels={full:'主评测组',quick:'快速组',holdout:'独立留出组'}
+const op={'<=':'≤','>=':'≥','==':'='}
+addOption('profile',labels[current.profile],'main')
+if(extra)addOption('profile',labels.holdout,'holdout')
+$('profile').hidden=!extra
+$('caption').textContent=(base?'从 '+base.build.version+' 到 ':'版本 ')+current.build.version+'　鹭江绘卷'
+function status(m){
+  if(m.severity==='watch')return '<span class="watch">'+(m.pass?'观察':'留意')+'</span>'
+  return m.pass?'<span class="yes">通过</span>':'<b class="no">未过</b>'
+}
+function show(){
+ const map=new Map(compare?.checks.map(c=>[c.id,c])||[])
+ const all=active.checks
+ const improved=c=>c.severity!=='watch' && map.get(c.id)?.pass===false && c.pass
+ const filter=$('filter').value
+ const rows=all.filter(m=>!$('area').value||m.id.split('.')[0]===$('area').value)
+    .filter(m=>filter==='all'||filter==='fix'&&improved(m)||filter==='watch'&&m.severity==='watch'||filter==='fail'&&!m.pass&&m.severity!=='watch')
+ const g=active.gates
+ const text=compare?'旧版通过 '+compare.gates.passed+' 项，本次修复 '+all.filter(improved).length+' 项。':'本组单独核验。'
+ $('lead').innerHTML=`<div><b class="${g.failed.length?'no':'yes'}">${g.passed} / ${g.total}</b>发布门槛通过</div>
+  <div><strong>${labels[active.profile]} · ${active.plan.seeds.length} 个种子各推演 ${active.plan.days.toLocaleString('zh-CN')} 日</strong>
+  <span>${text}另列 ${g.watches} 项观察值。${active.profile==='holdout'?'此组另取四个种子，仅复测世界、叙事和存档。':active.profile==='quick'?'快速组不含浏览器流程。':''}</span></div>`
+ let out=`<thead><tr><th>指标</th>${compare?'<th>原版</th>':''}<th>本版</th><th>目标</th><th>结论</th></tr></thead><tbody>`
+ for(const [area,title] of Object.entries(names)){
+   const ms=rows.filter(r=>r.id.startsWith(area+'.'))
+   if(!ms.length)continue
+   out+=`<tr class="grouprow"><td colspan="${compare?5:4}">${title}<small>${ms.length} 项</small></td></tr>`
+   for(const m of ms){
+     const old=map.get(m.id)
+     out+=`<tr class="row"><td><button aria-expanded="${expanded}" aria-controls="n-${m.id}">${esc(m.label)}</button></td>${old?'<td class="'+(!old.pass?'no':'dim')+'">'+measurement(old)+'</td>':''}
+     <td><b>${measurement(m)}</b></td><td>${op[m.op]} ${esc(m.limit)+esc(m.unit)}</td><td>${status(m)}</td></tr>
+     <tr class="notes" id="n-${m.id}" ${expanded?'':'hidden'}><td colspan="${compare?5:4}">${esc(m.note)}
+     ${old && old.note!==m.note?'<small>原版　'+esc(old.note)+'</small>':''}<small>${level[m.severity]}　<code>${esc(m.id)}</code></small></td></tr>`
+   }
+ }
+ $('results').innerHTML=out+(rows.length?'':'<tr><td colspan="5">没有符合筛选条件的项目。</td></tr>')+'</tbody>'
+}
+function sample(){
+ const seed=Number($('seed').value)
+ const item=r=>r.samples.world.find(s=>s.seed===seed)
+ const now=item(active),was=compare && item(compare)
+ const rows=[
+   ['最长缺席',s=>s.maxSilence+' 日'],
+   ['最长负交情',s=>s.longestHostile+' 日'],
+   ['最长饥饿',s=>s.longestHunger+' 日'],
+   ['末季曾不足 25 文',s=>s.poorestQuarter+' 人'],
+   ['期末余钱中位数',s=>s.wealth.at(-1).p50+' 文'],
+   ['接济后还款',s=>s.paid+' / '+s.aidTrials+' 对'],
+   ['抹去记忆后还款',s=>s.controlPaid+' / '+s.aidTrials+' 对'],
+   ['灾日修堤存粮差',s=>s.dikeTrials?(s.extraFood/s.dikeTrials).toFixed(2)+' 份':'无样本']
+ ]
+ let html='<table><tr><th>种子 '+seed+'</th>'+(was?'<th>原版</th>':'')+'<th>本版</th></tr>'
+ for(const [title,value] of rows)html+='<tr><td>'+title+'</td>'+(was?'<td>'+esc(value(was))+'</td>':'')+'<td>'+esc(value(now))+'</td></tr>'
+ const detail=active.samples.story.find(s=>s.seed===seed)
+ const repeat=detail.observe.firstPair
+ html+='</table><p class="trace">旁观前 '+Math.min(360,active.plan.days)+' 篇话本，发现 '+detail.observe.repeats+' 篇雷同。'+
+   (repeat?'首对出现在第 '+repeat[0]+' 日和第 '+repeat[1]+' 日，连续五字集合重合 '+repeat[2]+'%。':'')+'</p>'
+ $('samplebody').innerHTML=html
+}
+function init(){
+ active=$('profile').value==='main'?current:extra
+ compare=active===current?base:null
+ $('sub').textContent=compare?'基线提交 '+compare.release.slice(0,7)+'　同套指标、同组种子':'本地评测　'+labels[active.profile]
+ $('area').innerHTML=''
+ addOption('area','全部维度','')
+ for(const key of Object.keys(active.samples))addOption('area',names[key],key)
+ $('seed').innerHTML=''
+ for(const n of active.plan.seeds)addOption('seed','种子 '+n,n)
+ $('filter').value='all'
+ $('filter').querySelector('[value=fix]').disabled=!compare
+ $('facts').hidden=!compare
+ $('facts').innerHTML=''
+ $('facts').style.display=compare?'grid':'none'
+ if(compare)for(const id of ['world.hostility','story.observerRepeat','ui.touch']) {
+   const a=compare.checks.find(m=>m.id===id),b=active.checks.find(m=>m.id===id)
+   const ceiling=Math.max(id==='story.observerRepeat'?100:b.limit,a.value,b.value,1)
+   const bars=(m,cls,label)=>'<div class="bars '+cls+'"><span>'+label+'</span><i><em style="width:'+100*m.value/ceiling+'%"></em></i><b>'+measurement(m)+'</b></div>'
+   $('facts').innerHTML+='<article><strong>'+esc(b.label)+'</strong>'+bars(a,'old','原版')+bars(b,'','本版')+'</article>'
+ }
+ $('reading').hidden=!compare
+ if(compare)$('comparison').innerHTML=[compare,active].map(r=>{
+    const samples=r.samples.save.find(s=>s.id==='example').pages
+    return '<article><h3>版本 '+esc(r.build.version)+'</h3>'+samples.map(p=>
+      '<b>第 '+p.day+' 日</b>'+p.paragraphs.map(t=>'<p>'+esc(t).replace(esc(p.fact),'<span class="source">'+esc(p.fact)+'</span>')+'</p>').join('')
+    ).join('')+'</article>'
+ }).join('')
+ $('foot').textContent='游戏页面 SHA-256　'+active.build.html+'　|　'+active.env.platform+' · Node '+active.env.node+' · '+active.env.browser
+ $('raw').textContent=JSON.stringify({active,compare},null,2)
+ sample()
+ show()
+}
+$('area').onchange=show
+$('filter').onchange=show
+$('seed').onchange=sample
+$('profile').onchange=init
+$('expand').onclick=()=>{expanded=!expanded;$('expand').textContent=expanded?'收起口径':'展开口径';show()}
+$('results').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const open=b.getAttribute('aria-expanded')==='true'
+ $(b.getAttribute('aria-controls')).hidden=open
+ b.setAttribute('aria-expanded',String(!open))
+}
+init()
+</script>
+</body>
+</html>

@@ -50,8 +50,9 @@ function record(w, kind, place, participants, title, text, weight, player = fals
   return e
 }
 
-export function createWorld(seed = 7321) {
+export function createWorld(seed = 7321, rules = 2) {
   if (!Number.isSafeInteger(seed)) throw new RangeError('山河种子须为整数')
+  if (rules !== 1 && rules !== 2) throw new RangeError('未知的世界规则')
   const w = {
     seed, rng: seed >>> 0, serial: 0, day: 1, weather: '晴', water: 47,
     places: valley.map(([id, name, desc, food, prosperity, roads]) =>
@@ -66,6 +67,13 @@ export function createWorld(seed = 7321) {
     hunger: 0, bold: /好强|好胜|精明|急性子|泼辣|果断|火爆|固执/.test(p.trait),
     generous: /热心|仗义|厚道|护短|心软|温厚|大方|豪爽/.test(p.trait)
   }))
+  // Existing saves replay the exact 1.0 data shape and sequence of RNG calls.
+  if (rules === 2) {
+    w.rules = rules
+    for (const p of w.people) Object.assign(p, {
+      outlay: 0, invested: 0, lastInvestment: 0, strains: {}
+    })
+  }
   for (const p of w.people) {
     const neighbours = present(w, p.home).filter(b => b !== p)
     for (let i = 0; i < 3; i++) {
@@ -210,14 +218,41 @@ function weather(w) {
   w.water = clamp(w.water + Math.round(([45, 53, 52, 46][s] - w.water) * .16) + flow[w.weather] + roll(w, 5) - 2)
 }
 
+// Food has already been paid for. Keep household spending separate from
+// savings earmarked for the resident's wish. A missed meal can unlock savings.
+function settle(w, p, loc) {
+  const lodging = p.home !== loc.id && (w.day + p.age) % 3 === 0
+  const charcoal = season(w) === 3 && (w.day + p.age) % 5 === 0
+  // When the purse falls below a month's grain bill, neighbours share
+  // oil and firewood. Travellers still have to cover their lodging.
+  const pool = p.coins < 30 * loc.price && (w.day + p.age) % 2 === 1
+  const cost = Number(!pool) + Number(lodging) + Number(charcoal)
+  // Households defer nonessential spending before using their last two meals.
+  p.outlay = Math.min(Math.max(0, p.coins - 2 * loc.price), cost)
+  p.coins -= p.outlay
+  const spare = Math.max(0, p.coins - 10 * loc.price)
+  p.lastInvestment = w.day % 30 ? 0 : Math.floor(spare / 5)
+  p.coins -= p.lastInvestment
+  p.invested += p.lastInvestment
+}
+
+// The morning roster stays valid until journey(). Build it after any player
+// travel and preserve resident order, since it controls the sequence of rolls.
+function morningRoster(w) {
+  const groups = new Map()
+  for (const loc of w.places) groups.set(loc.id, [])
+  for (const resident of w.people) groups.get(resident.place).push(resident)
+  return groups
+}
+
 // The valley trades beyond its borders. Nearby farms, passing merchants and
 // patrons supply food and wages. Scarcity changes prices, pay and power.
-function economy(w) {
+function economy(w, groups) {
   const risk = w.water > 77 || w.water < 24
   const short = []
   const losses = []
   for (const loc of w.places) {
-    const group = present(w, loc.id)
+    const group = groups.get(loc.id)
     const harm = risk && !loc.levee
     if (loc.levee) loc.levee--
     const loss = harm ? 6 : 0
@@ -231,27 +266,43 @@ function economy(w) {
       const org = byId(w.factions, p.faction)
       const pay = 2 + roll(w, 5) + (loc.prosperity >= 70 ? 1 : 0) - (harm ? 2 : 0)
       p.coins += pay
+      if (w.rules === 2 && p.hunger && p.coins < loc.price && loc.food && p.invested) {
+        const emergency = Math.min(p.invested, 3 * loc.price - p.coins)
+        p.coins += emergency
+        p.invested -= emergency
+        p.drawn = (p.drawn ?? 0) + emergency
+      }
       if (loc.food > 0 && p.coins >= loc.price) {
         loc.food--
         p.coins -= loc.price
         p.hunger = Math.max(0, p.hunger - 1)
         if (random(w) < .25) org.coins++
       } else {
-        p.hunger = Math.min(p.hunger + 1, 9)
-        if (org.coins >= loc.price) {
-          // Relief purchases outside the valley strain the supporting house.
-          org.coins -= loc.price
-          p.hunger--
-          if (random(w) < .2) org.power = clamp(org.power - 1)
-        }
+        // If a household still hasn't eaten after a missed meal, the other
+        // houses can buy food on the open market. Keep one project's cost
+        // in reserve and charge the actual sponsor, never conjure free food.
+        const donor = w.rules === 2 && p.hunger > 0 && org.coins < loc.price
+          ? w.factions.reduce((a,b) => a.coins >= b.coins ? a : b)
+          : org
+        if (donor.coins >= loc.price + (donor === org ? 0 : 18)) {
+          donor.coins -= loc.price
+          if (donor !== org) donor.relief = (donor.relief ?? 0) + 1
+          p.hunger = w.rules === 2 ? Math.max(0, p.hunger - 1) : Math.min(8,p.hunger)
+          if (random(w) < .2) donor.power = clamp(donor.power - 1)
+        } else p.hunger = Math.min(p.hunger + 1, 9)
       }
+      if (w.rules === 2) settle(w, p, loc)
       if (!p.hunger && (p.coins > 40 || p.generous)) p.progress += random(w) < .25 ? 1 : 0
     }
     loc.price = clamp(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8)
     const trend = loc.food < group.length * 2 ? -2 : loc.food >= 100 ? 1 : 0
     const drift = Math.round((56 - loc.prosperity) / 20)
     loc.prosperity = clamp(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0))
-    if (harm || loc.food < group.length) short.push(loc)
+    // A damaged village with full granaries needn't displace a hungry one
+    // on the relief route. Allow a three-day safety margin after a disaster.
+    const needsAid = w.rules === 2 ? loc.food < group.length * (harm ? 3 : 1)
+      : harm || loc.food < group.length
+    if (needsAid) short.push(loc)
     if (harm) losses.push(loc)
   }
   for (const org of w.factions) {
@@ -269,7 +320,8 @@ export function advance(w, action = null) {
   w.day++
   weather(w)
   if (actor) play(w, actor, selected)
-  const { short, losses } = economy(w)
+  const groups = morningRoster(w)
+  const { short, losses } = economy(w, groups)
   // A frequently controlled resident would never enter the automatic cast.
   // Incorporate the reward into this very turn so the player needn't wait.
   if (actor && actor.progress >= 100) {
@@ -278,7 +330,7 @@ export function advance(w, action = null) {
   }
   if (losses.length) {
     const loc = pick(w, losses)
-    const observer = pick(w, present(w, loc.id).filter(a => a.last !== w.day))
+    const observer = pick(w, groups.get(loc.id).filter(a => a.last !== w.day))
     if (observer) {
       const flood = w.water > 77
       record(w, '山水', loc.id, [observer],
@@ -287,9 +339,12 @@ export function advance(w, action = null) {
           '这回' + loc.name + '少收了六份粮。', 4)
     }
   }
-  dailyScenes(w, actor, short)
+  dailyScenes(w, actor, short, groups)
   const today = w.events.slice(start)
-  w.events = w.events.filter(e => e.day > w.day - 45)
+  // Reports append in chronological order, so only a prefix can expire.
+  let first = 0
+  while (first < start && w.events[first].day <= w.day - 45) first++
+  if (first) w.events = w.events.slice(first)
   return today
 }
 
@@ -563,13 +618,61 @@ function milestone(w) {
   record(w, '心愿', p.place, [p], title, '“' + p.goal + '。”' + p.name + '向众人说完这句话，' + sponsors + '。', 4)
 }
 
-function dailyScenes(w, actor, short = []) {
+// A quarrel can heal in ordinary encounters first. After ten unresolved days
+// the longest-standing dispute gets a letter, even across the river. Writing
+// uses one available scene and never moves the recipient to the sender's town.
+function correspondence(w) {
+  let oldest = 0, sender, other
+  for (const a of w.people) {
+    for (const id in a.strains) {
+      if ((a.partner !== id && a.ally !== id) || a.relations[id] >= 0) delete a.strains[id]
+    }
+    for (const id of [a.partner, a.ally]) {
+      if (!id || a.relations[id] >= 0) continue
+      const since = a.strains[id] ??= w.day
+      const delay = w.day - since
+      if (delay < 10 || delay <= oldest || a.last === w.day) continue
+      const b = byId(w.people, id)
+      if (b.last === w.day) continue
+      oldest = delay
+      sender = a
+      other = b
+    }
+  }
+  if (!sender) return false
+  const a = sender, b = other
+  const present = a.place === b.place ? [a, b] : [a]
+  const sever = a.partner === b.id && Math.min(opinion(a,b),opinion(b,a)) <= -20
+  const mark = a.ally === b.id && !sever ? '铺子里那场争执' : '上回的气话'
+  let event
+  if (sever) {
+    a.partner = b.partner = null
+    const shop = a.ally === b.id
+    if (shop) a.ally = b.ally = null
+    event = record(w, '纷争', a.place, present, a.name + '寄还了旧日的红绳',
+      a.name + '把红绳卷在信里，托人交给' + b.name + '。“往后各过各的。你落在我这儿的那把伞，一道捎回去了。”' +
+      (shop ? '两个人合开的铺子也分了账。' : ''), 5, false, 'part')
+  } else {
+    // A small concession is enough for a slight. A deep grudge takes more
+    // than one exchange and can still lead to a breach in the meantime.
+    change(a, b, 22, 22)
+    event = record(w, '交游', a.place, present, a.name + '请人捎去一封家书',
+      a.name + '提笔写起' + mark + '，写了三张纸，最后只给' + b.name +
+      '捎去一行字。“我那天也有不对。赶集时，留个空给我说两句。”', 3, false, 'letter')
+  }
+  event.recipient = b.id
+  delete a.strains[b.id]
+  delete b.strains[a.id]
+  return true
+}
+
+function dailyScenes(w, actor, short = [], groups = morningRoster(w)) {
   // Nobody can report a day's work in two places. Once the player has acted,
   // they are excluded from automatic travel and social scenes until tomorrow.
   if (actor) actor.last = w.day
   milestone(w)
   for (const loc of w.places) {
-    const pool = present(w, loc.id).filter(p => p.last !== w.day)
+    const pool = groups.get(loc.id).filter(p => p.last !== w.day)
     const a = select(w, pool, p => (w.day - p.last) * .9 + (p.lead ? 3 : 0) + p.hunger * 2)
     if (!a) continue
     if (pool.length === 1 || random(w) < (short.includes(loc) ? .36 : .15)) harvest(w, loc, a)
@@ -577,7 +680,8 @@ function dailyScenes(w, actor, short = []) {
   }
   journey(w)
   council(w, short)
-  const extra = 1 + roll(w, 3)
+  const letter = w.rules === 2 && correspondence(w)
+  const extra = 1 + roll(w, 3) - Number(letter)
   for (let i = 0; i < extra; i++) {
     const a = select(w, w.people.filter(p => p.last !== w.day), p => p.lead ? 3 : 0)
     if (!a) break

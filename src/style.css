@@ -189,6 +189,13 @@ input[type=number]{width:148px}
 .person-link:hover{color:var(--red)}
 .person-link .face{height:32px;width:32px}
 .actions{margin:19px 0}
+.input-error{margin:7px 0;color:#912e20;font-size:14px}
+input[aria-invalid=true]{border-color:var(--red);outline-color:var(--red)}
+.receipt{border-block:1px solid var(--line);padding:13px 0 16px;margin:16px 0}
+.receipt strong{color:var(--teal);font-size:19px;margin-right:12px}
+.receipt small{display:inline-block}
+.receipt .row,.ledger{margin-top:10px}
+.ledger{display:block}
 .wish{padding:15px 18px;margin:20px 0;background:#b8975b1c;border-left:2px solid #a8864d}
 .wish h3{margin-top:0}
 meter{display:block;width:100%;height:11px;border:0;margin-top:8px;accent-color:var(--teal)}
@@ -387,5 +394,58 @@ details{margin-top:11px}
 }
 @media(max-width:360px){
   .calendar{scale:.86}
+}
+.time .year-link,.time .link{min-height:25px}
+.finished{justify-content:space-between;color:var(--teal)}
+#clock>.primary{width:100%}
+@media(max-width:790px),(max-aspect-ratio:1/1) {
+  #clock>.primary{width:auto}
+  .receipt .row{gap:7px}
+  .receipt button{font-size:16px;padding:8px 12px}
+}
+@media(max-width:370px){
+  .receipt button{padding-inline:8px}
+  .time.finished{gap:2px}
+}
+/* In phone landscape the feed sits beside the map. The map handles its
+   own drag gestures, so a page-length map would trap vertical swipes. */
+@media(min-width:580px) and (max-width:790px) and (orientation:landscape) and (max-height:650px) {
+  body{height:100dvh;overflow:hidden;display:grid;grid-template-rows:51px minmax(0,1fr)}
+  #nav{display:flex;padding:0 12px;gap:10px}
+  .brand span{font-size:26px}
+  .brand i{font-size:10px}
+  nav{flex:1;height:100%;border:none;gap:7px;justify-content:space-evenly}
+  nav button{font-size:14px;padding-bottom:0}
+  .tools{gap:0}
+  .tools .tool{width:30px}
+  main{grid-template-columns:minmax(0,1fr) clamp(236px,38vw,286px);grid-template-rows:minmax(0,1fr)}
+  #clock{display:block;padding:6px 10px 9px}
+  #clock>.primary{width:100%}
+  .time{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px}
+  .control .primary{width:auto;flex:1}
+  .control .tool,.speed{width:38px}
+  .tabs{gap:5px;margin:0 9px}
+  .stream{padding-inline:11px}
+  .event{gap:9px}
+  .event .face{width:32px;height:32px}
+  .excerpt-link strong{font-size:16px}
+  .feed-title{padding-inline:10px}
+}
+@media(min-width:580px) and (max-width:960px) and (orientation:landscape) and (max-height:650px) {
+  .mark{padding:0;transform:translate(-50%,-60%) scale(var(--inverse))}
+  .mark span{font-size:14px;padding:5px 8px;letter-spacing:0}
+  .mark small,.calendar .season{display:none}
+  .mark[data-do="place:ridge"]{top:27%!important}
+  .mark[data-do="place:gorge"]{top:29%!important}
+  .mark[data-do="place:kiln"]{top:72%!important}
+  .calendar{top:6px;left:8px;scale:.91;padding:5px 9px;height:32px}
+  .calendar div{display:flex;align-items:center;gap:6px}
+  .calendar strong{font-size:13px}
+  .calendar div span{font-size:11px;gap:3px}
+  .avatar-dock{left:8px;bottom:8px;scale:.67;transform-origin:left bottom}
+  .bell{right:9px;bottom:8px;scale:.66;transform-origin:right bottom}
+  .zoom{top:6px;right:8px;flex-direction:row}
+  .zoom .tool{width:29px;height:29px}
+  .zoom .tool+.tool{border-top:none;border-left:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

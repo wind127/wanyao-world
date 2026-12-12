@@ -3,12 +3,14 @@ import { ringBell, bellScene } from './bell.js'
 
 // Saves contain decisions only. All display text and computed state are replayed
 // from trusted rules. An imported file never supplies markup, stats or events.
-const VERSION = 'lujiang/1'
+const VERSION = 'lujiang/2'
+const LEGACY = 'lujiang/1'
 export const LIMIT = 36000
 export const DEFAULT_SEED = 7321
-export function start(seed = DEFAULT_SEED) {
+export function start(seed = DEFAULT_SEED, version = VERSION) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw new Error('种子须为 0 到 4294967295 的整数')
-  const game = { w: createWorld(seed), actions: [], role: '', stars: ['pei', 'shi', 'zhi', 'shen'],
+  if (![VERSION, LEGACY].includes(version)) throw new Error('未知的存档版本')
+  const game = { w: createWorld(seed,version === LEGACY ? 1 : 2), actions: [], role: '', stars: ['pei', 'shi', 'zhi', 'shen'],
     years: [], bells: [], checkpoints: new Map() }
   chronicle(game, game.w.events)
   return game
@@ -70,7 +72,7 @@ export function step(session, id, choice) {
 }
 
 export function pack({ w, actions, role, stars }) {
-  return JSON.stringify({ version: VERSION, seed: w.seed, day: w.day, actions, role, stars })
+  return JSON.stringify({ version: w.rules === 2 ? VERSION : LEGACY, seed: w.seed, day: w.day, actions, role, stars })
 }
 
 export function restore(text, until) {
@@ -78,8 +80,8 @@ export function restore(text, until) {
   if (typeof text !== 'string' || text.length > 4000000) fail()
   let data
   try { data = JSON.parse(text) } catch { fail() }
-  if (!data || data.version !== VERSION || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail()
-  const game = start(data.seed)
+  if (!data || ![LEGACY,VERSION].includes(data.version) || !Number.isInteger(data.day) || data.day < 1 || data.day > LIMIT) fail()
+  const game = start(data.seed,data.version)
   const { actions, stars, role, day } = data
   const known = id => game.w.people.some(p => p.id === id)
   if (!Array.isArray(stars) || stars.length > 100 || !stars.every(known) || (role !== '' && !known(role))) fail()
@@ -106,7 +108,7 @@ export function history(game, day) {
   if (day >= game.w.day - 29) return game.w
   if (game.recent && day <= game.recent.day && day >= game.recent.day - 29) return game.recent
   const base = Math.floor(day / 720) * 720
-  const world = base ? JSON.parse(game.checkpoints.get(base)) : createWorld(game.w.seed)
+  const world = base ? JSON.parse(game.checkpoints.get(base)) : createWorld(game.w.seed,game.w.rules ?? 1)
   const end = day + 14
   for (const [when, actor, choice] of game.actions) {
     if (when <= world.day) continue

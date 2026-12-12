@@ -1,6 +1,6 @@
 import { icon } from './icons.js'
 import { choices } from './engine.js'
-import { dateOf } from './session.js'
+import { dateOf, LIMIT } from './session.js'
 import { bellScene } from './bell.js'
 import { edition, chapter } from './story.js'
 
@@ -39,6 +39,7 @@ const whereabouts = (w,p) => region(w, p.place) + ' · ' + p.role
 const mood = kind => ({ 纷争:'rust', 势力:'rust', 交游:'jade', 生计:'jade', 情缘:'plum', 奇遇:'violet', 心愿:'plum', 山水:'blue' }[kind] || 'blue')
 const sorted = events => [...events].sort((a,b) => b.day - a.day || Number(!!b.player) - Number(!!a.player) || b.weight - a.weight)
 const heading = e => `<em class="kind ${mood(e.kind)}">${e.kind}</em>${e.player ? '<em class="kind rust">亲历</em>' : ''}`
+const finalNotice = () => '<p>百年卷终。仍可翻阅旧闻、导出存档，或重返旧日继续游历。</p>' + btn('save','存档与新世界','primary')
 
 export function nav() {
   const tabs = [['map','山河图'],['people','众生录'],['faction','势力志'],['news','万妖山日报'],['book','话本阁']]
@@ -50,6 +51,7 @@ export function nav() {
 export function drawMap(game) {
   const { w, role } = game
   const p = get(w.people, role || 'pei')
+  const done = w.day >= LIMIT
   const { date, season, year } = dateOf(w.day)
   const sky = /雨|雪/.test(w.weather) ? 'rain' : /晴|酷暑/.test(w.weather) ? 'sun' : 'cloud'
   $('#map').dataset.weather = w.weather
@@ -65,7 +67,7 @@ export function drawMap(game) {
     <span>${icon(sky)}${w.weather}<i></i>${icon('wave')}水位 ${w.water}</span></div></div>
     <div class="zoom">${tool('in','plus','放大地图')}${tool('out','minus','缩小地图')}${tool('reset','compass','地图归位')}</div>
     <div class="avatar-dock">${btn('person:'+p.id,face(p),'portrait',`aria-label="查看${p.name}"`)}
-    ${btn(role ? 'act:'+role : 'play:pei', `<span><small>${role ? p.name + ' · ' + region(w,p.place) : '旁观模式'}</small><strong>${role ? '今日行动' : '扮演裴野'}${icon('right')}</strong></span>`, 'enter')}
+    ${btn(done ? 'person:'+p.id : role ? 'act:'+role : 'play:pei', `<span><small>${role ? p.name + ' · ' + region(w,p.place) : '旁观模式'}</small><strong>${done ? '人物小传' : role ? '今日行动' : '扮演裴野'}${icon('right')}</strong></span>`, 'enter')}
     ${role ? tool('leave','eye','回到旁观模式') : ''}</div>
     ${btn('bell',`<span>${icon('bell')}</span><b>${w.bell?.ending ? '铃声余韵' : w.bell ? '再听铜铃' : '听见铜铃'}</b>`,'bell')}`
 }
@@ -87,16 +89,22 @@ export function drawFeed(game, filter) {
   const events = sorted(w.events.filter(e => filter === 'day' ? e.day === w.day :
     filter === 'stars' ? e.actors.some(id => stars.includes(id)) : e.player))
   $('#feed').innerHTML = `<div class="feed-title"><h2>${icon('quill')}江湖见闻</h2>${btn('news','读日报'+icon('right'),'link')}</div>
-  <div class="tabs">${join([['day','今日'],['stars','关注'],['mine','亲历']], ([id,name]) => btn('filter:'+id,name+(filter===id?' '+events.length:''),filter===id?'on':''))}</div>
+  <div class="tabs">${join([['day','今日'],['stars','关注'],['mine','亲历']], ([id,name]) => btn('filter:'+id,name+(filter===id?' '+events.length:''),filter===id?'on':'','aria-pressed="'+(filter===id)+'"'))}</div>
   <div class="scroll stream">${filter==='day'?'':'<small class="range">近 45 日</small>'}
     ${timeline(w,events,filter==='day') || (filter==='stars' ? empty('还没收到关注的人的消息。') + btn('people','去众生录看看','soft') :
+    w.day>=LIMIT ? empty('近 45 日没有亲历，可翻阅年鉴查找往事。') + btn('year','翻阅年鉴','soft') :
     empty('扮演一位居民，亲手做个决定，这里就会记下你的故事。') + btn('play:pei','扮演裴野','soft'))}</div>`
 }
 
 export function drawClock(w, playing, speed) {
+  if (w.day >= LIMIT) {
+    $('#clock').innerHTML = `<div class="time finished">${btn('year','第 '+w.day+' 日'+icon('right'),'year-link','title="翻开鹭江年鉴"')}<b>百年卷终</b></div>
+      ${btn('save','存档与新世界','primary')}`
+    return
+  }
   $('#clock').innerHTML = `<div class="time">${btn('year','第 '+w.day+' 日'+icon('right'),'year-link','title="翻开鹭江年鉴"')}<span>${playing?'推演中':'已暂停'}</span>
     ${btn('year','鹭江年鉴','link year-open')}
-    ${btn('fast','快进 10 日','link')}</div>
+    ${btn('fast','快进 '+Math.min(10,LIMIT-w.day)+' 日','link')}</div>
   <div class="control">${tool('toggle',playing?'pause':'play',playing?'暂停推演':'自动推演')}
     ${btn('speed',speed+'×','speed','title="切换推演速度" aria-label="切换推演速度"')}
     ${btn('step','下一日'+icon('next'),'primary')}</div>`
@@ -126,14 +134,17 @@ export function personView(game, p) {
   const starred = stars.includes(p.id)
   const bonds = Object.entries(p.relations).sort((a,b) => Math.abs(b[1])-Math.abs(a[1]))
   return `<div class="profile">${face(p)}<div><h2>${p.name}
-    ${btn('star:'+p.id,icon('star')+(starred?'已关注':'关注'),'star '+(starred?'lit':''))}</h2>
+    ${btn('star:'+p.id,icon('star')+(starred?'已关注':'关注'),'star '+(starred?'lit':''),'aria-pressed="'+starred+'"')}</h2>
     <p>${p.age} 岁 · ${p.kind==='人'?'人':p.species+'妖'} · ${p.role} · ${p.trait}</p>
     <div class="row">${link('place:'+p.place,icon('pin')+region(w,p.place))}${link('faction:'+p.faction, get(w.factions,p.faction).name)}<small>${p.coins} 文</small></div></div></div>
     <p>${p.bio}</p>
-    <div class="row actions">${btn((role===p.id?'act:':'play:')+p.id,role===p.id?'今日行动':'扮演'+p.name,'primary')}
+    <div class="row actions">${w.day>=LIMIT ? '' : btn((role===p.id?'act:':'play:')+p.id,role===p.id?'今日行动':'扮演'+p.name,'primary')}
     ${btn('book:'+w.day+':'+p.id,'读人物话本','soft')}${role===p.id?link('leave','回到旁观'):''}</div>
     <div class="wish">${section('心愿',`<small>${p.wishes ? '已获资助 '+p.wishes+' 回 · ' : ''}进度 ${Math.min(100,p.progress)}%</small>`)}
-    ${p.goal}${meter(p.progress)}<details><summary>藏在心里的事</summary>${p.secret}。</details></div>
+    ${p.goal}${meter(p.progress)}
+    ${w.rules===2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn??0} 文买粮。
+      ${w.day>1?'当日存入 '+p.lastInvestment+' 文，生活开支 '+p.outlay+' 文，饭钱另计。':''}</small>` : ''}
+    <details><summary>藏在心里的事</summary>${p.secret}。</details></div>
     ${section('交情', '<small>从疏远到亲近，范围为 −100 到 100</small>')}
     <div class="ties">${join(bonds,([id,n]) => {
       const other = get(w.people,id)
@@ -147,7 +158,7 @@ export function personView(game, p) {
 export function locationView({w, role}, loc) {
   const [x,y] = marks[loc.id]
   const group = w.people.filter(p=>p.place===loc.id)
-  const move = role && choices(w,role).find(a=>a.id==='move-'+loc.id)
+  const move = w.day<LIMIT && role && choices(w,role).find(a=>a.id==='move-'+loc.id)
   return `<div class="vista" style="background-position:${x}% ${y}%"><strong>${loc.name}</strong></div>
     <p>${loc.desc}</p>
     <div class="metrics">${badge('存粮',loc.food+' 份')}${badge('粮价',loc.price+' 文')}${badge('繁荣',loc.prosperity)}${badge('堤防',loc.levee)}</div>
@@ -162,17 +173,30 @@ export function factionView({w},id) {
   if (!id) return `<p class="intro">六方在鹭江谋生。商路、粮价和水情变了，各家的声势也跟着涨落。</p>
     <div class="houses">${join(rows,org=>btn('faction:'+org.id,
       `<div class="house-title">${icon('faction')}${org.name}${icon('right')}</div><p>${org.desc}</p>
-      <small>公账 ${org.coins} 文　声势 ${org.power}</small>${meter(org.power)}`,'house'))}</div>`
+      <small>公账 ${org.coins} 文　声势 ${org.power}${w.rules===2?'<br>替其他势力赈济 '+(org.relief??0)+' 次':''}</small>${meter(org.power)}`,'house'))}</div>`
   const f = get(w.factions,id)
   const list = w.people.filter(p=>p.faction===id)
   return `<p>${f.desc}</p><div class="metrics">${badge('声势',f.power)}${badge('公账',f.coins+' 文')}${badge('成员',list.length+' 位')}</div>
+    ${w.rules===2?'<small class="ledger">迄今替其他势力赈济 '+(f.relief??0)+' 次。</small>':''}
     ${section('同道')}<div class="roster">${roster(w,list)}</div>
     ${section('成员近闻')}${timeline(w,sorted(w.events.filter(e=>e.actors.some(a=>list.some(p=>p.id===a)))).slice(0,5))}`
 }
 
-export function eventView(w, e) {
+export function eventView(w, e, receipt) {
+  let result = ''
+  if (receipt) {
+    const { actor, delta, action } = receipt
+    const repeat = action === 'work' || action === 'repair'
+    const label = action === 'work' ? '再做一趟' : '再修一次堤'
+    result = `<div class="receipt"><strong>${actor.name} · 当日收支 ${delta>0?'+':''}${delta} 文</strong>
+      <small>现有 ${actor.coins} 文 · ${region(w,actor.place)}</small>
+      ${actor.lastInvestment ? '<small>当日存入心愿积蓄 '+actor.lastInvestment+' 文。</small>' : ''}
+      ${w.day >= LIMIT ? finalNotice() : `<div class="row">
+        ${repeat ? btn('choice:'+action,label+'（一日）','primary') : ''}
+        ${btn('act:'+actor.id,repeat ? '换个行动' : '继续行动',repeat ? 'soft' : 'primary')}</div>`}</div>`
+  }
   return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link('place:'+e.place,region(w,e.place))}</div>
-    <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>
+    <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>${result}
     <div class="row">${join(e.actors,id=>personLink(get(w.people,id)))}</div>
     <div class="row actions">${btn('news:'+e.day,'翻阅当日日报','soft')}${btn('book:'+e.day+':'+(e.actors[0] || ''),'读当日话本','soft')}</div>`
 }
@@ -192,13 +216,15 @@ export function bellView(w,bells) {
   const b = bellScene(w)
   return `<div class="story bell-story"><small>裴野 · ${b.ending?'终章':'铜铃支线'}</small>
     <h2>${b.title}</h2>${join(b.text.split('\n').filter(Boolean),s=>'<p>'+s+'</p>')}</div>
-    ${b.ending ? btn('close','回到鹭江','primary') : '<p><small>选定后将扮演裴野，度过一日。随时可回山河图，稍后续听。</small></p>'+options(b.options,'ring')}
+    ${b.ending ? btn('close','回到鹭江','primary') : w.day>=LIMIT ? finalNotice() : '<p><small>选定后将扮演裴野，度过一日。随时可回山河图，稍后续听。</small></p>'+options(b.options,'ring')}
     ${w.bell ? section('听铃往事') + timeline(w,[...bells].reverse()) : ''}`
 }
 
 export function yearView(game, number) {
   const record = game.years[number-1]
   const end = game.years.length
+  const remaining = LIMIT - game.w.day
+  const periods = [...new Set([30,90,360].map(n => Math.min(n,remaining)))]
   return `<div class="issue year-line">
     ${btn('year:'+(number-1),icon('back'),'tool','aria-label="上一年" '+(number===1?'disabled':''))}
     <h2>第 ${number} 年</h2>
@@ -212,8 +238,8 @@ export function yearView(game, number) {
        <span><i style="left:${low}%;width:${high-low}%"></i></span></span>
        <span class="month-event">${e.title}</span>${icon('right')}`,'month')
     )}</div>
-    ${section('推演山河')}<p><small>从第 ${game.w.day} 日继续旁观，人物自行生活。当前世界会随之推进。</small></p>
-    <div class="row">${join([30,90,360],n=>btn('skip:'+n,'推演 '+n+' 日','soft'))}</div>`
+    ${remaining ? section('推演山河')+'<p><small>从第 '+game.w.day+' 日继续旁观，人物自行生活。当前世界会随之推进。</small></p>'+
+    '<div class="row">'+join(periods,n=>btn('skip:'+n,'推演 '+n+' 日','soft'))+'</div>' : finalNotice()}`
 }
 
 export function reading(w, lastDay, mode, day, focus = '') {

@@ -53,7 +53,17 @@ function paint() {
   drawFeed(game,filter)
   clock()
 }
-function clock() { drawClock(game.w,!!timer,speed) }
+function focusButton(root, cmd) {
+  if (!cmd) return
+  const button = [...root.querySelectorAll('[data-do]')].find(el => el.dataset.do === cmd)
+  if (button) button.focus({preventScroll:true})
+}
+function clock() {
+  const panel = $('#clock')
+  const target = panel.contains(document.activeElement) && document.activeElement.dataset.do
+  drawClock(game.w,!!timer,speed)
+  focusButton(panel, target && game.w.day>=LIMIT ? 'save' : target)
+}
 function pause() {
   clearInterval(timer)
   timer = null
@@ -118,6 +128,7 @@ new ResizeObserver(frame).observe(map)
 function desk() {
   const {seed,day}=game.w
   return `<h2>鹭江 · 第 ${day} 日</h2><p>种子 ${seed}　${game.actions.length} 次亲历</p>
+    <p><small>${game.w.rules===2 ? '此卷使用 1.1 规则。' : '此卷沿用 1.0 规则，另开一卷使用 1.1 新规则。'}</small></p>
     <p>${shelf.issue || '每次选择和推演都会自动保存在此浏览器。换设备或移动页面前，请导出存档。'}</p>
     ${shelf.damaged?btn('damaged','下载受保护的旧档','soft'):''}
     <div class="row actions">${btn('export','导出存档','primary')}${btn('import','导入存档','soft')}
@@ -131,12 +142,14 @@ function desk() {
 function guide() {
   return `<h2>在白龙渡上岸</h2>
     <p>旧祠下有一排木桩。裴野想攒三十两银子，买下一块不用求人的系船地。今早，他先倒贴了六文钱。</p>
+    <div class="row actions">${btn('bell',game.w.bell?'再听铜铃':'听见铜铃','primary')}${btn('people','找个人物','soft')}${btn('year','翻阅年鉴','soft')}</div>
     <h3>从一声铃响开始</h3><p>点地图右下角的铜铃，陪裴野听一桩心愿。每次选择花一天，退出后仍可接着走。</p>
     <h3>认路，认人</h3><p>地名旁的数字是当地人数，红色标出裴野或你扮演的人所在之处。点地名看居民与米价，滚轮或加减号缩放，拖动画面游览。点头像看交情、记忆和心愿，关注后在见闻里追踪。</p>
     <h3>让日子往前走</h3><p>点下一日或按空格推演，播放键可连续旁观。翻开详情或切到后台会暂停。每月三十日，四季共三百六十日，一卷最长一百年。</p>
-    <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
+    <h3>替一个人做主</h3><p>众生录里的一百位居民都能扮演。搜到唯一人选后，按回车查看小传。做营生、结交、出行或修堤会改变世界。直接推演时人物照常自行生活。</p>
+    ${game.w.rules===2 ? '<p>月底留出十顿饭钱，余钱的五分之一存进心愿积蓄。若还饿着，次日可取回积蓄补饭钱。人物小传里能查收支，势力志里能看各家替外人赈济的次数。</p><p>结缘后若起了嫌隙，两人可能写信解开误会，也可能分开。</p>' : ''}
     <h3>翻旧报，读话本</h3><p>点第几日打开年鉴，可整年推演，查看每月水位和大事。日报记录推演事实，话本据此演绎。可按日期查阅和下载。进度自动存在本机，存档页可重返旧日。按 Esc 收起窗口。</p>
-    <p><small>本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`
+    <p><small>在日报、话本或年鉴里，按左右方向键翻页。本卷为独立的架空支线，配角使用共用的写意头像。世界在本机运行，关闭后停在原日。</small></p>`
 }
 function closeModal() {
   stack.length = 0
@@ -144,16 +157,17 @@ function closeModal() {
   dlg.close()
   dlg.innerHTML=''
 }
-function openPanel(type,arg='',focus='',replace=false) {
+function openPanel(type,arg='',focus='',replace=false,receipt=null) {
   pause()
   const current=top()
   if(current) {
     current.scroll=$('.inside').scrollTop
+    current.returnTo=document.activeElement.dataset.do
     if(current.type==='people') current.query=$('#query').value
   }
   if(replace)stack.pop()
   if(stack.length>=40)stack.shift()
-  stack.push({type,arg,focus,scroll:0})
+  stack.push({type,arg,focus,scroll:0,receipt})
   renderPanel()
 }
 function renderPanel() {
@@ -184,7 +198,7 @@ function renderPanel() {
     const e=get(w.events,arg) || get(game.bells,arg) || w.people.flatMap(p=>p.memories).find(e=>e.id===arg) ||
       stack.slice().reverse().map(p=>p.source && get(p.source.events,arg)).find(Boolean)
     if(!e) throw new Error('这页旧闻已归档，请翻阅当日日报')
-    body=eventView(w,e)
+    body=eventView(w,e,page.receipt)
   } else if(type==='bell') {
     title='山门铜铃'
     body=bellView(w,game.bells)
@@ -212,6 +226,8 @@ function renderPanel() {
   if(!dlg.open)dlg.showModal()
   else $('.panel-head .tool').focus({preventScroll:true})
   $('.inside').scrollTop=page.scroll
+  if (page.returnTo) focusButton(dlg,page.returnTo)
+  else if (type==='people' && !navigator.maxTouchPoints) $('#query').focus({preventScroll:true})
 }
 function listPeople() {
   const page=top()
@@ -220,9 +236,31 @@ function listPeople() {
   $('#roster').innerHTML=roster(game.w,rows)
   $('#heading').textContent='众生录 · '+rows.length+' 位'
 }
-function chosenDay(input) {
-  const value=$(input).valueAsNumber
-  if (!Number.isInteger(value)||value<1||value>game.w.day) throw new Error('请输入 1 到 '+game.w.day+' 之间的日期')
+function clearError(input) {
+  if (!input.hasAttribute('aria-invalid')) return
+  document.getElementById(input.getAttribute('aria-errormessage'))?.remove()
+  input.removeAttribute('aria-invalid')
+  input.removeAttribute('aria-errormessage')
+}
+function invalid(input, text) {
+  clearError(input)
+  const hint=document.createElement('p')
+  hint.id=input.id+'-error'
+  hint.className='input-error'
+  hint.setAttribute('role','alert')
+  hint.textContent=text
+  input.closest('.row,.issue').after(hint)
+  input.setAttribute('aria-invalid','true')
+  input.setAttribute('aria-errormessage',hint.id)
+  input.focus()
+  hint.scrollIntoView({block:'nearest'})
+}
+function chosenDay(selector) {
+  const input=$(selector)
+  const value=input.valueAsNumber
+  if (!Number.isInteger(value)||value<1||value>game.w.day) {
+    return invalid(input,'请输入 1 到 '+game.w.day+' 之间的整数日期。')
+  }
   return value
 }
 function click(command) {
@@ -234,7 +272,7 @@ function click(command) {
     case 'map':case 'reset': zoom=1;x=y=0;frame();break
     case 'in': magnify(.25);break
     case 'out': magnify(-.25);break
-    case 'filter': filter=arg;drawFeed(game,filter);break
+    case 'filter': filter=arg;drawFeed(game,filter);focusButton($('#feed'),command);break
     case 'toggle': if(timer)pause();else run();break
     case 'speed': speed=speed===4?1:speed*2;if(timer){pause();run()}else clock();break
     case 'step':case 'fast':pause();filter='day';progress(cmd==='fast'?10:1);break
@@ -247,9 +285,8 @@ function click(command) {
       filter='day'
       store();closeModal();paint()
       const delta=actor.coins-money
-      toast(actor.name+' · 今日收支 '+(delta>0?'+':'')+delta+' 文')
       const item=w.events.find(e=>e.day===w.day && e.player)
-      if(item)openPanel('event',item.id)
+      if(item)openPanel('event',item.id,'',false,{actor,delta,action:arg})
       break
     }
     case 'ring':
@@ -262,6 +299,7 @@ function click(command) {
       else game.stars.splice(pos,1)
       store();drawFeed(game,filter)
       top().scroll=$('.inside').scrollTop
+      top().returnTo=command
       renderPanel()
       break
     }
@@ -274,20 +312,28 @@ function click(command) {
       openPanel('year',Math.min(game.years.length, Math.ceil((last+Number(arg)/2)/360)))
       break
     }
-    case 'jump':openPanel(top().type,chosenDay('#page-day'),top().focus,true);break
+    case 'jump':{
+      const day=chosenDay('#page-day')
+      if(day)openPanel(top().type,day,top().focus,true)
+      break
+    }
     case 'text':
       download((top().type==='book'?'鹭江话本':'万妖山日报')+'-第'+top().day+'日.txt',readingText(top().source,top().type,top().day,top().focus));break
     case 'export':download('万妖山-'+w.seed+'-第'+w.day+'日.save.json',pack(game));break
     case 'import':$('#load').click();break
     case 'new':{
       const input=$('#seed')
-      if(!input.validity.valid)throw new Error('请填写 0 到 4294967295 的整数')
+      if(!input.validity.valid)return invalid(input,'请填写 0 到 4294967295 的整数，留空则随机。')
       swap(start(input.value===''?crypto.getRandomValues(new Uint32Array(1))[0]:input.valueAsNumber))
       break
     }
     case 'prior':swap(restore(shelf.prior()));break
     case 'damaged':download('万妖山-旧档备份.json',shelf.damaged);break
-    case 'rewind':swap(restore(pack(game),chosenDay('#rewind')));break
+    case 'rewind':{
+      const day=chosenDay('#rewind')
+      if(day)swap(restore(pack(game),day))
+      break
+    }
     case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('当前浏览器暂不支持全屏'));break
     default:openPanel(cmd,arg)
   }
@@ -301,7 +347,10 @@ document.addEventListener('click',e=>{
   }
 })
 dlg.addEventListener('cancel',e=>{ e.preventDefault();closeModal() })
-dlg.addEventListener('input',e=>{if(e.target.id==='query') listPeople()})
+dlg.addEventListener('input',e=>{
+  clearError(e.target)
+  if(e.target.id==='query') listPeople()
+})
 dlg.addEventListener('change',async e=>{
   const el=e.target
   if(el.id==='group')listPeople()
@@ -318,7 +367,18 @@ dlg.addEventListener('change',async e=>{
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && timer)pause() })
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='Enter' && e.target.id==='query'){
+    const matches=dlg.querySelectorAll('#roster .member')
+    e.preventDefault()
+    matches[0]?.focus()
+    if(matches.length===1)matches[0].click()
+  }
   if(e.key==='Enter' && e.target.id==='page-day'){e.preventDefault();$('#dialog [data-do="jump"]').click()}
+  if(dlg.open && !e.target.matches('input,select,textarea') && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+    const arrows=dlg.querySelectorAll('.issue .tool')
+    const button=arrows[e.key==='ArrowLeft'?0:1]
+    if(button){ e.preventDefault();button.click() }
+  }
   if(!dlg.open && e.code==='Space' && e.target===document.body){e.preventDefault();click('step')}
 })
 game=shelf.load()
