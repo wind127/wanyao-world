@@ -1,0 +1,371 @@
+{
+  "description": "首轮试验记录摘录，保留调整前的信用与长尾样本。交付版本成绩见 reports。",
+  "build": {
+    "version": "3.0.0",
+    "code": "70881b88dd1d4bba4cb11e70d72fb82f1ea70b459c1053361a0e2bf9866823ba",
+    "html": "79e3bff1a150d0d489519d77352ace102c054a67368a689c0b1686e6ad8fe59c"
+  },
+  "evaluator": "c210f293d3d5847c6a93c2525605d71788aa607cb1c786b9e34f4a7891df004c",
+  "plan": {
+    "days": 1080,
+    "seeds": [
+      7321,
+      0,
+      42,
+      20261212,
+      8675309,
+      4294967295,
+      137,
+      914003
+    ]
+  },
+  "gates": {
+    "total": 69,
+    "passed": 69,
+    "failed": [],
+    "watches": 6
+  },
+  "holdout": {
+    "plan": {
+      "days": 1080,
+      "seeds": [
+        155911,
+        8951733,
+        117043891,
+        3760921183
+      ]
+    },
+    "gates": {
+      "total": 51,
+      "passed": 51,
+      "failed": [],
+      "watches": 2
+    }
+  },
+  "market": [
+    {
+      "seed": 7321,
+      "stats": {
+        "sales": 116,
+        "production": 408,
+        "jobs": 252,
+        "loans": 100,
+        "repaid": 47,
+        "defaults": 52,
+        "bankruptcies": 48,
+        "mobility": 710,
+        "wages": 1260,
+        "volume": 7711,
+        "crops": 527,
+        "made": 1853,
+        "retailed": 1794,
+        "revenue": 9937,
+        "losses": 746,
+        "auctions": 4
+      },
+      "outstanding": 1,
+      "moved": 99
+    },
+    {
+      "seed": 0,
+      "stats": {
+        "sales": 98,
+        "production": 413,
+        "jobs": 219,
+        "loans": 115,
+        "repaid": 58,
+        "defaults": 56,
+        "bankruptcies": 52,
+        "mobility": 568,
+        "wages": 1095,
+        "volume": 6753,
+        "crops": 513,
+        "made": 1806,
+        "retailed": 1747,
+        "revenue": 9780,
+        "losses": 773,
+        "auctions": 4
+      },
+      "outstanding": 1,
+      "moved": 96
+    },
+    {
+      "seed": 42,
+      "stats": {
+        "sales": 137,
+        "production": 413,
+        "jobs": 226,
+        "loans": 89,
+        "repaid": 37,
+        "defaults": 49,
+        "bankruptcies": 49,
+        "mobility": 610,
+        "wages": 1130,
+        "volume": 9301,
+        "crops": 421,
+        "made": 1794,
+        "retailed": 1743,
+        "revenue": 9857,
+        "losses": 696,
+        "auctions": 0
+      },
+      "outstanding": 3,
+      "moved": 99
+    },
+    {
+      "seed": 20261212,
+      "stats": {
+        "sales": 111,
+        "production": 394,
+        "jobs": 212,
+        "loans": 121,
+        "repaid": 54,
+        "defaults": 67,
+        "bankruptcies": 66,
+        "mobility": 448,
+        "wages": 1060,
+        "volume": 7612,
+        "crops": 655,
+        "made": 1767,
+        "retailed": 1722,
+        "revenue": 9153,
+        "losses": 823,
+        "auctions": 1
+      },
+      "outstanding": 0,
+      "moved": 91
+    },
+    {
+      "seed": 8675309,
+      "stats": {
+        "sales": 118,
+        "production": 403,
+        "jobs": 247,
+        "loans": 105,
+        "repaid": 44,
+        "defaults": 59,
+        "bankruptcies": 58,
+        "mobility": 532,
+        "wages": 1235,
+        "volume": 7944,
+        "crops": 575,
+        "made": 1840,
+        "retailed": 1782,
+        "revenue": 9752,
+        "losses": 892,
+        "auctions": 1
+      },
+      "outstanding": 2,
+      "moved": 97
+    },
+    {
+      "seed": 4294967295,
+      "stats": {
+        "sales": 127,
+        "production": 384,
+        "jobs": 209,
+        "loans": 127,
+        "repaid": 80,
+        "defaults": 46,
+        "bankruptcies": 43,
+        "mobility": 495,
+        "wages": 1045,
+        "volume": 8866,
+        "crops": 429,
+        "made": 1673,
+        "retailed": 1608,
+        "revenue": 8971,
+        "losses": 603,
+        "auctions": 3
+      },
+      "outstanding": 1,
+      "moved": 91
+    },
+    {
+      "seed": 137,
+      "stats": {
+        "sales": 102,
+        "production": 402,
+        "jobs": 223,
+        "loans": 116,
+        "repaid": 63,
+        "defaults": 50,
+        "bankruptcies": 50,
+        "mobility": 587,
+        "wages": 1115,
+        "volume": 6866,
+        "crops": 661,
+        "made": 1813,
+        "retailed": 1783,
+        "revenue": 9535,
+        "losses": 772,
+        "auctions": 0
+      },
+      "outstanding": 3,
+      "moved": 98
+    },
+    {
+      "seed": 914003,
+      "stats": {
+        "sales": 117,
+        "production": 398,
+        "jobs": 206,
+        "loans": 113,
+        "repaid": 63,
+        "defaults": 50,
+        "bankruptcies": 48,
+        "mobility": 608,
+        "wages": 1030,
+        "volume": 7479,
+        "crops": 654,
+        "made": 1768,
+        "retailed": 1719,
+        "revenue": 9037,
+        "losses": 716,
+        "auctions": 2
+      },
+      "outstanding": 0,
+      "moved": 98
+    }
+  ],
+  "sweep": {
+    "days": 360,
+    "size": 1000,
+    "stats": {
+      "completedBy": {
+        "min": 191,
+        "median": 207,
+        "p90": 214,
+        "max": 226
+      },
+      "residents": {
+        "min": 100,
+        "median": 100,
+        "p90": 100,
+        "max": 100
+      },
+      "done": {
+        "min": 135,
+        "median": 160,
+        "p90": 169,
+        "max": 179
+      },
+      "lost": {
+        "min": 4,
+        "median": 19,
+        "p90": 29,
+        "max": 43
+      },
+      "hungry": {
+        "min": 0,
+        "median": 0,
+        "p90": 63,
+        "max": 420
+      },
+      "longest": {
+        "min": 0,
+        "median": 0,
+        "p90": 1,
+        "max": 11
+      },
+      "silence": {
+        "min": 14,
+        "median": 16,
+        "p90": 17,
+        "max": 19
+      },
+      "sales": {
+        "min": 18,
+        "median": 38,
+        "p90": 47,
+        "max": 63
+      },
+      "jobs": {
+        "min": 54,
+        "median": 75,
+        "p90": 84,
+        "max": 99
+      },
+      "loans": {
+        "min": 23,
+        "median": 43,
+        "p90": 52,
+        "max": 62
+      },
+      "defaults": {
+        "min": 2,
+        "median": 16,
+        "p90": 23,
+        "max": 32
+      },
+      "bankruptcies": {
+        "min": 2,
+        "median": 14,
+        "p90": 22,
+        "max": 31
+      }
+    },
+    "overWeek": [
+      {
+        "seed": 1751365731,
+        "completedBy": 205,
+        "residents": 100,
+        "done": 138,
+        "lost": 40,
+        "hungry": 409,
+        "longest": 9,
+        "silence": 17,
+        "case": {
+          "name": "秦照水",
+          "day": 163,
+          "place": "ferry"
+        },
+        "sales": 38,
+        "jobs": 80,
+        "loans": 32,
+        "defaults": 11,
+        "bankruptcies": 11
+      },
+      {
+        "seed": 1905241160,
+        "completedBy": 207,
+        "residents": 100,
+        "done": 141,
+        "lost": 38,
+        "hungry": 359,
+        "longest": 9,
+        "silence": 15,
+        "case": {
+          "name": "路观潮",
+          "day": 182,
+          "place": "ferry"
+        },
+        "sales": 41,
+        "jobs": 74,
+        "loans": 35,
+        "defaults": 11,
+        "bankruptcies": 10
+      },
+      {
+        "seed": 3876443220,
+        "completedBy": 205,
+        "residents": 100,
+        "done": 144,
+        "lost": 38,
+        "hungry": 324,
+        "longest": 11,
+        "silence": 16,
+        "case": {
+          "name": "谢闻笛",
+          "day": 124,
+          "place": "ferry"
+        },
+        "sales": 26,
+        "jobs": 61,
+        "loans": 38,
+        "defaults": 20,
+        "bankruptcies": 17
+      }
+    ]
+  }
+}

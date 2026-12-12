@@ -3,6 +3,7 @@ import { $, get, btn, tool, nav, drawMap, drawClock, drawFeed, roster, filterRos
 import { history, pack, restore, start, step, rewind, LIMIT } from './session.js'
 import { forkView, forkAction } from './fork.js'
 import { fateView } from './fate.js'
+import { labView } from './lab.js'
 import { openShelf } from './storage.js'
 
 const shelf = openShelf({
@@ -130,7 +131,7 @@ new ResizeObserver(frame).observe(map)
 function desk() {
   const {seed,day}=game.w
   return `<h2>鹭江 · 第 ${day} 日</h2><p>种子 ${seed}　${game.actions.length} 次亲历</p>
-    <p><small>${game.w.rules===3 ? '此卷使用 2.0 规则。' : '此卷沿用 '+(game.w.rules===2?'1.1':'1.0')+' 规则。另开一卷即可体验命书与长久的人情。'}</small></p>
+    <p><small>${game.series ? '此卷使用 3.0 规则。' : '此卷沿用 '+(['','1.0','1.1','2.0'][game.w.rules??1])+' 规则。另开一卷即可经营产业、追踪人情与身世。'}</small></p>
     <p>${shelf.issue || '每次选择和推演都会自动保存在此浏览器。换设备或移动页面前，请导出存档。'}</p>
     ${shelf.damaged?btn('damaged','下载受保护的旧档','soft'):''}
     <div class="row actions">${btn('export','导出存档','primary')}${btn('import','导入存档','soft')}
@@ -150,6 +151,8 @@ function guide() {
     ${game.lives?`<p>在年鉴里推演一年，再翻命书。每个人都有自己的打算。捎去八文钱，受助人也许在一年后还记着。若曾经散伙，重逢时也可能有人不肯再签约。</p>`:'<p>此卷保留旧版规则。在存档匣另开一卷，便可查阅百人命书。</p>'}
     <p>平行推演从同一日出发，替一个人作两种选择。你可以先旁观后果，再决定是否接续其中一卷。</p>
     <div class="row actions">${game.lives?btn('fate','翻命书','soft'):''}${btn('fork','平行推演','soft')}</div>
+    ${game.series?`<h3>盘一份家业</h3><p>扮演一位居民，翻到今日行动里的「经营与借贷」。买下当地产业，雇人做工或亲自生产，再把货卖出去。手头短缺时也能借钱，留心还款日。</p>
+    <p>在世界实验室选中此人，查家底、交情和近来的心境变化。再看各地生活与六方声势怎样随年月推移。</p>${btn('lab','世界实验室','soft')}`:''}
     <h3>从一声铃响开始</h3><p>点地图右下角的铜铃，陪裴野听一桩心愿。每次选择花一天，退出后仍可接着走。</p>
     <h3>认路，认人</h3><p>地名旁的数字是当地人数，红色标出裴野或你扮演的人所在之处。点地名看居民与米价，滚轮或加减号缩放，拖动画面游览。点头像看交情、记忆和心愿，关注后在见闻里追踪。</p>
     <h3>让日子往前走</h3><p>点下一日或按空格推演，播放键可连续旁观。翻开详情或切到后台会暂停。每月三十日，四季共三百六十日，一卷最长一百年。</p>
@@ -183,7 +186,11 @@ function renderPanel() {
   const { type,arg,focus }=page
   const {w}=game
   let title,body,wide=false
-  if(type==='fate') {
+  if(type==='lab') {
+    title='世界实验室'
+    wide=!!game.series
+    body=game.series ? labView(game,page) : '<p>此卷继续沿用原有的规则。另开一卷后，可查看百人家业、人物关系与六方声势的变化。</p>'+btn('save','存档与新世界','primary')
+  } else if(type==='fate') {
     title='人物命书'
     wide=!!game.lives
     body=game.lives ? fateView(game,page) : '<p>旧卷仍按原来的规则继续。新开一卷后，可以追踪每个人的打算、转折和结局。</p>'+btn('save','存档与新世界','primary')
@@ -296,6 +303,7 @@ function click(command) {
   switch(cmd) {
     case 'close': closeModal();break
     case 'back': stack.pop();renderPanel();break
+    case 'lab':openPanel('lab',arg||game.role||'pei',focus||'overview',top()?.type==='lab');break
     case 'fate':openPanel('fate',arg||game.role||'pei',focus,top()?.type==='fate');break
     case 'follow':{
       if(top()?.type!=='fate' || top().arg!==arg || w.day>=LIMIT)break
@@ -392,6 +400,10 @@ dlg.addEventListener('input',e=>{
 dlg.addEventListener('change',async e=>{
   const el=e.target
   if(el.id==='fate-person')click('fate:'+el.value)
+  if(el.id==='lab-person'){
+    click('lab:'+el.value+':'+top().focus)
+    $('#lab-person')?.focus({preventScroll:true})
+  }
   if(el.id.startsWith('fork-'))await handleFork('options')
   if(el.id==='group')listPeople()
   if(el.id==='focus')openPanel('book',top().day,el.value,true)

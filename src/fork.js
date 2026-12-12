@@ -1,5 +1,6 @@
 import { choices } from './engine.js'
 import { LIMIT, rewind, step } from './session.js'
+import { bookValue } from './commerce.js'
 
 const watch = { id: 'watch', label: '旁观一日', detail: '不替他人做决定，让所有人照常生活。' }
 const find = (items, id) => items.find(item => item.id === id)
@@ -27,6 +28,8 @@ function snapshot(w, personId, origin) {
   const loc = find(w.places, origin)
   return {
     day: w.day, name: p.name, place: p.place, coins: p.coins, invested: p.invested ?? 0,
+    ...(w.market ? {net:bookValue(w,p),class:p.social,assets:w.market.assets.filter(a=>a.owner===p.id).length,
+      debt:w.market.loans.filter(l=>l.borrower===p.id).reduce((n,l)=>n+l.amount,0)} : {}),
     wishes: p.wishes, progress: p.progress, plan: p.plan?.label ?? '', outcome: p.plan?.outcome ?? '',
     ally: p.ally, partner: p.partner, relations: { ...p.relations },
     food: w.places.reduce((n, place) => n + place.food, 0),
@@ -184,6 +187,8 @@ function table(result) {
   return `<table><thead><tr><th scope="col">第 ${result.end} 日</th>${head('甲',left)}${head('乙',right)}</tr></thead>
     <tbody>${row('首日现钱 · 文',base.coins,left.first.coins,right.first.coins,true)}
     ${line('期末现钱 · 文','coins',true)}
+    ${w.market ? line('净家底 · 文','net',true)+line('名下产业 · 处','assets',true)+
+      line('待还本息 · 文','debt',true)+line('身份','class') : ''}
     ${w.rules>=2 ? line('心愿积蓄 · 文','invested',true) : ''}
     ${row('所在之处',place(base),place(left.final),place(right.final))}
     ${line('心愿获资助 · 回','wishes',true)}

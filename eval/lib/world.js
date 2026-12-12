@@ -79,6 +79,8 @@ function dikePairs(engine, seed, dates, sample) {
       continue
     }
     const delta = area(build, p.place).food - area(work, p.place).food
+    sample.disasters.push({day:date,actor:p.id,place:p.place,water:build.water,
+      repair:area(build,p.place).food,work:area(work,p.place).food,delta})
     sample.dikeTrials++
     sample.extraFood += delta
     if (!sample.dikeExample || delta < sample.dikeExample.delta) {
@@ -94,7 +96,7 @@ function observe(engine, seed, days) {
     hungryDays: 0, longestHunger: 0, saturated: 0, negativePartnerDays: 0,
     negativeAllyDays: 0, firstMonth: 0, poorestQuarter: 0, wealth: [],
     aidTrials: 0, paid: 0, controlPaid: 0, invalidAid: 0,
-    dikeTrials: 0, extraFood: 0, invalidDikes: 0
+    dikeTrials: 0, extraFood: 0, invalidDikes: 0, disasters:[]
   }
   const roster = new Map(w.people.map(p => [p.id, p]))
   const locations = new Set(w.places.map(l => l.id))
@@ -198,7 +200,15 @@ function observe(engine, seed, days) {
   sample.travelDays = visits
   sample.seasons = seasons.size
   sample.prices = [...quotes].sort((a, b) => a - b)
+  // A 120-day diagnostic often observes only four floods or droughts.
+  // Freeze the ordinary observation above. Complete exactly the same design
+  // as the release cohort for the intervention, retaining every early pair.
+  while(shocks.length<8 && w.day<1080) {
+    engine.advance(w)
+    if ((w.water > 77 || w.water < 24) && w.day - (shocks.at(-1) || -20) >= 14) shocks.push(w.day)
+  }
   dikePairs(engine, seed, shocks, sample)
+  if(sample.dikeTrials!==8) sample.invalidDikes++
   return sample
 }
 
@@ -246,7 +256,7 @@ export async function evaluate({ engine, seeds, days }) {
     '同一接济后只移除对照组受助者的该条记忆。18日内向原出资者首次还款，重复获赠时截止。' +
     aid + '对中保留组' + paid + '次，对照组' + controls + '次。')
   metric('dike', '灾日修堤比接活多留的粮', round(rate(sum(samples, 'extraFood'), dikes)), '>=', 9, '份', 'quality',
-    '每种子取相隔至少14天的前8个自然水旱日，同人同地、原先无堤防、同水位。' + dikes +
+    '每种子取相隔至少14天的前8个自然水旱日，同人同地、原先无堤防、同水位。即使快速组也追踪到第8次，最迟第1080日。' + dikes +
     '对比较日终存粮均差，目标含直接添粮六份和至少一半减灾量。')
   return { checks, samples }
 }

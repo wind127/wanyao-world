@@ -21,6 +21,9 @@ try{
         return b.left<r.left || b.right>r.right || b.top<r.top || b.bottom>r.bottom ||
           fixed.some(c=>b.left<c.right && b.right>c.left && b.top<c.bottom && b.bottom>c.top)
       }).map(el=>el.innerText)
+      const nav=[...document.querySelectorAll('#nav nav button, #nav .tools button')].map(bbox)
+      if(nav.some((b,i)=>b.width && (b.left<0||b.right>innerWidth||nav.slice(0,i).some(a=>
+        a.width && b.left<a.right-.5&&b.right>a.left+.5&&b.top<a.bottom-.5&&b.bottom>a.top+.5))))clipped.push('navigation')
       if(document.documentElement.scrollWidth>innerWidth)clipped.push('horizontal overflow')
       return clipped
     })

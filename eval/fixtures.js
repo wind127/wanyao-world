@@ -22,4 +22,4 @@ for(const [seed,day] of [[7321,9],[0,95],[4294967295,765],[914003,1080]]) {
   for(let n=0;n<30;n++) session.step(s)
   fixtures.push({save, signature, nextMonth:digest([s.w,s.years,s.bells])})
 }
-await writeFile(join(ROOT,'eval','fixtures-11.json'),JSON.stringify({from:BASE,fixtures},null,2)+'\n')
+await writeFile(join(ROOT,'eval','fixtures-20.json'),JSON.stringify({from:BASE,fixtures},null,2)+'\n')

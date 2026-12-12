@@ -2,7 +2,7 @@ import { digest } from './core.js'
 
 const percent = (a,b)=>Math.round(a*10000/b)/100
 const actor = (w,id)=>w.people.find(p=>p.id===id)
-const byTag=new Set(['plan','echo','gift','return','love','part','pact','breach','letter','peace','bell'])
+const byTag=new Set(['plan','echo','gift','return','love','part','pact','breach','letter','peace','bell','business'])
 const short = e=>({id:e.id,day:e.day,title:e.title,text:e.text})
 const sum = (xs,key)=>xs.reduce((acc,s)=>acc+s[key],0)
 const min = (xs,key)=>Math.min(...xs.map(s=>s[key]))

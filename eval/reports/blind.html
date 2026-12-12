@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>万妖山 · 话本盲读</title>
+<style>
+:root{--paper:#f7f4eb;--ink:#153334;--dim:#5d6458;--line:#d5ceb9;--jade:#156451;--gold:#bb975f;--kai:KaiTi,STKaiti,"Songti SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "Microsoft Yahei","PingFang SC",system-ui,sans-serif}
+.wrap{width:min(92%,1140px);margin:auto}
+header{background:#102d2e;color:#fff5dc;border-bottom:3px solid var(--gold);position:relative;isolation:isolate;overflow:hidden}
+header svg{position:absolute;bottom:0;right:0;height:100%;width:54%;z-index:-1}
+header .wrap{padding:24px 0 22px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,4vw,48px)/1.45 STXingkai,var(--kai);letter-spacing:3px}
+h1 span{font:600 16px var(--kai);letter-spacing:1px;writing-mode:vertical-rl;vertical-align:middle;border:1px solid #edc28e;color:#fff5dc;background:#9a3928;padding:4px 2px;border-radius:3px;margin-left:10px}
+header p{color:#f0dbb9;max-width:42em;font-size:14px}
+main{padding:26px 0 42px}
+h2,h3{font:700 23px/1.4 var(--kai)}
+h3{font-size:21px}
+.top,.row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.top{justify-content:space-between}
+#position{scroll-margin:20px}
+.progress{display:flex;align-items:center;gap:12px}
+#steps{display:flex;gap:4px}
+#steps i{display:block;width:16px;height:5px;background:#d9d5c7}
+#steps .chosen{background:var(--jade)}
+#steps .here{background:#a24d31}
+small,footer,#last{font-size:13px;color:var(--dim)}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,58px);position:relative;margin:20px 0 28px}
+.columns:before{content:"";position:absolute;border-left:1px solid var(--line);inset:0 auto 0 50%}
+article{min-width:0}
+article h3{display:flex;align-items:center;gap:12px;margin-bottom:17px;font-size:22px}
+article h3:after{content:"";height:4px;border-block:1px solid var(--gold);flex:1}
+article p{font:17px/1.95 SimSun,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.025em;overflow-wrap:anywhere;text-align:justify}
+article p+p{margin-top:.68em;text-indent:2em}
+fieldset{margin:0;padding:14px 0 0;border:none;border-top:1px solid var(--line);min-width:0}
+legend{font:700 21px var(--kai);padding:0 16px 0 0}
+#votes{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+button,textarea{font:inherit;color:inherit;border:1px solid #afa993;border-radius:4px;background:#fffdf7}
+button{min-height:45px;padding:7px 20px;cursor:pointer}
+button:hover:enabled{border-color:var(--jade)}
+button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true],.primary{background:var(--jade);border-color:var(--jade);color:white}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--jade),inset 0 0 0 4px #a0cdb9}
+:focus-visible{outline:3px solid #bc6727;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+label{display:block;margin:16px 0 6px;font-size:14px}
+textarea{display:block;width:100%;padding:9px 12px;resize:vertical;min-height:72px}
+.row{margin-top:17px;justify-content:space-between}
+#next{min-width:132px}
+#last{margin-top:10px;text-align:right}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:13px}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 24px;text-align:center;padding:14px 0;border-block:1px solid var(--line)}
+#summary div+div{border-left:1px solid var(--line)}
+#summary span{font-size:14px;display:block;overflow-wrap:anywhere}
+#summary strong{font:600 28px/1.5 Georgia,var(--kai);color:var(--jade)}
+#answers{margin:10px 0 20px}
+details{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:8px;cursor:pointer;padding:13px 0}
+summary b:before{content:'＋';color:var(--jade);margin-right:8px}
+details[open] summary b:before{content:'−'}
+summary span{overflow-wrap:anywhere}
+summary strong{color:var(--jade)}
+blockquote{margin:10px 0;padding:10px 16px;background:#ede9da;border-left:3px solid var(--gold);white-space:pre-wrap;overflow-wrap:anywhere}
+#results .row{justify-content:flex-start;margin-bottom:30px}
+@media(max-width:740px){
+  header svg{opacity:.5;width:74%}
+  header .wrap{padding:15px 0}
+  main{padding-top:18px}
+  .columns{display:block;margin-top:15px}
+  .columns:before{display:none}
+  article+article{margin-top:27px}
+  article p{font-size:16px;line-height:1.9}
+  article h3{margin-bottom:10px}
+  .top{gap:5px}
+  button{padding:7px 13px}
+  #votes{gap:7px}
+  #votes button{padding-inline:4px;font-size:14px}
+  #summary span{font-size:12px}
+  #summary strong{font-size:23px}
+  summary{font-size:14px;grid-template-columns:1fr auto;gap:1px 14px}
+  summary span{grid-row:2;font-size:13px;color:var(--dim);padding-left:22px}
+  summary strong{grid-area:1/2/3/3}
+}
+@media print{header{background:white;color:black}header p{color:black}.row,#votes,button,textarea,header svg{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 640 180" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <path d="M0 180 191 135 263 114 312 126 383 83 425 103 476 53 494 66 520 30 540 44 593 8 625 35 640 26V180Z" fill="#1e4040"/>
+    <path d="M128 180 262 147 323 127 342 133 380 120 416 96 462 115 491 89 536 109 569 76 599 95 640 62V180Z" fill="#2c5150"/>
+    <path d="M169 180 257 161 307 159 358 136 389 140 425 119 458 133 488 125 516 144 563 125 585 132 640 93V180Z" fill="#183638"/>
+    <path d="M238 171Q340 145 581 161M302 177Q395 158 538 166M355 180Q429 167 581 171" fill="none" stroke="#ac986c" stroke-width=".8"/>
+    <circle cx="459" cy="54" r="15" fill="#d1b580"/>
+    <path d="m367 70q7-3 13 2 1-7 9-7m3 16q7-3 12 1 1-7 8-7" stroke="#dfcfac" stroke-width="2" fill="none"/>
+  </svg>
+  <div class="wrap"><h1>鹭江话本<span>盲读</span></h1>
+    <p id="subtitle">每组是同一开局推演到第九十日的两篇话本。甲乙次序随机，八组读完再揭晓版本。</p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请用启用 JavaScript 的浏览器打开本页，抽取盲读顺序。</noscript>
+  <section id="quiz" aria-labelledby="position">
+    <div class="top"><h2 id="position" tabindex="-1" aria-live="polite"></h2>
+    <div class="progress"><small id="count"></small><div id="steps" aria-hidden="true"></div></div></div>
+    <div class="columns">
+      <article><h3>甲本</h3><div id="text-a"></div></article>
+      <article><h3>乙本</h3><div id="text-b"></div></article>
+    </div>
+    <fieldset><legend>哪一篇让你更想读下去？</legend>
+      <div id="votes">
+        <button id="vote-a" aria-pressed="false">偏好甲</button>
+        <button id="vote-b" aria-pressed="false">偏好乙</button>
+        <button id="vote-tie" aria-pressed="false">相当</button>
+      </div>
+      <label for="note">简评（选填，最多 360 字）</label>
+      <textarea id="note" maxlength="360" rows="2" placeholder="哪句对白、哪个动作或哪处转折影响了你的选择？" autocomplete="off"></textarea>
+    </fieldset>
+    <div class="row"><button id="prev">上一组</button><button id="next" class="primary" disabled>下一组</button></div>
+    <p id="last" hidden>揭晓后不能修改。想再斟酌一下，可以返回上一组。</p>
+  </section>
+  <section id="results" hidden aria-labelledby="reveal">
+    <h2 id="reveal" tabindex="-1">盲读结果</h2>
+    <div id="summary"></div>
+    <div class="row"><button class="primary" id="export">导出匿名结果</button><small>JSON 文件含版本、顺序、偏好和简评，不含话本原文。</small></div>
+    <h3>逐组对照</h3><small>展开可重读原文，查看当时的简评。</small>
+    <div id="answers"></div>
+  </section>
+  <footer>万妖山 · 鹭江绘卷　所有操作在本页完成，不上传、不记录身份。请勿在简评里填写个人信息。刷新或关闭页面后，未导出的选择将丢失。</footer>
+</main>
+<script type="application/json" id="pairs">{"builds":{"base":{"version":"2.0.0","code":"2041153f45f48e9e41221102ff24a897ddcb2658c0336cdeaf7a2c7ce96a31f6"},"current":{"version":"3.0.0","code":"ff32e1490f33f085c05595e97c736baa647bc0b083207fa66735cb3eb0bba5c7"}},"pairs":[{"seed":7321,"base":"“挑个单数的给我。”\n白龙渡的船一挤，十来把篙子齐刷刷点进江里，跟一桌人抢一条鱼似的。裴野指着竹篮里的橘子，叫摊主犯了难。皮儿还没剥，谁瞧得见里头有几瓣？裴野倒有耐心，蹲下来，一个个捏底下那点花蒂。\n僵了好些天，裴野先把凳子挪过来。秦照水没说话，掰了半张热饼推过去。\n浓雾从江面漫了上来，连远山也一口吞了。摊主追着问要单数做什么。裴野两根指头往一块儿一合：“俩人分着吃。多出来那瓣，总得有个借口推来让去，多说几句话。”","current":"“你们先别出声，听听底下。”\n南岸窑场的土路给车辙压出两道深槽，小娃娃往里一蹲，连头顶也瞧不见。石榴俯下身去。众人歪着脑袋等了半晌，只听得鱼篓里扑腾一响，一尾鲫鱼甩了甩尾巴，溅了凑得最近那人一脸。\n石榴看着水漫过头两级石阶，赶紧招呼街坊把米袋搬高。这回南岸窑场少收了六份粮。\n日头照得人眯起了眼。那尾鲫鱼倒安生了。挨了水的抹了把脸，伸根指头点了点篓子。“下回你早半个时辰吱声，我也好有个准备。”"},{"seed":0,"base":"“再问一声，有没有少了一只耳坠的？”\n上回在南岸窑场，石榴也为这件事忙过一阵。来认领的人一口气报出三种花名。石榴和岳砾一起把花样藏好，请人说说背后的暗记。这回又花了二文。\n石榴和岳砾循着新线索又走了一趟。一位老人摸出另一只耳坠，背面同样刻着一对小鱼。消息捎回了山泽盟。\n两只耳坠并在一起，鱼儿的嘴正好相对。石榴把手掌往老人跟前递了递，笑道，“这回可算成双了。”","current":"“借只深些的篓子，眼下正有用处。”\n白龙渡的石阶给水泡得滑溜。贴岸停船的都晓得，先把右脚伸出去试一试。路观潮找了只旧鱼篓，搁在两人中间。这条小路靠着水，铜钱一滚，便不知便宜了哪条鱼。\n路观潮把八枚铜钱一枚枚数给汤七听。“欠你的人情还在，钱先清了。”\n雨水在脚边聚成一股，打着旋儿找低处走。当真滑下去一枚，落进篓底，咕噜噜转了两圈。蹲在旁边的馋猫白等了这一回，甩甩尾巴走了。"},{"seed":42,"base":"“先盛底下的，别光舀清汤。”\n青衣埠的布一晾开，半条街就剩下蓝色。卖花的打底下过，那一篮白栀子格外显眼。阮流萤卷起袖子，在锅底重重刮了一勺。头一个排到的小孩被问住了。要稠的，怕后边的人分不够。要稀的，肚子又不答应。\n阮流萤从山泽盟支走二十二文，替脚夫备好了明日的口粮。还剩九份粮食，留在本地应急。\n雨小得听不见，伸手一摸，眉毛全湿了。轮到最后一个，勺子贴着锅沿一转，还刮得起厚厚一层。小孩端着碗，在队尾看到这会儿，才肯低头吃第一口。","current":"“挪挪脚，别踩着我的耳朵。”\n临山县城的巷子窄，楼上伸下来一只竹篮，卖鱼的顺手就把秤钩搭了上去。人群底下钻出个七八岁的小子，头发沾了土，偏要趴在地上听。杜庆将人拎起来，拍了两把。那小子说，人在气头上，跺起脚来比说话还响。\n杜庆挤进人堆，把郁甜快到手的活计抢了去。雇主多添了四文催人快走。\n细雨往领口里钻，冰凉的一丝。等人散了，那小子还守在原地。杜庆问听懂了没有。小子摇了摇头：“都穿着鞋呢，谁知道是脚疼，还是心疼？”"},{"seed":20261212,"base":"“底下那位，多谢啦！”\n临山县城的巷子窄，楼上伸下来一只竹篮，卖鱼的顺手就把秤钩搭了上去。好些人伏在井沿，等着听一句回话。陶照把绳子一匝一匝绕在辘轳上，绳头还挂着几根雪白的细须。\n陶照趴在井沿朝里看，水底一轮弯月托着只小竹篮，捞上来一看，满是能吃的根茎。\n日头照得人眯起了眼。原声儿兜了好大一个圈，叫井壁还了回来。井里的人也道了声谢，就是听着，嗓子跟陶照一般无二。","current":"“借个盆来，我得先看看正不正。”\n白龙渡的船一挤，十来把篙子齐刷刷点进江里，跟一桌人抢一条鱼似的。邵小满在门前摆了半盆水，等水纹静下来，仰头看看，又低头看看。木匠蹲在一边，也跟着往水里瞧。\n邵小满与秦照水在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。\n雨小得听不见，伸手一摸，眉毛全湿了。水里的字忽然抖了起来。两人赶忙去扶门框。远处一头小毛驴甩着尾巴踱过来，蹄声得得。"},{"seed":8675309,"base":"“这一块地方，从前能站人么？”\n黑石峡里人说一句，石壁便学一句，学到分水祠门前，只剩下嗡嗡的尾音。折露卷起裤腿，探脚点了点新冒出来的泥。水里几道浅纹荡出去，越过脚面，一直铺到对岸。\n折露从石缝里救出条银鱼。鱼尾在水面扫了三下，浅滩底下露出一小片能种粮的黑土。\n雨水在脚边聚成一股，打着旋儿找低处走。最后一圈水纹散了。泥上留下两个浅浅的脚窝，一个朝着岸，一个朝着那条小鱼游远的地方。","current":"“底下那位，多谢啦！”\n临山县城东门挤满了担子。卖热饼的怕人撞，一路喊烫，喊到门洞底下，饼也卖完了。好些人伏在井沿，等着听一句回话。沈雁回把绳子一匝一匝绕在辘轳上，绳头还挂着几根雪白的细须。\n沈雁回趴在井沿朝里看，水底一轮弯月托着只小竹篮，捞上来一看，满是能吃的根茎。\n浓雾从江面漫了上来，连远山也一口吞了。原声儿兜了好大一个圈，叫井壁还了回来。井里的人也道了声谢，就是听着，嗓子跟沈雁回一般无二。"},{"seed":4294967295,"base":"“走到前头，再拐个急弯给我瞧瞧。”\n上回在临山县城，钱十一也为这件事忙过一阵。第一只鞋浸过水，竟比另一只短了一寸。钱十一和柳三声一起把芦秆泡软，两只鞋套在同一副楦头上晾。这回又花了三文。\n钱十一和柳三声请人试了试手艺。挑夫穿着新鞋踏过湿石板，担子里的水一滴没洒。到手十文。\n那双鞋越走越快，脚底的水印却规规矩矩，半点儿也没打滑。钱十一打后头追，都得小跑了。","current":"“往旁边让半个屁股成不成？”\n南岸窑场，刚出窑的粗碗搁在木板上，一只接一只地响，叮，叮，跟有人拿指甲弹似的。条凳两头都坐满了人，虞春伸出巴掌比了比，当中实在只剩下这么宽。好说歹说，一凳子人挪了又挪，硬是多挤出个座来。\n僵了好些天，虞春先把凳子挪过来。杨红袖没说话，掰了半张热饼推过去。\n雾里有人应了一声，声音很近，人影却远。再起身时，凳子上又空出那么一小块。有人想往回挪，给旁边的拽住了。“急什么，兴许一会儿还有人来。”"},{"seed":137,"base":"“招牌挂上去，头一桩买卖可得一起做。”\n临山县城的巷子窄，楼上伸下来一只竹篮，卖鱼的顺手就把秤钩搭了上去。老街坊听了，偷偷拉住郁甜，说就怕同时进来两个主顾。话还没说完，两个主顾果真并肩到了。\n郁甜与严宽在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。\n雨小得听不见，伸手一摸，眉毛全湿了。两位客人对望一眼，笑出了声。原是一家子，路上商量好，要看看新铺子里谁说了算。","current":"“借只深些的篓子，眼下正有用处。”\n赤眉岭半腰有块歇脚石，正好容得下两副担子，多来一个人，便得把脚垂在山道外头。葛山找了只旧鱼篓，搁在两人中间。这条小路靠着水，铜钱一滚，便不知便宜了哪条鱼。\n说起这八文钱，还得往前倒一倒。七天前，在赤眉岭。葛山低头翻钱袋，掌柜的却摇头。“刚才胥大春已经替你垫了八文。”\n到了今日，葛山把八枚铜钱一枚枚数给胥大春听。“欠你的人情还在，钱先清了。”\n雨小得听不见，伸手一摸，眉毛全湿了。当真滑下去一枚，落进篓底，咕噜噜转了两圈。蹲在旁边的馋猫白等了这一回，甩甩尾巴走了。"},{"seed":914003,"base":"“换那只手接。上回你用的是左手。”\n黑石峡的水挤过两壁，到了拐弯处猛地翻出一片鱼肚白。左青岩记得清楚，那天有只左手伸过来，拇指上有一圈刚磨破的茧。眼下那地方已经长出一小片粉红的新肉。\n左青岩把八枚铜钱一枚枚数给梁阿溪听。“欠你的人情还在，钱先清了。”\n细雨往领口里钻，冰凉的一丝。“这么点事你都记得？”左青岩点点头。“不光记得，还记得你那日把我袖子也拉破了。这个就算了。”","current":"“这一块地方，从前能站人么？”\n黑石峡的水挤过两壁，到了拐弯处猛地翻出一片鱼肚白。詹学礼卷起裤腿，探脚点了点新冒出来的泥。水里几道浅纹荡出去，越过脚面，一直铺到对岸。\n詹学礼从石缝里救出条银鱼。鱼尾在水面扫了三下，浅滩底下露出一小片能种粮的黑土。\n雨脚密得遮了人脸，隔三步说话就得喊。最后一圈水纹散了。泥上留下两个浅浅的脚窝，一个朝着岸，一个朝着那条小鱼游远的地方。"}]}</script>
+<script>;(function readTogether(input) {
+  const get = id => document.getElementById(id)
+  const make = (tag, text) => {
+    const element = document.createElement(tag)
+    element.textContent = text
+    return element
+  }
+  function shuffle(list) {
+    const draw = new Uint32Array(1)
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(crypto.getRandomValues(draw)[0] / 4294967296 * (i + 1))
+      const swap = list[i]
+      list[i] = list[j]
+      list[j] = swap
+    }
+    return list
+  }
+  // Sample order and version order are independent. Both editions lead
+  // exactly four times. The order remains fixed while revisiting a question.
+  const sides = shuffle(['base', 'base', 'base', 'base', 'current', 'current', 'current', 'current'])
+  const pairs = shuffle(input.pairs).slice(0, 8).map((row, i) => ({
+    row, a: sides[i], b: sides[i] === 'base' ? 'current' : 'base', vote: '', note: ''
+  }))
+  let at = 0, result
+  const labels = { a: '甲', b: '乙', tie: '相当' }
+  const votes = Object.keys(labels)
+  function fill(section, text) {
+    section.replaceChildren(...text.split(/\r?\n/).filter(s => s.trim()).map(s => make('p', s)))
+  }
+  function update() {
+    const current = pairs[at]
+    for (const id of votes) get('vote-' + id).setAttribute('aria-pressed', String(current.vote === id))
+    get('next').disabled = !current.vote
+    get('count').textContent = pairs.filter(x => x.vote).length + ' 组已选'
+    get('steps').replaceChildren(...pairs.map((p, i) => {
+      const step = make('i', '')
+      if (p.vote) step.className = 'chosen'
+      if (i === at) step.classList.add('here')
+      return step
+    }))
+  }
+  function turn(i) {
+    at = i
+    const p = pairs[at]
+    fill(get('text-a'), p.row[p.a])
+    fill(get('text-b'), p.row[p.b])
+    get('position').textContent = '第 ' + (at + 1) + ' 组 / 共 ' + pairs.length + ' 组'
+    get('note').value = p.note
+    get('prev').disabled = at === 0
+    get('next').textContent = at + 1 === pairs.length ? '确认并揭晓' : '下一组'
+    get('last').hidden = at + 1 !== pairs.length
+    update()
+  }
+  function move(i) {
+    turn(i)
+    get('position').focus({ preventScroll: true })
+    get('position').scrollIntoView({ block: 'start' })
+  }
+  function reveal() {
+    if (result || pairs.some(p => !p.vote)) return
+    const totals = { base: 0, current: 0, tie: 0 }
+    const rows = pairs.map(({ row, a, b, vote, note }, i) => {
+      const selected = vote === 'tie' ? 'tie' : vote === 'a' ? a : b
+      totals[selected]++
+      return { number: i + 1, seed: row.seed, a, b, vote, selected, note: note.trim() }
+    })
+    result = { format: 'lujiang-blind/1', day: 90, builds: input.builds, totals, rows }
+    get('quiz').hidden = true
+    get('results').hidden = false
+    get('subtitle').textContent = '八组读毕。以下只汇总这一次的选择。'
+    for (const id of ['base', 'current', 'tie']) {
+      const cell = make('div', '')
+      cell.append(make('span', id === 'tie' ? '相当' : '版本 ' + input.builds[id].version),
+        make('strong', totals[id] + ' 组'))
+      get('summary').append(cell)
+    }
+    for (const row of rows) {
+      const el = make('details', '')
+      const heading = make('summary', '')
+      heading.append(make('b', '第 ' + row.number + ' 组'),
+        make('span', '甲 ' + input.builds[row.a].version + '　乙 ' + input.builds[row.b].version),
+        make('strong', row.vote === 'tie' ? '相当' : '偏好' + labels[row.vote]))
+      el.append(heading, make('small', '种子 ' + row.seed + ' · 第 90 日'))
+      if (row.note) el.append(make('blockquote', row.note))
+      const texts = make('div', '')
+      texts.className = 'columns'
+      for (const key of ['a', 'b']) {
+        const article = make('article', '')
+        const prose = make('div', '')
+        fill(prose, pairs[row.number - 1].row[row[key]])
+        article.append(make('h3', labels[key] + '本 · ' + input.builds[row[key]].version), prose)
+        texts.append(article)
+      }
+      el.append(texts)
+      get('answers').append(el)
+    }
+    get('reveal').focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }
+  for (const id of votes) get('vote-' + id).addEventListener('click', () => {
+    pairs[at].vote = id
+    update()
+  })
+  get('note').addEventListener('input', e => { pairs[at].note = e.target.value })
+  get('prev').addEventListener('click', () => { if (at > 0) move(at - 1) })
+  get('next').addEventListener('click', () => {
+    if (!pairs[at].vote) return
+    if (at === pairs.length - 1) reveal()
+    else move(at + 1)
+  })
+  get('export').addEventListener('click', () => {
+    if (!result) return
+    const link = make('a', '')
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }))
+    link.download = '万妖山-话本盲读-匿名结果.json'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+  })
+  turn(0)
+})(JSON.parse(document.getElementById('pairs').textContent));document.getElementById('pairs').remove()</script>
+</body></html>

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { judge, count, comparable, digest, plans, ROOT, LEGACY_BASE, BASE } from '../eval/lib/core.js'
+import { judge, count, comparable, digest, plans, ROOT, LEGACY_BASE, V11 } from '../eval/lib/core.js'
 import { start, restore, pack, step, history } from '../src/session.js'
 import { advance, createWorld } from '../src/engine.js'
 import { evaluate as narrative } from '../eval/lib/narrative.js'
@@ -55,7 +55,7 @@ test('1.0 金样本按原规则续玩，查阅快照之前的日期也保留旧�
   for(let i=0;i<30;i++)step(game)
   assert.equal(digest([game.w,game.years,game.bells]),ref.nextMonth)
   assert.equal(JSON.parse(pack(game)).version,'lujiang/1')
-  assert.equal(JSON.parse(pack(start())).version,'lujiang/3')
+  assert.equal(JSON.parse(pack(start())).version,'lujiang/4')
 })
 
 test('1.1 的十年回放与优化前的世界和年鉴逐字段一致',()=>{
@@ -67,7 +67,7 @@ test('1.1 的十年回放与优化前的世界和年鉴逐字段一致',()=>{
 
 test('跨越第 720 日听铃的 1.1 旧卷，续玩仍使用原世界',async()=>{
   const {from,fixtures}=JSON.parse(await readFile(join(ROOT,'eval','fixtures-11.json'),'utf8'))
-  assert.equal(from,BASE)
+  assert.equal(from,V11)
   const f=fixtures.find(item=>item.save.day===765)
   const g=restore(JSON.stringify(f.save))
   assert.equal(g.w.rules,2)
@@ -78,11 +78,15 @@ test('跨越第 720 日听铃的 1.1 旧卷，续玩仍使用原世界',async()=
   assert.equal(JSON.parse(pack(g)).version,'lujiang/2')
 })
 
-test('旧报和近期记忆都已消失，只有保留旧恩的那条路产生对应回音',()=>{
-  const trial=memoryPair(engine,7321)
-  assert.ok(trial.clean && trial.retained)
-  assert.equal(trial.real.valid,true)
-  assert.equal(trial.control,null)
+test('旧报和近期记忆都已消失，2.0 与 3.0 中只有保留旧恩的那条路能产生对应回音',()=>{
+  const previous={...engine,createWorld:seed=>createWorld(seed,3)}
+  for(const [simulation,seed,day] of [[previous,7321,369],[engine,0,363]]){
+    const trial=memoryPair(simulation,seed)
+    assert.ok(trial.clean && trial.retained)
+    assert.equal(trial.real.valid,true)
+    assert.equal(trial.real.day,day)
+    assert.equal(trial.control,null)
+  }
 })
 
 test('第 2 日的八文钱能在示例卷里追到第 369 日和十年后，翻回原报仍可核对',async()=>{
@@ -128,7 +132,8 @@ test('书信和分手都能在新命书中找到，异地收件人不列作在�
       if(!['letter','part','echo'].includes(e.tag))continue
       const recipient=g.w.people.find(p=>p.id===e.recipient)
       assert.equal(e.actors.includes(e.recipient),recipient.place===e.place)
-      assert.equal(g.lives[e.recipient].at(-1),e)
+      // The remote recipient can also appear in a later local event that day.
+      assert.equal(g.lives[e.recipient].filter(row=>row===e).length,1)
       tags.add(e.tag)
     }
   }

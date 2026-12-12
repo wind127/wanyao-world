@@ -474,6 +474,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
   #nav{gap:5px}nav button{font-size:14px}
 }
 @media(min-width:791px) and (max-width:850px) and (max-height:600px){#nav{padding-inline:14px}nav{gap:12px}}
+@media(min-width:791px) and (min-aspect-ratio:1/1) and (max-width:1410px){nav{gap:14px}nav button{gap:5px;font-size:17px}}
+@media(max-width:1190px){nav .long-tab{display:none}}
+@media(max-width:930px){nav .tiny-tab{display:none}}
+@media(max-width:380px){nav button{padding-inline:0;font-size:clamp(12px,4vw,14px)}}
 
 /* 枝头题名，卷内左侧写人，右侧记事。 */
 .fate {
@@ -621,6 +625,115 @@ nav{gap:clamp(12px,1.75vw,38px)}
   .fork .fork-columns label{font-size:16px}
 }
 
+.lab{container-type:inline-size;font-variant-numeric:tabular-nums;--wash:#a47d3910}
+.lab h3{margin:19px 0 10px;color:var(--dark)}
+.lab .lab-tabs,.lab .lab-tools,.lab .lab-identity,.lab .lab-balance,.lab .lab-key{display:flex;align-items:center}
+.lab .lab-tabs{border-bottom:1px solid var(--line);gap:clamp(10px,4cqw,42px)}
+.lab .lab-tabs button{font:700 20px var(--kai);padding:0 2px 11px;border-bottom:3px solid transparent;color:var(--muted)}
+.lab .lab-tabs button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.lab .lab-tools{gap:16px;margin:14px 0}
+.lab .lab-tools select{padding:6px 9px;font-size:14px}
+.lab .lab-tools small{margin-left:auto}
+.lab .lab-hint{display:block;margin:9px 0;line-height:1.75}
+.lab .lab-key{gap:8px;justify-content:center;flex-wrap:wrap}
+.lab .lab-key>span{color:#982f22}
+.lab .lab-numbers,.lab .lab-balance{background:var(--wash);border-block:1px solid var(--line);padding:15px 0}
+.lab .lab-numbers{display:grid;grid-template-columns:repeat(4,1fr)}
+.lab .lab-ledger{grid-template-columns:repeat(5,1fr);background:none;border-top:0}
+.lab .lab-numbers>div{text-align:center}
+.lab .lab-numbers>div+div{border-left:1px solid var(--line)}
+.lab .lab-numbers strong,.lab .lab-balance strong{display:block;font:600 25px/1.3 Georgia,var(--song);color:var(--teal);margin-top:4px}
+.lab .lab-split{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(230px,1fr);gap:29px;margin-bottom:17px}
+.lab .lab-chart{display:block;width:100%;overflow:visible}
+.lab .lab-chart text{font:14px system-ui;fill:var(--muted)}
+.lab .lab-grid{stroke:#b8a47c73;stroke-dasharray:3 3}
+.lab .lab-census{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:158px}
+.lab .lab-census>div{flex:1}
+.lab .lab-census>div>div{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:14px}
+.lab .lab-census b{margin-left:auto}
+.lab .lab-ring{width:47%;max-width:158px}
+.lab .lab-ring text{fill:var(--teal);font:600 28px Georgia}
+.lab .lab-ring text:last-child{fill:var(--muted);font:12px var(--song)}
+.lab .lab-census i,.lab .lab-house i{display:block;width:9px;height:9px;border-radius:2px;background:var(--tone)}
+.lab .lab-news,.lab .lab-roster,.lab .lab-assets,.lab .lab-houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.lab .lab-story,.lab .lab-record,.lab .lab-note,.lab .lab-house,.lab .lab-assets article{display:flex;text-align:left;justify-content:flex-start;gap:6px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.lab .lab-story:hover,.lab .lab-record:hover,.lab .lab-house:hover{background:var(--wash)}
+.lab .lab-story{flex-direction:column;align-items:flex-start}
+.lab .lab-story b,.lab .lab-record b,.lab .lab-assets b,.lab .lab-house b{font:700 18px var(--kai);color:var(--teal)}
+.lab .lab-record span,.lab .lab-record small:last-child,.lab .lab-note small,.lab .lab-assets strong,.lab .lab-house strong{margin-left:auto}
+.lab details{margin:17px 0}
+.lab summary{font-size:15px}
+.lab .lab-relations{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.lab .lab-web{position:relative;width:100%;aspect-ratio:1.13;max-width:440px;margin-inline:auto;background:radial-gradient(ellipse at center,#a67b2620,transparent 70%)}
+.lab .lab-web svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.lab .lab-node,.lab .lab-center{position:absolute;flex-direction:column;gap:1px;transform:translate(-50%,-50%);line-height:1.35;color:var(--teal);white-space:nowrap}
+.lab .lab-node b,.lab .lab-center b{font:700 17px var(--kai);margin-top:4px}
+.lab .lab-node small,.lab .lab-node b{background:#faf2dfed;border-radius:4px;padding:0 3px}
+.lab .lab-rival,.lab .lab-rival small{color:var(--red)}
+.lab .lab-node:hover .face,.lab .lab-center:hover .face{box-shadow:0 0 0 3px #a23d2b}
+.lab .lab-center{left:50%;top:50%}
+.lab .lab-center .face{width:66px;height:66px}
+.lab .lab-center b{background:var(--dark);color:#fff1cf;padding:4px 12px;border-radius:3px}
+.lab .lab-identity{gap:16px}
+.lab .lab-identity .face{width:64px;height:64px}
+.lab .lab-identity em{font:14px var(--kai);color:var(--red);border:1px solid currentColor;padding:2px 5px;border-radius:3px;vertical-align:middle;margin-left:10px}
+.lab .lab-relations .lab-identity{margin:22px 0}
+.lab .lab-relations p{font-size:14px;line-height:1.7}
+.lab .lab-mind>div{display:grid;grid-template-columns:auto 1fr 32px;gap:13px;align-items:center;margin:9px 0}
+.lab .lab-mind meter{margin:0}
+.lab .lab-mind b{color:var(--teal);text-align:right}
+.lab .lab-balance{padding-inline:15px;justify-content:space-between}
+.lab .lab-balance>div:last-child{text-align:right}
+.lab .lab-assets article,.lab .lab-house,.lab .lab-note{flex-wrap:wrap;align-items:center}
+.lab .lab-assets small,.lab .lab-house small{width:100%}
+.lab .lab-line{max-height:280px;margin:14px auto 20px}
+.lab .lab-houses{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab .lab-house strong{font:600 21px Georgia;color:var(--dark)}
+@container (max-width:660px){
+  .lab .lab-tabs{gap:0;justify-content:space-between}
+  .lab .lab-tabs button{font-size:17px}
+  .lab .lab-tools{gap:10px;flex-wrap:wrap}
+  .lab .lab-tools select{max-width:46%}
+  .lab .lab-tools small{display:none}
+  .lab .lab-split{grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+  .lab .lab-numbers{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px 0;row-gap:11px}
+  .lab .lab-numbers>div:nth-child(odd){border-left:none}
+  .lab .lab-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lab .lab-ledger>div+div{border-left:none}
+  .lab .lab-numbers strong,.lab .lab-balance strong{font-size:21px}
+  .lab .lab-chart text{font-size:17px}
+  .lab .lab-census{justify-content:center;min-height:128px}
+  .lab .lab-census>div{max-width:180px}
+  .lab .lab-news,.lab .lab-roster,.lab .lab-assets{grid-template-columns:1fr}
+  .lab .lab-houses{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  .lab .lab-house{padding:9px 1px;gap:5px}
+  .lab .lab-house b{font-size:16px}
+  .lab .lab-house strong{font-size:18px}
+  .lab .lab-balance{padding:12px 3px}
+  .lab .lab-identity{gap:9px}
+  .lab .lab-identity h2{font-size:21px}
+  .lab .lab-identity .face{width:44px;height:44px}
+  .lab .lab-center .face{width:48px;height:48px}
+  .lab .lab-node .face{width:36px;height:36px}
+  .lab .lab-node b,.lab .lab-center b{font-size:15px}
+  .lab .lab-node small{font-size:12px}
+  .lab .lab-web{aspect-ratio:1}
+}
+@container (max-width:305px){
+  .lab .lab-tabs button{font-size:15px}
+  .lab .lab-tools select{font-size:13px;padding-inline:5px;max-width:49%}
+  .lab .lab-tools{gap:8px}
+  .lab .lab-tools .link{font-size:13px}
+  .lab .lab-house b{font-size:14px}
+  .lab .lab-house i{width:6px;height:6px}
+  .lab .lab-house small{font-size:12px}
+  .lab .lab-balance .face{display:none}
+  .lab .lab-web{aspect-ratio:auto;height:280px}
+  .lab .lab-node .face{width:32px;height:32px}
+  .lab .lab-center .face{width:43px;height:43px}
+  .lab .lab-census>div>div{gap:4px}
+}
+
 </style>
 </head>
 <body>
@@ -639,6 +752,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
 <script>(() => {
   // src/icons.js
   var paths = {
+    lab: "M3 3v17h18M7 16v-4m5 4V9m5 7V7M6 9l5-5 4 1 5-3",
     fate: "M5 3h13v17H5c-3 0-3-4 0-4h13M5 3v13m4-9h5m-5 4h4m5-6h3v16H6",
     fork: "M12 22v-6c0-6-8-5-8-11m0 0 3 2M4 5 2 8m10 8c0-6 8-5 8-11m0 0-3 2m3-2 2 3",
     map: "M3 18 9 7l4 7 3-4 6 9H2l1-1M7 11l2 2 1-2M16 3a2.5 2.5 0 1 0 .01 0",
@@ -670,8 +784,235 @@ nav{gap:clamp(12px,1.75vw,38px)}
     eye: "M2 12Q12-3 22 12 12 27 2 12M12 9a3 3 0 1 0 .01 0",
     quill: "M3 21 16 8M6 17C5 9 14 4 22 3l-3 8-4 1 1 2q-4 4-10 3Z"
   };
-  function icon(name) {
-    return `<svg class="icon i-${name}" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="${["play", "pause", "next"].includes(name) ? "currentColor" : "none"}"><path d="${paths[name]}"/></svg>`;
+  function icon(name2) {
+    return `<svg class="icon i-${name2}" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="${["play", "pause", "next"].includes(name2) ? "currentColor" : "none"}"><path d="${paths[name2]}"/></svg>`;
+  }
+
+  // src/social.js
+  var clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  var directories = /* @__PURE__ */ new WeakMap();
+  function roster(people) {
+    if (!directories.has(people)) directories.set(people, new Map(people.map((p) => [p.id, p])));
+    return directories.get(people);
+  }
+  var labels = { family: "义亲", mentor: "师父", student: "徒弟", circle: "同行" };
+  var reverse = { family: "family", mentor: "student", student: "mentor", circle: "circle" };
+  var strength = { family: 25, mentor: 30, student: 24, circle: 16 };
+  var kin = (p, id) => p.network.find((link4) => link4.id === id);
+  var count = (p, kind) => p.network.filter((link4) => link4.kind === kind).length;
+  var tie = (p, q, kind, e) => p.network.push({
+    id: q.id,
+    kind,
+    label: labels[kind],
+    day: e?.day ?? 0,
+    eventId: e?.id ?? ""
+  });
+  function cut(a, b) {
+    for (const [p, id] of [[a, b.id], [b, a.id]]) {
+      const index = p.network.findIndex((link4) => link4.kind === "circle" && link4.id === id);
+      if (index >= 0) p.network.splice(index, 1);
+    }
+  }
+  function link(people, a, b, kind, e) {
+    if (!b || a === b) return;
+    const old = kin(a, b.id);
+    if (old && (old.kind !== "circle" || kind !== "circle")) return;
+    if (old) cut(a, b);
+    if (kind === "circle") {
+      for (const p of [a, b]) {
+        if (count(p, "circle") >= 3) cut(p, people.get(p.network.find((t) => t.kind === "circle").id));
+      }
+    }
+    tie(a, b, kind, e);
+    tie(b, a, reverse[kind], e);
+  }
+  function startingMind(p) {
+    return {
+      duty: p.generous ? 65 : p.bold ? 39 : 50,
+      fear: /谨慎|慎重|多疑|害羞/.test(p.trait) ? 64 : p.bold ? 29 : 43,
+      ambition: p.bold ? 67 : p.generous ? 43 : 51,
+      resolve: /执拗|倔强|固执|好强|好胜|恋旧/.test(p.trait) ? 71 : 47
+    };
+  }
+  function initSocial(w) {
+    if (!(w.rules >= 4)) return;
+    const people = roster(w.people);
+    for (const p of w.people) {
+      p.mind = startingMind(p);
+      p.turns = [];
+      p.network = [];
+      p.ripples = [];
+    }
+    for (const site of w.places) {
+      const locals2 = w.people.filter((p) => p.home === site.id);
+      const households = locals2.filter((p) => !p.lead);
+      for (let i = 0; i < households.length; i += 2) {
+        link(people, households[i], households[i + 1], "family");
+      }
+      for (const student of households) {
+        const master = households.filter((q) => q.age >= student.age + 8 && !kin(student, q.id) && count(q, "student") < 2).sort((a, b) => Number(b.faction === student.faction) - Number(a.faction === student.faction) || a.age - b.age)[0];
+        if (master) link(people, student, master, "mentor");
+      }
+      for (const p of locals2) {
+        if (count(p, "circle")) continue;
+        const peer = locals2.filter((q) => q !== p && !kin(p, q.id) && count(q, "circle") < 2 && (p.relations[q.id] ?? 0) >= 0).sort((a, b) => Number(b.faction === p.faction) - Number(a.faction === p.faction) || (p.relations[b.id] ?? 0) - (p.relations[a.id] ?? 0))[0];
+        if (peer) link(people, p, peer, "circle");
+      }
+    }
+  }
+  function affinity(p, id, rumors = true) {
+    if (!p.network) return 0;
+    let score = strength[kin(p, id)?.kind] || 0;
+    if (rumors) {
+      for (const r of p.ripples) if (r.target === id) score += r.delta;
+    }
+    return clamp(score, -48, 48);
+  }
+  function recent(rows, entry) {
+    if (rows.length >= 3) rows.shift();
+    rows.push(entry);
+  }
+  function learn(p, e, key, toward, reason) {
+    if (!p) return;
+    const before = p.mind[key];
+    const target = (4 * toward + startingMind(p)[key]) / 5;
+    const after = clamp(before + Math.round((target - before) / 3), 0, 100);
+    if (before === after) return;
+    p.mind[key] = after;
+    recent(p.turns, { day: e.day, eventId: e.id, title: e.title, key, before, after, reason });
+  }
+  function tell(people, via, target, e, delta, reason) {
+    if (!via || !target || via === target) return;
+    for (const edge of via.network) {
+      if (edge.id === target.id) continue;
+      const p = people.get(edge.id);
+      if (!p) continue;
+      const old = p.ripples.findIndex((r) => r.via === via.id && r.target === target.id);
+      if (old >= 0) p.ripples.splice(old, 1);
+      const n = edge.kind === "circle" ? delta : Math.round(delta * 1.25);
+      recent(p.ripples, { day: e.day, eventId: e.id, title: e.title, via: via.id, target: target.id, delta: n, reason });
+    }
+  }
+  function business(people, e, owner, other) {
+    switch (e.deal.type) {
+      case "bankrupt":
+      case "default": {
+        const loss = e.deal.type === "bankrupt";
+        learn(owner, e, "fear", 98, "一笔债到期却缺现钱，下一回得多留些活钱。");
+        learn(owner, e, "resolve", 82, "这次栽了跟头，落下的事还想补回来。");
+        if (loss) learn(owner, e, "ambition", 15, "破了产，先不想着扩张买卖了。");
+        learn(other, e, "fear", loss ? 91 : 74, loss ? "借出去的钱没能如数收回。" : "这回得等对方变卖家当才能收齐欠款。");
+        tell(people, other, owner, e, loss ? -29 : -12, loss ? "债主吃了亏，搭伙得再掂量。" : "虽已还清欠款，周转却不宽裕。");
+        if (other && loss) cut(owner, other);
+        break;
+      }
+      case "repay":
+        learn(owner, e, "fear", 26, "欠款清了，手上敢留一点余地。");
+        tell(people, other, owner, e, 16, "借款如约归还，办事有交代。");
+        break;
+      case "hire":
+      case "job": {
+        const worker = e.deal.type === "hire" ? other : owner;
+        const boss = e.deal.type === "hire" ? owner : other;
+        learn(worker, e, "ambition", 71, "挣到一份工钱，也想攒下自己的本钱。");
+        learn(boss, e, "duty", 76, "雇人一起做事，得顾着搭手的人。");
+        tell(people, worker, boss, e, 12, "付清工钱，伙计肯再来。");
+        if (worker && boss) link(people, worker, boss, "circle", e);
+        break;
+      }
+      case "buy":
+      case "sell":
+        learn(owner, e, "ambition", 89, "做成一笔买卖，想试试更大的生意。");
+        link(people, owner, other, "circle", e);
+        break;
+      case "borrow":
+        learn(owner, e, "fear", 73, "借来的本钱要按时归还。");
+        break;
+      case "produce":
+        learn(owner, e, "resolve", 73, "手里有了货，想把这门营生做下去。");
+        break;
+      case "retail":
+        learn(owner, e, "ambition", 86, "货物有了销路，想多做几趟。");
+    }
+  }
+  function afterDay(w, today) {
+    if (!(w.rules >= 4)) return;
+    const people = roster(w.people);
+    for (const e of today) {
+      const a = people.get(e.actors[0]);
+      if (!a) continue;
+      const b = people.get(e.actors[1] || e.recipient || e.deal?.lender || e.deal?.counterparty);
+      switch (e.tag) {
+        case "plan":
+          if (e.arc.outcome === "lost") {
+            learn(a, e, "fear", 91, "花了工夫没见回报，下回先试稳妥的法子。");
+            learn(a, e, "resolve", 99, "眼看只差最后一步，放不下这门活。");
+            learn(a, e, "ambition", 27, "这回没成，先收一收铺大摊子的心思。");
+          } else if (e.arc.outcome === "done") {
+            learn(a, e, "fear", 15, "办成一桩事，心里的顾虑少了些。");
+            learn(a, e, "resolve", 27, "先前的事有了着落，腾得出手试别的。");
+            learn(a, e, "ambition", 92, "尝到甜头，愿意再多迈一步。");
+          } else if (e.arc.stage === 2) {
+            learn(a, e, "resolve", 88, "碰了钉子，宁可再重做一遍。");
+          }
+          if (b && e.arc.stage >= 2) link(people, a, b, "circle", e);
+          break;
+        case "business":
+          business(people, e, a, b);
+          break;
+        case "gift":
+          learn(b, e, "duty", 98, "有人肯在急处伸手，自己也想帮人。");
+          learn(a, e, "duty", 82, "替人解了一回急，往后更愿意搭手。");
+          tell(people, b, a, e, 23, "手紧时受过接济，愿替恩人说句好话。");
+          break;
+        case "return":
+          learn(a, e, "fear", 22, "还清了旧债，不用时时绷紧钱袋。");
+          tell(people, b, a, e, 13, "垫的钱还了，这份信用值得记下。");
+          break;
+        case "pact":
+          learn(a, e, "ambition", 82, "有了合伙的人，想把买卖做大。");
+          learn(b, e, "ambition", 82, "合伙开张，多了一份盼头。");
+          link(people, a, b, "circle", e);
+          break;
+        case "breach":
+          learn(b, e, "fear", 99, "合伙散了，再把家底交给旁人要多想想。");
+          learn(b, e, "duty", 25, "被人背约，少了几分替人担待的念头。");
+          learn(a, e, "duty", 17, "散了伙，把自家利益放到了前头。");
+          tell(people, b, a, e, -31, "亲近的人吃了背约的亏。");
+          if (b) cut(a, b);
+          break;
+        case "echo":
+          if (e.origin?.tag === "gift") {
+            learn(a, e, "duty", 97, "时隔多年，仍想把当年的好意传下去。");
+            tell(people, b, a, e, 18, "隔年还记得旧恩，是个长情的人。");
+          } else learn(a, e, "fear", 85, "不肯再试当年拆伙的险。");
+          break;
+        case "peace":
+        case "letter":
+          learn(a, e, "duty", 87, "肯先低头，仍看重彼此的交情。");
+          learn(b, e, "fear", 30, "旧怨有了转圜，松了一口气。");
+          tell(people, b, a, e, 9, "愿意主动消解旧怨。");
+          break;
+        case "part":
+          learn(a, e, "fear", 76, "归还红绳，心里多了些顾虑。");
+          learn(b, e, "resolve", 77, "旧约散了，想把自己的事先做起来。");
+          break;
+        case "love":
+          learn(a, e, "duty", 86, "约好往后的日子，心里又添了牵挂。");
+          learn(b, e, "duty", 86, "往后的事，得给两个人都想一想。");
+          break;
+        default:
+          if (e.kind === "山水" && !e.player) learn(a, e, "fear", 97, "亲见水旱之苦，惦记起防灾的事。");
+          else if (e.kind === "心愿") {
+            learn(a, e, "resolve", 92, "心愿有人支持，更想做到底。");
+            learn(a, e, "ambition", 39, "街坊出了力，不必急着攒钱了。");
+          } else if (e.kind === "生计" && e.player) learn(a, e, "ambition", 87, "凭手艺见了进项，还想再挣一笔。");
+          else if (e.kind === "纷争") {
+            learn(b, e, "fear", 77, "遇到争执，往后得多留个心眼。");
+            learn(b, e, "duty", 35, "为了几文钱闹僵，往后少揽旁人的事。");
+          }
+      }
+    }
   }
 
   // src/intent.js
@@ -713,7 +1054,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     water: /河|渡|水|闸|巡|滩|船|石阶|纤道|洪|波|渔/,
     trace: /问|认|找|旧|归|图|字|记|路|信|查|寻|回|画|志|抄/
   };
-  var affinity = {
+  var affinity2 = {
     pei: ["trade", "water"],
     shi: ["trade", "food"],
     zhi: ["trade", "craft"],
@@ -729,11 +1070,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
   var clip = (n) => Math.max(-100, Math.min(100, n));
   var cny = (cost) => (cost <= 10 ? "零一二三四五六七八九十"[cost] : "十" + "零一二三四五六七八九"[cost - 10]) + "文";
   function draw(w, p, cycle, purpose, size) {
-    let value = w.seed >>> 0;
-    for (const c of p.id + "/" + cycle + "/" + purpose) value = Math.imul(value ^ c.charCodeAt(0), 16777619);
-    return ((value ^ value >>> 16) >>> 0) % size;
+    let value2 = w.seed >>> 0;
+    for (const c of p.id + "/" + cycle + "/" + purpose) value2 = Math.imul(value2 ^ c.charCodeAt(0), 16777619);
+    return ((value2 ^ value2 >>> 16) >>> 0) % size;
   }
-  function objective(w, p, loc, number) {
+  function objective(w, p, loc, number, mind2 = w.rules >= 4 ? p.mind : null) {
     const low = p.coins < loc.price * 7;
     const demand = loc.food < 36 || loc.price >= 5;
     const distressed = adverse(w) && !loc.levee;
@@ -744,17 +1085,28 @@ nav{gap:clamp(12px,1.75vw,38px)}
       water: (distressed ? 8 : 0) + (p.generous && !loc.levee ? 2 : 0),
       trace: (p.place !== p.home ? 4 : 0) + (p.kind === "妖" ? 2 : 0)
     };
-    let best = -Infinity, kind;
+    if (mind2) {
+      const { duty, fear, ambition, resolve } = mind2;
+      urge.trade += (ambition - 50) / 5 - (fear - 50) / 9;
+      urge.craft += (resolve - 50) / 8 + (fear - 50) / 8;
+      urge.food += (duty - 50) / 5 + (fear - 50) / 9;
+      urge.water += (fear - 50) / 6 + (duty - 50) / 11;
+      urge.trace += (resolve - 50) / 6;
+      if (p.plan?.outcome === "lost") urge[p.plan.kind] += Math.max(0, (resolve - 50) / 2);
+    }
+    let best2 = -Infinity, kind;
     for (const k of kinds) {
-      const vocation = subjects[k].test(p.goal + p.role) || affinity[p.id]?.includes(k);
+      const vocation = subjects[k].test(p.goal + p.role) || affinity2[p.id]?.includes(k);
       const score = urge[k] + (vocation ? 5 : 0) + draw(w, p, number, k, 5) - (p.plan?.stage === 3 && p.plan.kind === k ? 6 : 0);
-      if (score > best) {
+      if (score > best2) {
         kind = k;
-        best = score;
+        best2 = score;
       }
     }
     let index = draw(w, p, number, "subject", scenes[kind].length);
     if (number === 1 && signature[p.id] && !(demand || low || distressed)) [kind, index] = signature[p.id];
+    const retry = mind2 && mind2.resolve >= 66 && p.plan?.outcome === "lost" && p.plan.kind === kind;
+    if (retry && scenes[kind][p.plan.index]) index = p.plan.index;
     const reason = {
       trade: low ? "手边的铜钱不够买七日口粮" : p.bold ? "想趁集市抢个头彩" : "想替自己的心愿攒些本钱",
       craft: "想用手艺省下一笔置办钱",
@@ -762,16 +1114,21 @@ nav{gap:clamp(12px,1.75vw,38px)}
       water: distressed ? "水势反常，堤边又没有防备" : "想给靠水吃饭的人留条稳当路",
       trace: p.place !== p.home ? "人在外乡，正好找人探听旧事" : "旧物里或许藏着旁人记不清的来路"
     }[kind];
-    return { kind, index, reason, label: scenes[kind][index][0] };
+    return {
+      kind,
+      index,
+      reason: retry ? "上回没办成，心里一直放不下，想换个法子再试" : reason,
+      label: scenes[kind][index][0]
+    };
   }
-  function companion(w, p, plan, method) {
+  function companion(w, p, plan, method, options2) {
     let candidate = "", score = -Infinity;
     for (const q of w.people) {
       if (q.place !== p.place || q.id === p.id || q.last === w.day) continue;
       const trust = Math.min(p.relations[q.id] || 0, q.relations[p.id] || 0);
       if (trust < -10) continue;
       const known = q.id === p.ally || q.id === p.partner;
-      const merit = (q.id === plan.helper ? 120 : 0) + (known ? 22 : 0) + trust / 2 + (q.faction === p.faction ? 8 : 0) + (subjects[plan.kind].test(q.role) ? 15 : 0) + (method === "share" && q.coins < 25 ? 36 : 0);
+      const merit = (q.id === plan.helper ? 120 : 0) + (known ? 22 : 0) + trust / 2 + (q.faction === p.faction ? 8 : 0) + (subjects[plan.kind].test(q.role) ? 15 : 0) + (method === "share" && q.coins < 25 ? 36 : 0) + (w.rules >= 4 && options2.network !== false ? affinity(p, q.id, options2.rumors !== false) : 0);
       if (merit > score) {
         score = merit;
         candidate = q.id;
@@ -779,20 +1136,24 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     return candidate;
   }
-  function decidePlan(w, p) {
+  function decidePlan(w, p, options2 = {}) {
     const loc = here(w, p);
+    const mind2 = w.rules >= 4 ? options2.mind === false ? startingMind(p) : p.mind : null;
     const continuing = p.plan?.stage === 1 || p.plan?.stage === 2;
     const number = continuing ? p.plan.number : (p.plan?.number || 0) + 1;
-    const plan = continuing ? p.plan : objective(w, p, loc, number);
+    const plan = continuing ? p.plan : objective(w, p, loc, number, mind2);
     const stage = continuing ? plan.stage + 1 : 1;
     const spare = Math.max(0, p.coins - 2 * loc.price);
     const moved = continuing && plan.site !== p.place;
     const setback = adverse(w) || moved || loc.price >= 5;
+    const cautious = mind2 && mind2.fear >= 68;
+    const share = !cautious && (mind2 ? mind2.duty >= (p.generous ? 45 : 65) : p.generous);
+    const rush = !cautious && (mind2 ? mind2.ambition >= (p.bold ? 47 : 69) : p.bold);
     let reason = plan.reason, method, cost = 0;
     if (stage === 1) {
       if (spare < 3 || p.hunger) method = "labor";
-      else if (p.generous) method = "share";
-      else if (p.bold) method = "rush";
+      else if (share) method = "share";
+      else if (rush) method = "rush";
       else method = "steady";
       cost = Math.min(spare, { labor: 0, share: 5, rush: 8, steady: 3 }[method]);
       if (method === "labor") reason = "手头只够留口粮，得拿工夫抵钱";
@@ -800,10 +1161,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
       if (spare < 2 || p.hunger) {
         method = "patch";
         reason = "钱得留着吃饭，只能利用旧料";
-      } else if (p.generous) {
+      } else if (share) {
         method = "share";
         reason = "愿意让帮工也挣一份脚钱";
-      } else if (p.bold && !setback) {
+      } else if (rush && !setback) {
         method = "rush";
         reason = "不愿把先机让给别人";
       } else if (moved) {
@@ -825,7 +1186,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       }[plan.kind];
     }
     const ask = stage === 2 || stage === 1 && method === "share" || stage === 3 && plan.helper;
-    const other = ask ? companion(w, p, plan, method) : "";
+    const other = ask && !options2.skipCompanion ? companion(w, p, plan, method, options2) : "";
     return {
       kind: plan.kind,
       label: plan.label,
@@ -840,13 +1201,13 @@ nav{gap:clamp(12px,1.75vw,38px)}
     };
   }
   function initPlans(w) {
-    if (w.rules !== 3) return;
+    if (!(w.rules >= 3)) return;
     for (const p of w.people) {
-      const { kind, index, label, reason } = objective(w, p, here(w, p), 1);
+      const { kind, index, label: label2, reason } = objective(w, p, here(w, p), 1);
       p.plan = {
         kind,
         index,
-        label,
+        label: label2,
         reason,
         id: p.id + "-1",
         number: 0,
@@ -950,35 +1311,75 @@ nav{gap:clamp(12px,1.75vw,38px)}
     p.progress += 3;
     return "消息捎回了" + org.name + "。";
   }
+  function traceChoice(w, p, choice) {
+    const { stage, companion: chosen } = choice;
+    if (stage === 3) return;
+    const name2 = (id) => w.people.find((q) => q.id === id).name;
+    if (chosen && p.ripples.length) {
+      const plain = decidePlan(w, p, { rumors: false }).companion;
+      if (chosen !== plain) {
+        for (let i = p.ripples.length - 1; i >= 0; i--) {
+          const r = p.ripples[i];
+          if (r.target !== (r.delta > 0 ? chosen : plain)) continue;
+          const note = r.delta > 0 ? "听" + name2(r.via) + "夸过" + name2(chosen) : "听" + name2(r.via) + "讲了" + name2(plain) + "的事，换请" + name2(chosen);
+          choice.reason += "。" + note;
+          return { type: "rumor", day: r.day, eventId: r.eventId, via: r.via, target: r.target, delta: r.delta };
+        }
+      }
+    }
+    const edge = chosen && p.network.find((t) => t.id === chosen);
+    if (edge && chosen !== decidePlan(w, p, { network: false }).companion) {
+      choice.reason += "。有" + edge.label + name2(chosen) + "在身边，搭手也放心";
+      return { type: edge.kind, day: edge.day, eventId: edge.eventId, target: chosen };
+    }
+    const seen = /* @__PURE__ */ new Set();
+    for (let i = p.turns.length - 1; i >= 0; i--) {
+      const t = p.turns[i];
+      if (seen.has(t.key)) continue;
+      seen.add(t.key);
+      const back = { ...p, mind: { ...p.mind, [t.key]: t.before } };
+      const alt = decidePlan(w, back, { skipCompanion: true });
+      if (choice.kind === alt.kind && choice.method === alt.method) continue;
+      const why = {
+        fear: ["手里的本钱，还是留点余地好", "心里的顾虑少了些"],
+        duty: ["也想顾一顾旁人的难处", "眼下得先顾自己"],
+        ambition: ["有了些底气，还想多挣一份", "不急着挣钱了"],
+        resolve: ["心里还有些不甘", "旧事放下了，正好换个活计"]
+      }[t.key][Number(t.after < t.before)];
+      choice.reason += "。" + why;
+      return { type: "mind", day: t.day, eventId: t.eventId, key: t.key, before: t.before, after: t.after };
+    }
+  }
   function enact(w, p, record2) {
     const choice = decidePlan(w, p);
-    const { kind, index, label, stage, reason, cost, method, number } = choice;
+    const influence = w.rules >= 4 && traceChoice(w, p, choice);
+    const { kind, index, label: label2, stage, reason, cost, method, number } = choice;
     const loc = here(w, p);
     const helper = choice.companion && w.people.find((q) => q.id === choice.companion);
     const plan = stage === 1 ? { id: p.id + "-" + number, spent: 0, previous: "", prep: 0 } : p.plan;
     const [, start2, snag, fix, success, failure] = scenes[kind][index];
     p.coins -= cost;
     plan.spent += cost;
-    let outcome2 = "open", title, text;
-    const wage = method === "share" && helper && cost >= 2 ? 2 : 0;
+    let outcome2 = "open", title, text2;
+    const wage2 = method === "share" && helper && cost >= 2 ? 2 : 0;
     if (helper) {
-      helper.coins += wage;
+      helper.coins += wage2;
       p.relations[helper.id] = clip((p.relations[helper.id] || 0) + 3);
-      helper.relations[p.id] = clip((helper.relations[p.id] || 0) + (wage ? 5 : 2));
+      helper.relations[p.id] = clip((helper.relations[p.id] || 0) + (wage2 ? 5 : 2));
     }
     if (stage === 1) {
       plan.prep = { labor: 1, share: 2, rush: 3, steady: 2 }[method];
       title = p.name + first[kind];
       const terms = helper ? "这" + cny(cost) + "里，有两文给了帮忙的" + helper.name + "。" : method === "labor" ? "手边没有闲钱，拿半日的工抵了材料。" : method === "rush" ? "为赶上头一拨，先垫出去" + cny(cost) + "。" : "算了又算，才从钱袋里摸出" + cny(cost) + "。";
-      text = openers[kind][index] + p.name + start2 + "。" + terms;
+      text2 = openers[kind][index] + p.name + start2 + "。" + terms;
     } else if (stage === 2) {
       plan.prep += { patch: 1, share: 2, rush: 1, adapt: 2, steady: 3 }[method];
       if (helper) plan.prep++;
       title = p.name + (method === "share" && !helper ? "独自把旧活重做" : turns[method]);
       const place2 = choice.moved ? p.name + "带着家当到了" + loc.name + "。" : "";
       const together = helper ? "和" + helper.name + "一起" : "";
-      const terms = wage ? "给" + helper.name + "的两文脚钱也算在" + cny(cost) + "开销里。" : cost ? "这回又花了" + cny(cost) + "。" : "没添新料，倒搭进一下午。";
-      text = place2 + snag + "。" + p.name + together + fix + "。" + terms;
+      const terms = wage2 ? "给" + helper.name + "的两文脚钱也算在" + cny(cost) + "开销里。" : cost ? "这回又花了" + cny(cost) + "。" : "没添新料，倒搭进一下午。";
+      text2 = place2 + snag + "。" + p.name + together + fix + "。" + terms;
     } else {
       const reward = settle(w, p, loc, choice, plan);
       outcome2 = reward ? "done" : "lost";
@@ -992,7 +1393,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
         water: "到水边试新法子",
         trace: "循着新线索又走了一趟"
       };
-      text = p.name + joined + finish2[kind] + "。" + (reward ? success : failure) + "。" + closing2;
+      text2 = p.name + joined + finish2[kind] + "。" + (reward ? success : failure) + "。" + closing2;
     }
     const e = record2(
       w,
@@ -1000,17 +1401,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
       p.place,
       helper ? [p, helper] : [p],
       title,
-      text,
+      text2,
       stage === 3 ? 4 : stage + 1,
       false,
       "plan"
     );
-    e.arc = { id: plan.id, kind, label, stage, outcome: outcome2, reason, previous: plan.previous, method, cost };
+    e.arc = { id: plan.id, kind, label: label2, stage, outcome: outcome2, reason, previous: plan.previous, method, cost };
+    if (influence) e.arc.influence = influence;
     const wait = stage === 3 ? 150 + draw(w, p, number, "cool", 60) : 4 + draw(w, p, number, stage, 5);
     p.plan = {
       ...plan,
       kind,
-      label,
+      label: label2,
       index,
       number,
       stage,
@@ -1026,12 +1428,12 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function pursue(w, record2, limit = 2) {
     const events = [];
-    if (w.rules !== 3 || w.day === 1 || limit < 1) return events;
+    if (!(w.rules >= 3) || w.day === 1 || limit < 1) return events;
     const due = [];
     for (const p of w.people) {
       if (p.last === w.day || w.day < p.plan.ready) continue;
-      const active = p.plan.stage === 1 || p.plan.stage === 2;
-      due.push({ p, score: w.day - p.plan.ready + (active ? 40 : 0) + Math.min(p.hunger, 3) });
+      const active2 = p.plan.stage === 1 || p.plan.stage === 2;
+      due.push({ p, score: w.day - p.plan.ready + (active2 ? 40 : 0) + Math.min(p.hunger, 3) });
     }
     due.sort((a, b) => b.score - a.score);
     for (const { p } of due) {
@@ -1098,7 +1500,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function gratitude(w, record2, change3) {
     if (w.day <= 360) return false;
-    let best, score = -1;
+    let best2, score = -1;
     for (const p2 of w.people) {
       if (p2.last === w.day || p2.hunger || p2.coins < 30) continue;
       for (const note2 of p2.keeps) {
@@ -1113,15 +1515,15 @@ nav{gap:clamp(12px,1.75vw,38px)}
         if (!need2 && !anniversary && !(p2.generous && (w.water < 24 || w.water > 77))) continue;
         const goodwill = p2.relations[peer2.id] ?? 0;
         if (goodwill < (p2.generous ? -60 : -25) && !need2) continue;
-        const value = (decade2 ? 16 : 0) + (note2.player ? 8 : 0) + (need2 ? 4 : 0) + (p2.generous ? 2 : 0) + Math.min(1, age / 3600);
-        if (value > score) {
-          score = value;
-          best = { p: p2, peer: peer2, note: note2, need: need2, decade: decade2 };
+        const value2 = (decade2 ? 16 : 0) + (note2.player ? 8 : 0) + (need2 ? 4 : 0) + (p2.generous ? 2 : 0) + Math.min(1, age / 3600);
+        if (value2 > score) {
+          score = value2;
+          best2 = { p: p2, peer: peer2, note: note2, need: need2, decade: decade2 };
         }
       }
     }
-    if (!best) return false;
-    const { p, peer, note, need, decade } = best;
+    if (!best2) return false;
+    const { p, peer, note, need, decade } = best2;
     const town = w.places.find((l) => l.id === note.place).name;
     const when = decade ? "十年过去了，铜钱上的字都磨平了。" : "";
     const words = decade ? "“十年前我摊着手，心里想的全是明天怎么过。如今我能替别人想想明天了。”" : need ? "“先添点米。明儿有了力气，再想明儿的事。”" : p.generous ? "“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”" : "“那天的八文，救了我的急。这六文你收着，别记在账上。”";
@@ -1260,9 +1662,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ["jiang", "蒋延年", 46, "主簿", "谨慎", "court", "town", "填上新祠欠下的银钱", "借据有两份，真印盖在字迹最差的那份上", "县衙钱粮经他一双手过，拇指上的厚茧是多年拨算盘磨出来的。"]
   ];
   function residents(places) {
-    const roster2 = leads.map(([id, name, age, role, trait, faction, home, goal, secret, bio]) => ({
+    const roster3 = leads.map(([id, name2, age, role, trait, faction, home, goal, secret, bio]) => ({
       id,
-      name,
+      name: name2,
       age,
       role,
       trait,
@@ -1278,12 +1680,12 @@ nav{gap:clamp(12px,1.75vw,38px)}
     for (const [home, block] of Object.entries(locals)) {
       const town = places.find((p) => p.id === home).name;
       block.trim().split("\n").forEach((row, i) => {
-        const [name, years, species, role, trait, faction, goal, secret] = row.trim().split(" ");
+        const [name2, years, species, role, trait, faction, goal, secret] = row.trim().split(" ");
         const kind = species === "人" ? "人" : "妖";
         const born = kind === "人" ? "在" + town + "落脚" : "原身是" + species + "，在" + town + "讨生活";
-        roster2.push({
+        roster3.push({
           id: home + (i + 1),
-          name,
+          name: name2,
           age: Number(years),
           role,
           trait,
@@ -1298,7 +1700,486 @@ nav{gap:clamp(12px,1.75vw,38px)}
         });
       });
     }
-    return roster2;
+    return roster3;
+  }
+
+  // src/commerce.js
+  var names = {
+    gorge: ["峡口米铺", "石坎田", "穿峡舟"],
+    ridge: ["半坡饭铺", "茶棚梯田", "山脚驳船"],
+    reed: ["苇叶饼铺", "水边稻田", "采菱船"],
+    town: ["南市粮铺", "东门水田", "城河货船"],
+    ferry: ["渡头粉铺", "老祠薄田", "顺风号"],
+    kiln: ["窑口食铺", "窑后旱田", "运瓷船"],
+    dye: ["桑下饭铺", "埠头田", "运布船"]
+  };
+  var categories2 = ["shop", "land", "boat"];
+  var categoryName = { shop: "铺子", land: "田地", boat: "船只" };
+  var kindTitle = { shop: "米饼", land: "新谷", boat: "到埠粮" };
+  var base = { shop: 69, land: 45, boat: 57 };
+  var wage = 5;
+  var principal = 36;
+  var term = 12;
+  var full = principal + 3;
+  var find = (rows, id) => rows.find((row) => row.id === id);
+  var local = (w, id) => find(w.places, id);
+  var active = (w) => w.rules >= 4 && !!w.market;
+  var transfer = (from, to, amount) => {
+    if (!Number.isInteger(amount) || amount < 0 || amount > from.coins || from === to) throw new RangeError("账面余钱不足");
+    from.coins -= amount;
+    to.coins += amount;
+  };
+  var clamp2 = (n) => Math.min(100, Math.max(-100, n));
+  function relate(a, b, delta) {
+    a.relations[b.id] = clamp2((a.relations[b.id] || 0) + delta);
+    b.relations[a.id] = clamp2((b.relations[a.id] || 0) + delta);
+  }
+  function price(w, asset) {
+    const loc = local(w, asset.place);
+    return base[asset.kind] + Math.floor((loc.prosperity - 50) / 4) + asset.stock * loc.price;
+  }
+  function bookValue(w, p) {
+    let value2 = p.coins + (p.invested || 0);
+    if (!active(w)) return value2;
+    for (const a of w.market.assets) if (a.owner === p.id) value2 += a.price;
+    for (const loan of w.market.loans) {
+      if (loan.borrower === p.id) value2 -= loan.amount;
+      if (loan.lender === p.id) value2 += loan.amount;
+    }
+    return value2;
+  }
+  function classOf(p) {
+    return p.social || "小户";
+  }
+  function classify(w) {
+    const titles2 = /* @__PURE__ */ new Map();
+    for (const a of w.market.assets) {
+      a.price = price(w, a);
+      titles2.set(a.owner, (titles2.get(a.owner) || 0) + 1);
+    }
+    const debt = new Map(w.market.loans.map((l) => [l.borrower, l.amount]));
+    for (const p of w.people) {
+      const shops = titles2.get(p.id) || 0;
+      const liquid = p.coins - (debt.get(p.id) || 0);
+      const next = p.insolventUntil > w.day ? "雇工" : shops >= 3 || shops && liquid >= (p.social === "大户" ? 200 : 260) ? "大户" : shops ? "东家" : liquid < (p.social === "雇工" ? 52 : 32) ? "雇工" : "小户";
+      if (p.social && p.social !== next) w.market.stats.mobility++;
+      p.social = next;
+    }
+  }
+  function initCommerce(w) {
+    if (!(w.rules >= 4) || w.market) return;
+    const market = w.market = {
+      assets: [],
+      loans: [],
+      ledger: [],
+      lastDay: 0,
+      stats: {
+        sales: 0,
+        production: 0,
+        jobs: 0,
+        loans: 0,
+        repaid: 0,
+        defaults: 0,
+        bankruptcies: 0,
+        mobility: 0,
+        wages: 0,
+        volume: 0,
+        crops: 0,
+        made: 0,
+        retailed: 0,
+        revenue: 0,
+        losses: 0,
+        auctions: 0
+      }
+    };
+    for (const p of w.people) p.insolventUntil = 0;
+    for (const loc of w.places) {
+      const owners = w.people.filter((p) => p.home === loc.id && !p.lead);
+      for (const [i, kind] of categories2.entries()) {
+        const owner = loc.id === "ferry" && kind === "boat" ? "pei" : owners[i].id;
+        market.assets.push({
+          id: loc.id + "-" + kind,
+          name: names[loc.id][i],
+          kind,
+          place: loc.id,
+          owner,
+          stock: 0,
+          price: 0,
+          worker: "",
+          worked: 0,
+          ready: 1
+        });
+      }
+    }
+    classify(w);
+  }
+  function batch(w, a, hands) {
+    if (a.ready > w.day) return null;
+    const at = local(w, a.place);
+    let source = at;
+    if (a.kind === "boat") {
+      for (const id of at.roads) {
+        const candidate = local(w, id);
+        if (source === at || candidate.food > source.food) source = candidate;
+      }
+    }
+    const raw = a.kind === "land" ? 1 : hands ? 5 : 3;
+    const units = a.kind === "land" ? hands ? 6 : 4 : raw;
+    const bill = source.price * raw;
+    const supplier = find(w.factions, a.kind === "boat" ? "boat" : a.kind === "land" ? "court" : "guild");
+    if (source.food < raw + 12 || a.stock + units > 12) return null;
+    return { source, raw, units, bill, supplier };
+  }
+  function best(rows, score) {
+    let chosen = null, high = -Infinity;
+    for (const row of rows) {
+      const n = score(row);
+      if (n > high) {
+        chosen = row;
+        high = n;
+      }
+    }
+    return chosen;
+  }
+  var credit = (p, q) => Math.min(
+    (p.relations[q.id] || 0) + affinity(p, q.id),
+    (q.relations[p.id] || 0) + affinity(q, p.id)
+  );
+  function orders(w, p, npc = false, quoteDay = w.day) {
+    if (!active(w)) return [];
+    const market = w.market;
+    const list = [];
+    const same = w.people.filter((q) => q.place === p.place && p.id !== q.id && (!npc || q.last !== w.day));
+    const debt = market.loans.find((l) => l.borrower === p.id);
+    const barred = p.insolventUntil > quoteDay;
+    const add = (type, label2, detail, amount, q, asset, data) => list.push({
+      id: "biz-" + type + (asset ? "-" + asset.id : ""),
+      type,
+      label: label2,
+      detail,
+      amount,
+      q,
+      asset,
+      data
+    });
+    for (const a of market.assets) {
+      if (a.place !== p.place) continue;
+      const owner = find(w.people, a.owner);
+      if (owner.place !== p.place || npc && owner.last === w.day) continue;
+      if (p.id !== owner.id) {
+        if (!barred && p.coins >= a.price) add(
+          "buy",
+          "买下" + a.name,
+          "付给" + owner.name + a.price + "文" + (a.stock ? "，连同存货" + a.stock + "份接手" : "") + "。",
+          a.price,
+          owner,
+          a
+        );
+        const work = batch(w, a, true);
+        if (work && owner.coins >= work.bill + wage) add(
+          "job",
+          "去" + a.name + "做工",
+          "替" + owner.name + "做一批" + kindTitle[a.kind] + "，当日领工钱五文。",
+          wage,
+          owner,
+          a,
+          work
+        );
+        continue;
+      }
+      const buyer = best(same, (q) => q.coins >= a.price + 9 && q.insolventUntil <= quoteDay ? q.coins + credit(p, q) + (q.mind?.ambition ?? 0) / 4 : -Infinity);
+      if (buyer) add("sell", "转手" + a.name, buyer.name + "愿出" + a.price + "文，接手全部存货。", a.price, buyer, a);
+      const own = batch(w, a, false);
+      if (own && p.coins >= own.bill) add(
+        "produce",
+        "经营" + a.name,
+        "付" + own.bill + "文从" + own.source.name + "取粮" + own.raw + "份，得" + own.units + "份" + kindTitle[a.kind] + (a.kind === "land" ? "。六日后再收" : "") + "。",
+        own.bill,
+        null,
+        a,
+        own
+      );
+      const team = batch(w, a, true);
+      const helper = best(same, (q) => 30 - q.coins + credit(p, q) / 4);
+      if (helper && team && p.coins >= team.bill + wage) add(
+        "hire",
+        "雇" + helper.name + "帮" + a.name + "做工",
+        a.name + "进料" + team.bill + "文，另付五文工钱。可得" + team.units + "份" + kindTitle[a.kind] + "。",
+        wage,
+        helper,
+        a,
+        team
+      );
+      const unit = local(w, a.place).price + (a.kind === "shop" ? 3 : a.kind === "boat" ? 2 : 1);
+      const buyerHouse = best(w.factions, (f) => f.coins);
+      const count3 = Math.min(a.stock, Math.floor(Math.max(0, buyerHouse.coins - 18) / unit));
+      if (count3) add(
+        "retail",
+        "出售" + a.name + "存货",
+        buyerHouse.name + "收" + count3 + "份" + kindTitle[a.kind] + "归公仓，付" + count3 * unit + "文。",
+        count3 * unit,
+        null,
+        a,
+        { count: count3, buyerHouse }
+      );
+    }
+    if (!debt && !barred) {
+      const lender = best(same, (q) => q.coins >= principal + 24 && credit(q, p) >= -20 && !market.loans.some((l) => l.borrower === q.id) ? Math.min(150, q.coins) + credit(q, p) : -Infinity);
+      if (lender) add(
+        "borrow",
+        "向" + lender.name + "借款",
+        "借三十六文，十二天后还三十九文。不足将拍卖名下产业，破产后三十日不能再借。",
+        principal,
+        lender
+      );
+    } else if (debt && p.coins >= debt.amount) {
+      const creditor = find(w.people, debt.lender);
+      add("repay", "归还" + creditor.name + "借款", "还清本息" + debt.amount + "文，借据作废。", debt.amount, creditor, null, debt);
+    }
+    return list;
+  }
+  function businessChoices(w, p) {
+    return orders(w, p).map(({ id, label: label2, detail }) => ({ id, label: label2, detail }));
+  }
+  function sale(market, a, seller, buyer, cost) {
+    transfer(buyer, seller, cost);
+    a.owner = buyer.id;
+    market.stats.sales++;
+    market.stats.volume += cost;
+  }
+  function closeDebt(w, loan) {
+    const { assets, stats, loans, ledger } = w.market;
+    const borrower = find(w.people, loan.borrower);
+    const lender = find(w.people, loan.lender);
+    const missed = borrower.coins < loan.amount;
+    let asset = "", proceeds = 0;
+    const sold = [];
+    if (missed) {
+      stats.defaults++;
+      const titles2 = assets.filter((a) => a.owner === borrower.id).sort((a, b) => a.price - b.price);
+      for (const title of titles2) {
+        if (borrower.coins >= loan.amount) break;
+        const bid = Math.ceil(title.price * 0.8);
+        const buyer = best(w.people, (p) => p !== borrower && p.insolventUntil <= w.day && p.coins >= bid + 9 ? p.coins : -Infinity);
+        if (buyer) {
+          sale(w.market, title, borrower, buyer, bid);
+          stats.auctions++;
+          asset ||= title.id;
+          proceeds += bid;
+          sold.push({ asset: title.id, buyer: buyer.id, amount: bid });
+        }
+      }
+    } else stats.repaid++;
+    const amount = Math.min(borrower.coins, loan.amount);
+    const loss = loan.amount - amount;
+    transfer(borrower, lender, amount);
+    if (loss) {
+      stats.bankruptcies++;
+      stats.losses += loss;
+      borrower.insolventUntil = w.day + 30;
+    }
+    relate(borrower, lender, loss ? -18 : missed ? -6 : 5);
+    loans.splice(loans.indexOf(loan), 1);
+    const type = loss ? "bankrupt" : missed ? "default" : "repay";
+    const entry = {
+      day: w.day,
+      type,
+      borrower: borrower.id,
+      lender: lender.id,
+      principal: loan.principal,
+      amount,
+      due: loan.due,
+      asset,
+      loss,
+      proceeds,
+      sold
+    };
+    ledger.push(entry);
+    if (ledger.length > 12) ledger.shift();
+    return entry;
+  }
+  function publish(w, record2, p, q, player, title, text2, deal) {
+    const localPartner = q && q.place === p.place && q.last !== w.day;
+    const trouble = deal.type === "bankrupt" || deal.type === "default";
+    const e = record2(
+      w,
+      trouble ? "纷争" : "生计",
+      p.place,
+      localPartner ? [p, q] : [p],
+      p.name + title,
+      text2,
+      player ? 5 : trouble ? 4 : 3,
+      player,
+      "business"
+    );
+    e.deal = { units: 0, asset: "", counterparty: q?.id || "", ...deal };
+    return e;
+  }
+  function receipt(w, record2, row, player) {
+    const a = find(w.people, row.borrower);
+    const b = find(w.people, row.lender);
+    const auction = row.sold.map((s) => find(w.market.assets, s.asset).name + "由" + find(w.people, s.buyer).name + "以" + s.amount + "文拍下。").join("");
+    const [title, text2] = row.type === "bankrupt" ? ["破了产，账上留名", auction + a.name + "只凑出" + row.amount + "文。" + b.name + "划掉余下的" + row.loss + "文，三十日内没人肯再借给这户。"] : row.type === "default" ? ["抵卖家产还清了债", a.name + "到期没能凑齐现钱。" + auction + "凑齐的" + row.amount + "文还给了" + b.name + "。"] : ["结清了一张旧借据", a.name + "把" + row.amount + "文交到钱庄，给" + b.name + "留了张收条。那张借据打了个穿眼，再不算数。"];
+    return publish(w, record2, a, b, player, title, text2, { ...row, payer: a.id, payee: b.id });
+  }
+  function execute(w, p, order, record2, player) {
+    const { type, q, asset: a, amount, data } = order;
+    const { stats, loans } = w.market;
+    if (type === "repay") return receipt(w, record2, closeDebt(w, data), player);
+    if (type === "borrow") {
+      transfer(q, p, amount);
+      const loan = { id: "loan-" + ++stats.loans, borrower: p.id, lender: q.id, principal: amount, amount: full, due: w.day + term };
+      loans.push(loan);
+      return publish(
+        w,
+        record2,
+        p,
+        q,
+        player,
+        "借来一笔周转钱",
+        q.name + "解开钱串，把三十六文数给" + p.name + "。两人约好第" + loan.due + "日还本付息，一共三十九文。",
+        { type, amount, due: loan.due, borrower: p.id, lender: q.id, payer: q.id, payee: p.id }
+      );
+    }
+    if (type === "buy" || type === "sell") {
+      const [buyer, seller] = type === "buy" ? [p, q] : [q, p];
+      sale(w.market, a, seller, buyer, amount);
+      relate(p, q, 2);
+      const seal = { shop: "连柜台底下那串钥匙也换了手。", land: "旧田契刚收起，新东家就去看了界石。", boat: "船头重新挂了一盏灯。" };
+      return publish(
+        w,
+        record2,
+        p,
+        q,
+        player,
+        (type === "buy" ? "买下当地的" : "转手名下的") + categoryName[a.kind],
+        buyer.name + "当面付给" + seller.name + amount + "文，从今往后，“" + a.name + "”归" + buyer.name + "经营。" + seal[a.kind],
+        { type, amount, payer: buyer.id, payee: seller.id, asset: a.id, units: a.stock }
+      );
+    }
+    if (type === "retail") {
+      const { buyerHouse, count: count3 } = data;
+      transfer(buyerHouse, p, amount);
+      a.stock -= count3;
+      local(w, a.place).food += count3;
+      stats.retailed += count3;
+      stats.revenue += amount;
+      return publish(
+        w,
+        record2,
+        p,
+        null,
+        player,
+        "收下一笔公仓货款",
+        p.name + "把" + a.name + "的" + count3 + "份" + kindTitle[a.kind] + "送进公仓。" + buyerHouse.name + "验过斤两，付清" + amount + "文。",
+        { type, amount, asset: a.id, units: count3, payer: buyerHouse.id, payee: p.id, counterparty: buyerHouse.id }
+      );
+    }
+    const owner = type === "job" ? q : p;
+    const worker = type === "job" ? p : q;
+    const { source, supplier, units, raw, bill } = data;
+    transfer(owner, supplier, bill);
+    source.food -= raw;
+    a.stock += units;
+    if (a.kind === "land") a.ready = w.day + 6;
+    stats.production++;
+    stats.made += units;
+    stats.crops += units - raw;
+    if (worker) {
+      transfer(owner, worker, wage);
+      a.worker = worker.id;
+      a.worked = w.day;
+      stats.wages += wage;
+      stats.jobs++;
+      relate(owner, worker, 4);
+    }
+    const job = worker ? worker.name + "做完活，当场领了五文工钱。" : "";
+    const text2 = {
+      land: "从公仓买来一份谷种，播到" + a.name + "。连早先熟透的那茬在内，收了" + units + "份新谷。",
+      shop: "用" + raw + "份米在" + a.name + "烙出" + units + "份米饼，拿干净荷叶分包码好。",
+      boat: "从" + source.name + "买下" + raw + "份粮，用" + a.name + "运到" + local(w, a.place).name + "，只等开市。"
+    }[a.kind];
+    const title = { hire: "付清了帮工的工钱", job: "接下一天的零活", produce: "给" + a.name + "添了货" }[type];
+    return publish(
+      w,
+      record2,
+      p,
+      q,
+      player,
+      title,
+      owner.name + "付了" + bill + "文，" + text2 + job,
+      {
+        type,
+        amount,
+        asset: a.id,
+        units,
+        raw,
+        bill,
+        source: source.id,
+        supplier: supplier.id,
+        payer: owner.id,
+        payee: worker?.id || supplier.id,
+        counterparty: q?.id || supplier.id
+      }
+    );
+  }
+  function businessAction(w, p, id, record2, quoteDay = w.day) {
+    const option2 = orders(w, p, false, quoteDay).find((o) => o.id === id);
+    if (!option2 || p.last === w.day || option2.q?.last === w.day && option2.type !== "repay") {
+      throw new RangeError("这笔生意眼下做不成");
+    }
+    const result = execute(w, p, option2, record2, true);
+    classify(w);
+    return result;
+  }
+  function salt(w) {
+    let n = Math.imul(w.day + 17, 2654435761) ^ w.seed;
+    n = Math.imul(n ^ n >>> 16, 2246822519);
+    return (n ^ n >>> 13) >>> 0;
+  }
+  function npcOrder(w) {
+    const hash = salt(w);
+    const { assets, loans } = w.market;
+    const free = w.people.filter((a) => a.last !== w.day);
+    if (hash % 6 === 0) {
+      const borrower = best(free, (p) => p.insolventUntil <= w.day && !loans.some((l) => l.borrower === p.id) && (p.coins >= term / 2 * local(w, p.place).price || assets.some((a) => a.owner === p.id)) ? -p.coins + (p.bold ? 4 : 0) + p.hunger * 18 : -Infinity);
+      if (borrower && borrower.coins < 50) {
+        const chosen = orders(w, borrower, true).find((o) => o.type === "borrow");
+        if (chosen) return [borrower, chosen];
+      }
+    }
+    const start2 = (hash >>> 8) % assets.length;
+    for (let j = 0; j < assets.length; j++) {
+      const a = assets[(start2 + j) % assets.length];
+      const p = find(w.people, a.owner);
+      if (p.last === w.day || p.place !== a.place) continue;
+      const options2 = orders(w, p, true).filter((o) => o.asset === a);
+      const sale2 = options2.find((o) => o.type === "sell");
+      if (sale2 && p.id !== "pei" && (p.coins < 18 || hash % 7 === 1)) return [p, sale2];
+      const retail = options2.find((o) => o.type === "retail");
+      if (retail && (a.stock >= 5 || hash % 3 || p.coins < 25)) return [p, retail];
+      const work = options2.find((o) => o.type === (p.generous || (hash >>> 16) % 2 ? "hire" : "produce")) || options2.find((o) => o.type === "produce");
+      if (work || retail) return [p, work || retail];
+    }
+    return null;
+  }
+  function tradeDay(w, record2, limit = 1) {
+    if (!active(w) || w.market.lastDay === w.day) return [];
+    w.market.lastDay = w.day;
+    const events = [];
+    for (const loan of [...w.market.loans]) {
+      if (loan.due > w.day) continue;
+      const row = closeDebt(w, loan);
+      if (limit > 0 && !events.length && find(w.people, row.borrower).last !== w.day) {
+        events.push(receipt(w, record2, row, false));
+      }
+    }
+    if (limit > 0 && !events.length && w.day > 1) {
+      const order = npcOrder(w);
+      if (order) events.push(execute(w, ...order, record2, false));
+    }
+    classify(w);
+    return events;
   }
 
   // src/engine.js
@@ -1308,7 +2189,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   var roll = (w, n) => Math.floor(random(w) * n);
   var pick = (w, xs) => xs[roll(w, xs.length)];
-  var clamp = (x2, lo = 0, hi = 100) => Math.max(lo, Math.min(x2, hi));
+  var clamp3 = (x2, lo = 0, hi = 100) => Math.max(lo, Math.min(x2, hi));
   var byId = (xs, id) => xs.find((x2) => x2.id === id);
   var present = (w, id) => w.people.filter((p) => p.place === id);
   var opinion = (a, b) => a.relations[b.id] || 0;
@@ -1331,10 +2212,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ["sky", "司天台", "掌管祠祀、雨税和调水之术，重视各处水情。", 74]
   ];
   function change(a, b, delta, back = delta) {
-    a.relations[b.id] = clamp(opinion(a, b) + delta, -100);
-    b.relations[a.id] = clamp(opinion(b, a) + back, -100);
+    a.relations[b.id] = clamp3(opinion(a, b) + delta, -100);
+    b.relations[a.id] = clamp3(opinion(b, a) + back, -100);
   }
-  function record(w, kind, place2, participants, title, text, weight, player = false, tag = "") {
+  function record(w, kind, place2, participants, title, text2, weight, player = false, tag = "") {
     const e = {
       id: "e" + ++w.serial,
       day: w.day,
@@ -1344,7 +2225,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       place: place2,
       actors: participants.map((p) => p.id),
       title,
-      text,
+      text: text2,
       weight,
       player,
       tag
@@ -1357,9 +2238,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     return e;
   }
-  function createWorld(seed = 7321, rules = 3) {
+  function createWorld(seed = 7321, rules = 4) {
     if (!Number.isSafeInteger(seed)) throw new RangeError("山河种子须为整数");
-    if (![1, 2, 3].includes(rules)) throw new RangeError("未知的世界规则");
+    if (![1, 2, 3, 4].includes(rules)) throw new RangeError("未知的世界规则");
     const w = {
       seed,
       rng: seed >>> 0,
@@ -1367,8 +2248,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
       day: 1,
       weather: "晴",
       water: 47,
-      places: valley.map(([id, name, desc, food, prosperity, roads]) => ({ id, name, desc, food, prosperity, roads: [...roads], price: 3, levee: 0 })),
-      factions: houses.map(([id, name, desc, power]) => ({ id, name, desc, power, coins: power * 5 })),
+      places: valley.map(([id, name2, desc, food, prosperity, roads]) => ({ id, name: name2, desc, food, prosperity, roads: [...roads], price: 3, levee: 0 })),
+      factions: houses.map(([id, name2, desc, power2]) => ({ id, name: name2, desc, power: power2, coins: power2 * 5 })),
       events: [],
       people: []
     };
@@ -1442,12 +2323,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
       "沈雁回揭开县志上粘住的两页，指腹一抹，细细一道青线从纸缝里伸出来，绕过了整座县城。",
       4
     );
-    if (rules === 3) {
+    if (rules >= 3) {
       for (const p of w.people) p.keeps = [];
+      if (rules >= 4) initSocial(w);
       initPlans(w);
+      if (rules >= 4) initCommerce(w);
     }
     dailyScenes(w, null);
-    if (rules === 3) remember(w, w.events);
+    if (rules >= 3) remember(w, w.events);
+    if (rules >= 4) {
+      tradeDay(w, record, 0);
+      afterDay(w, w.events);
+    }
     return w;
   }
   var projects = {
@@ -1471,7 +2358,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function menu(w, actor) {
     const loc = byId(w.places, actor.place);
     const friends = present(w, actor.place).filter((p) => p !== actor).sort((a, b) => opinion(actor, b) - opinion(actor, a));
-    const best = friends[0];
+    const best2 = friends[0];
     const poor = [...friends].sort((a, b) => a.coins - b.coins)[0];
     const rival = friends.at(-1);
     const work = actor.id === "pei" ? "撑船挣脚钱" : "做一趟营生";
@@ -1480,11 +2367,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ];
     const org = byId(w.factions, actor.faction);
     if (org.coins >= 18) {
-      const [label, , effect] = project(actor);
-      actions2.push({ id: "skill", label, detail: "取" + org.name + "公帑十八文，" + effects[effect] + "，势力声望增三。" });
+      const [label2, , effect] = project(actor);
+      actions2.push({ id: "skill", label: label2, detail: "取" + org.name + "公帑十八文，" + effects[effect] + "，势力声望增三。" });
     }
     actions2.push({ id: "repair", label: "修堤护粮", detail: "垒高石堤抵挡水旱，添六份存粮，当地繁荣增三。" });
-    if (best) actions2.push({ id: "visit", label: "拜访" + best.name, detail: "与" + best.name + "说句知心话，交情加深。", target: best });
+    if (best2) actions2.push({ id: "visit", label: "拜访" + best2.name, detail: "与" + best2.name + "说句知心话，交情加深。", target: best2 });
     if (poor && actor.coins >= 8) actions2.push({ id: "help", label: "接济" + poor.name, detail: "送八文给手头最紧的" + poor.name + "。这份人情日后也许有回音。", target: poor });
     if (rival && opinion(actor, rival) < 0) actions2.push({ id: "peace", label: "与" + rival.name + "和解", detail: "请街坊作证，道个歉，把旧怨放一放。", target: rival });
     if (loc.food >= 5) actions2.push({ id: "trade", label: "赶集售粮", detail: "替粮铺卖出五份米，赚" + loc.price * 2 + "文。势力公账也有进项。" });
@@ -1492,17 +2379,19 @@ nav{gap:clamp(12px,1.75vw,38px)}
       const dst = byId(w.places, id);
       actions2.push({ id: "move-" + id, label: "前往" + dst.name, detail: "离开" + loc.name + "，去" + dst.name + "结交当地人。", dst });
     }
+    if (w.rules >= 4) actions2.push(...businessChoices(w, actor));
     return actions2;
   }
   function choices(w, personId) {
     const actor = byId(w.people, personId);
-    return actor ? menu(w, actor).map(({ id, label, detail }) => ({ id, label, detail })) : [];
+    return actor ? menu(w, actor).map(({ id, label: label2, detail }) => ({ id, label: label2, detail })) : [];
   }
   function play(w, a, { id, target: b, dst }) {
+    if (id.startsWith("biz-")) return businessAction(w, a, id, record, w.day - 1);
     const loc = byId(w.places, a.place);
     const org = byId(w.factions, a.faction);
     const who = a.name;
-    const emit = (kind, title, text, tag) => record(w, kind, a.place, b ? [a, b] : [a], title, text, 5, true, tag);
+    const emit = (kind, title, text2, tag) => record(w, kind, a.place, b ? [a, b] : [a], title, text2, 5, true, tag);
     a.progress += 5;
     if (dst) {
       a.place = dst.id;
@@ -1512,20 +2401,20 @@ nav{gap:clamp(12px,1.75vw,38px)}
       a.progress += 8;
       emit("生计", who + "接下了一桩急差", who + "把同行推掉的活儿赶在收摊前做完，挣了十二文。离“" + a.goal + "”又近了一步。");
     } else if (id === "skill") {
-      const [label, story, effect] = project(a);
+      const [label2, story, effect] = project(a);
       org.coins -= 18;
-      org.power = clamp(org.power + 3);
+      org.power = clamp3(org.power + 3);
       if (effect === "food") loc.food += 18;
       if (effect === "levee") loc.levee = Math.max(12, loc.levee);
       if (effect === "market") {
         a.coins += 6;
-        loc.prosperity = clamp(loc.prosperity + 8);
+        loc.prosperity = clamp3(loc.prosperity + 8);
       }
-      emit(effect === "levee" ? "山水" : "势力", who + "出面" + label, who + story + "。", "project");
+      emit(effect === "levee" ? "山水" : "势力", who + "出面" + label2, who + story + "。", "project");
     } else if (id === "repair") {
       loc.food += 6;
       loc.levee = Math.min(14, loc.levee + 5);
-      loc.prosperity = clamp(loc.prosperity + 3);
+      loc.prosperity = clamp3(loc.prosperity + 3);
       emit("山水", who + "领人把险堤补牢", who + "带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。");
     } else if (id === "trade") {
       a.coins += loc.price * 2;
@@ -1536,6 +2425,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       change(a, b, 5, 24);
       a.coins -= 8;
       b.coins += 8;
+      if (w.rules >= 4) b.visitUntil = w.day + 18;
       emit("交游", who + "为" + b.name + "解了急", who + "将八文钱搁在" + b.name + "掌心，合上那几根手指。“有余钱再还。”", "gift");
     } else if (id === "peace") {
       change(a, b, 32, 28);
@@ -1555,7 +2445,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const s = season(w);
     w.weather = pick(w, skies[s]);
     const flow = { 大雨: 16, 细雨: 6, 晴: -3, 酷暑: -12, 北风: -5, 落雪: 2, 江雾: 1, 多云: 0 };
-    w.water = clamp(w.water + Math.round(([45, 53, 52, 46][s] - w.water) * 0.16) + flow[w.weather] + roll(w, 5) - 2);
+    w.water = clamp3(w.water + Math.round(([45, 53, 52, 46][s] - w.water) * 0.16) + flow[w.weather] + roll(w, 5) - 2);
   }
   function settle2(w, p, loc) {
     const lodging = p.home !== loc.id && (w.day + p.age) % 3 === 0;
@@ -1586,7 +2476,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       const loss = harm ? 6 : 0;
       const imports = (loc.price - 3) * 2;
       const harvest2 = 11 + roll(w, 7) - 3 + imports - loss + (season(w) === 2 ? 2 : 0);
-      loc.food = clamp(loc.food + harvest2, 0, 180);
+      loc.food = clamp3(loc.food + harvest2, 0, 180);
       const offset = roll(w, group.length);
       for (let i = 0; i < group.length; i++) {
         const p = group[(i + offset) % group.length];
@@ -1610,34 +2500,55 @@ nav{gap:clamp(12px,1.75vw,38px)}
             donor.coins -= loc.price;
             if (donor !== org) donor.relief = (donor.relief ?? 0) + 1;
             p.hunger = w.rules >= 2 ? Math.max(0, p.hunger - 1) : Math.min(8, p.hunger);
-            if (random(w) < 0.2) donor.power = clamp(donor.power - 1);
+            if (random(w) < 0.2) donor.power = clamp3(donor.power - 1);
+          } else if (w.rules >= 4 && p.hunger >= 1 && loc.food > 0 && w.factions.reduce((sum, f) => sum + f.coins, p.coins) >= loc.price) {
+            const self = p.coins, aid = loc.price - self;
+            const local2 = Math.min(aid, org.coins);
+            org.coins -= local2;
+            let owed2 = aid - local2;
+            if (owed2) {
+              const others = w.factions.filter((f) => f !== org).sort((a, b) => b.coins - a.coins);
+              for (const reserve of [18, 0]) {
+                for (const f of others) {
+                  const paid = Math.min(owed2, Math.max(0, f.coins - reserve));
+                  f.coins -= paid;
+                  owed2 -= paid;
+                  if (!owed2) break;
+                }
+                if (!owed2) break;
+              }
+            }
+            p.relief = { day: w.day, place: loc.id, price: loc.price, self, aid };
+            p.coins = 0;
+            loc.food--;
+            p.hunger--;
           } else p.hunger = Math.min(p.hunger + 1, 9);
         }
         if (w.rules >= 2) settle2(w, p, loc);
         if (!p.hunger && (p.coins > 40 || p.generous)) p.progress += random(w) < 0.25 ? 1 : 0;
       }
-      loc.price = clamp(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8);
+      loc.price = clamp3(3 + Math.round((group.length * 5 - loc.food) / 26), 2, 8);
       const trend = loc.food < group.length * 2 ? -2 : loc.food >= 100 ? 1 : 0;
       const drift = Math.round((56 - loc.prosperity) / 20);
-      loc.prosperity = clamp(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0));
-      const needsAid = w.rules === 3 && risk ? morningFood.get(loc.id) < group.length * 3 : w.rules >= 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length;
+      loc.prosperity = clamp3(loc.prosperity + trend + drift + roll(w, 5) - 2 - (harm ? 3 : 0));
+      const needsAid = w.rules >= 3 && risk ? morningFood.get(loc.id) < group.length * 3 : w.rules >= 2 ? loc.food < group.length * (harm ? 3 : 1) : harm || loc.food < group.length;
       if (needsAid) short.push(loc);
       if (harm) losses.push(loc);
     }
     for (const org of w.factions) {
       org.coins = Math.max(0, org.coins - Math.floor(org.coins / 45));
-      if (w.day % 3 === 0) org.power = clamp(org.power + Math.round((50 - org.power) / 15) + (org.coins > 280 ? 1 : org.coins < 25 ? -1 : 0));
+      if (w.day % 3 === 0) org.power = clamp3(org.power + Math.round((50 - org.power) / 15) + (org.coins > 280 ? 1 : org.coins < 25 ? -1 : 0));
     }
     return { short, losses };
   }
-  function advance(w, action = null) {
+  function advance(w, action = null, bellTurn = false) {
     const actor = action && byId(w.people, action.personId);
     const selected = actor && menu(w, actor).find((x2) => x2.id === action.id);
     if (action !== null && !selected) throw new RangeError("当下无法采取这个行动");
     const start2 = w.events.length;
     w.day++;
     weather(w);
-    const morningFood = w.rules === 3 && (w.water > 77 || w.water < 24) ? new Map(w.places.map((l) => [l.id, l.food])) : null;
+    const morningFood = w.rules >= 3 && (w.water > 77 || w.water < 24) ? new Map(w.places.map((l) => [l.id, l.food])) : null;
     if (actor) play(w, actor, selected);
     const groups = morningRoster(w);
     const { short, losses } = economy(w, groups, morningFood);
@@ -1662,24 +2573,29 @@ nav{gap:clamp(12px,1.75vw,38px)}
       }
     }
     dailyScenes(w, actor, short, groups);
+    if (w.rules >= 4) {
+      const reserve = Number(bellTurn && !action);
+      tradeDay(w, record, Number(w.events.length - start2 + reserve < 16));
+    }
     const today = w.events.slice(start2);
-    if (w.rules === 3) remember(w, today);
+    if (w.rules >= 3) remember(w, today);
+    if (w.rules >= 4 && !bellTurn) afterDay(w, today);
     let first2 = 0;
     while (first2 < start2 && w.events[first2].day <= w.day - 45) first2++;
     if (first2) w.events = w.events.slice(first2);
     return today;
   }
   function select(w, list, score) {
-    let best;
+    let best2;
     let high = -Infinity;
     for (const p of list) {
-      const value = score(p) + random(w) * 12;
-      if (value > high) {
-        high = value;
-        best = p;
+      const value2 = score(p) + random(w) * 12;
+      if (value2 > high) {
+        high = value2;
+        best2 = p;
       }
     }
-    return best;
+    return best2;
   }
   function owed(a, b, day) {
     for (let i = a.memories.length - 1; i >= 0; i--) {
@@ -1692,12 +2608,12 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function scene(w, group, options2, preferred = null) {
     const offset = roll(w, options2.length);
-    const recent = /* @__PURE__ */ new Set();
-    for (let i = w.events.length - 1; i >= 0 && w.events[i].day >= w.day - 2; i--) recent.add(w.events[i].tag);
-    if (preferred && !recent.has(preferred[2])) return preferred;
+    const recent2 = /* @__PURE__ */ new Set();
+    for (let i = w.events.length - 1; i >= 0 && w.events[i].day >= w.day - 2; i--) recent2.add(w.events[i].tag);
+    if (preferred && !recent2.has(preferred[2])) return preferred;
     for (let i = 0; i < options2.length; i++) {
       const j = (offset + i) % options2.length;
-      if (!recent.has(group + j)) return [...options2[j], group + j];
+      if (!recent2.has(group + j)) return [...options2[j], group + j];
     }
     return [...options2[offset], group + offset];
   }
@@ -1744,7 +2660,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const y2 = b.name;
     const both = x2 + "与" + y2;
     const respect = Math.min(opinion(a, b), opinion(b, a));
-    const emit = (kind, title2, text, weight, tag2) => record(w, kind, loc.id, [a, b], title2, text, weight, false, tag2);
+    const emit = (kind, title2, text2, weight, tag2) => record(w, kind, loc.id, [a, b], title2, text2, weight, false, tag2);
     const rival = a.faction === "guild" && b.faction === "boat" || a.faction === "boat" && b.faction === "guild";
     const pressure = (loc.price >= 5 ? 0.18 : 0) + (rival ? 0.2 : 0) + (a.bold ? 0.09 : 0) + (a.hunger ? 0.16 : 0);
     a.progress += 2;
@@ -1761,25 +2677,25 @@ nav{gap:clamp(12px,1.75vw,38px)}
       const sum = Math.min(15, b.coins);
       a.coins += sum;
       b.coins -= sum;
-      loc.prosperity = clamp(loc.prosperity - 4);
+      loc.prosperity = clamp3(loc.prosperity - 4);
       const ending = a.lead ? x2 + "坚持退了合约，只拿走垫过的" + sum + "文钱。" + y2 + "看着半扇空柜，转身摘下了两人合挂的牌子。" : x2 + "撇下" + y2 + "，独吞了合伙铺子里最后的" + sum + "文钱。两半刻着名字的木牌都扔进了水里。";
       return emit("纷争", both + "的旧约作废", ending, 5, "breach");
     }
-    if (!a.lead && !b.lead && !a.partner && !b.partner && respect >= 41 && random(w) < 0.5) {
+    if (!a.lead && !b.lead && !a.partner && !b.partner && respect >= 41 && !(w.rules >= 4 && a.network.some((n) => n.id === b.id && n.kind !== "circle")) && random(w) < 0.5) {
       a.partner = b.id;
       b.partner = a.id;
       change(a, b, 24);
       return emit("情缘", both + "互赠信物", x2 + "给" + y2 + "递了根红绳，伸回来的手腕上竟多了一根一模一样的。两人约好往后的年节一块儿过。", 5, "love");
     }
     if (!a.ally && !b.ally && respect >= 28 && random(w) < 0.65) {
-      if (w.rules === 3) {
+      if (w.rules >= 3) {
         const refused = decline(w, a, b, record);
         if (refused) return refused;
       }
       a.ally = b.id;
       b.ally = a.id;
       change(a, b, 15);
-      loc.prosperity = clamp(loc.prosperity + 3);
+      loc.prosperity = clamp3(loc.prosperity + 3);
       return emit("势力", both + "合伙开张", x2 + "与" + y2 + "在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。", 4, "pact");
     }
     if (respect < -20 && random(w) < 0.42) {
@@ -1792,10 +2708,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
       change(a, b, 6, 19);
       return emit("生计", x2 + "悄悄垫上八文钱", y2 + "低头翻钱袋，掌柜的却摇头。“刚才" + x2 + "已经替你垫了八文。”", 3, "gift");
     }
-    if (random(w) < clamp(0.24 + pressure - respect / 160, 0.05, 0.86)) {
+    if (random(w) < clamp3(0.24 + pressure - respect / 160, 0.05, 0.86)) {
       change(a, b, -14, -22);
       a.coins += 4;
-      loc.prosperity = clamp(loc.prosperity - 2);
+      loc.prosperity = clamp3(loc.prosperity - 2);
       const [title2, detail2, tag2] = scene(w, "dispute-", [
         [x2 + "半路抢下了急差", x2 + "挤进人堆，把" + y2 + "快到手的活计抢了去。雇主多添了四文催人快走。"],
         [both + "为秤争执", x2 + "从秤砣底下抹出一团泥，讨回四文。" + y2 + "指着秤杆说，这生意从今日起就算断了。"],
@@ -1837,7 +2753,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ], localScene(w, a, b, loc));
     a.coins += 3;
     b.coins += 3;
-    loc.prosperity = clamp(loc.prosperity + 1);
+    loc.prosperity = clamp3(loc.prosperity + 1);
     return emit("交游", title, detail, tag.startsWith("lead-") ? 3 : 2, tag);
   }
   var wonders = {
@@ -1897,9 +2813,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const org = byId(w.factions, a.faction);
     if (org.coins > 22 && (short.includes(loc) || random(w) < 0.55)) {
       org.coins -= 22;
-      org.power = clamp(org.power + 3);
+      org.power = clamp3(org.power + 3);
       loc.food += 9;
-      loc.prosperity = clamp(loc.prosperity + 4);
+      loc.prosperity = clamp3(loc.prosperity + 4);
       loc.levee += 2;
       const task = w.water > 77 ? "在高地搭起临时灶棚" : w.water < 24 ? "雇人下井提水煮粥" : pick(w, ["把热粥送到巷口", "请街坊吃一席流水饭", "给歇脚的行人添了几锅饭", "替脚夫备好了明日的口粮"]);
       record(
@@ -1913,8 +2829,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
       );
     } else {
       org.coins += 16;
-      org.power = clamp(org.power - 2);
-      loc.prosperity = clamp(loc.prosperity - 2);
+      org.power = clamp3(org.power - 2);
+      loc.prosperity = clamp3(loc.prosperity - 2);
       const fee = pick(w, ["铺面钱", "脚力钱", "过路费", "摊位钱"]);
       record(
         w,
@@ -1932,7 +2848,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     p.wishes++;
     p.coins += 36;
     const org = byId(w.factions, p.faction);
-    org.power = clamp(org.power + 3);
+    org.power = clamp3(org.power + 3);
   }
   function milestone(w) {
     const p = select(w, w.people.filter((a) => a.last !== w.day && a.progress >= 100), (a) => a.progress);
@@ -2000,12 +2916,16 @@ nav{gap:clamp(12px,1.75vw,38px)}
     delete b.strains[a.id];
     return true;
   }
+  function returnVisit(w, p, pool, loc) {
+    if (!(p.visitUntil >= w.day) || p.hunger || p.coins < 8 + 2 * loc.price) return 0;
+    return pool.some((q) => p !== q && owed(p, q, w.day)) ? 6 : 0;
+  }
   function dailyScenes(w, actor, short = [], groups = morningRoster(w)) {
     if (actor) actor.last = w.day;
     milestone(w);
     for (const loc of w.places) {
       const pool = groups.get(loc.id).filter((p) => p.last !== w.day);
-      const a = select(w, pool, (p) => (w.day - p.last) * 0.9 + (p.lead ? 3 : 0) + p.hunger * 2);
+      const a = select(w, pool, (p) => (w.day - p.last) * 0.9 + (p.lead ? 3 : 0) + p.hunger * 2 + returnVisit(w, p, pool, loc));
       if (!a) continue;
       if (pool.length === 1 || random(w) < (short.includes(loc) ? 0.36 : 0.15)) harvest(w, loc, a);
       else encounter(w, a, pool, loc);
@@ -2014,7 +2934,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     council(w, short);
     const letter = w.rules >= 2 && correspondence(w);
     let extra = 1 + roll(w, 3) - Number(letter);
-    if (w.rules === 3 && w.day > 1) {
+    if (w.rules >= 3 && w.day > 1) {
       const thanks = !letter && gratitude(w, record, change);
       const plans = pursue(w, record, letter || thanks ? 1 : 2);
       extra -= plans.length + Number(thanks);
@@ -2030,11 +2950,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
 
   // src/bell.js
-  var find = (rows, id) => rows.find((row) => row.id === id);
+  var find2 = (rows, id) => rows.find((row) => row.id === id);
   var lines = (...parts) => parts.join("\n");
   var cap = (n) => Math.max(0, Math.min(100, n));
-  var page = (title, text, options2 = []) => ({ title, text, options: options2, ending: !options2.length });
-  var option = (id, label, detail, next, report, action = null, cost = 0) => ({ id, label, detail, next, report, action, cost });
+  var page = (title, text2, options2 = []) => ({ title, text: text2, options: options2, ending: !options2.length });
+  var option = (id, label2, detail, next, report, action = null, cost = 0) => ({ id, label: label2, detail, next, report, action, cost });
   var endings = {
     "reed-bank": [
       "芦梢上有一条江",
@@ -2070,9 +2990,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function approach(w, here2, target, stage) {
     const direct = here2.roads.includes(target);
-    const via = direct ? target : here2.roads.find((id) => find(w.places, id).roads.includes(target));
-    const stop = find(w.places, via).name;
-    const to = find(w.places, target).name;
+    const via = direct ? target : here2.roads.find((id) => find2(w.places, id).roads.includes(target));
+    const stop = find2(w.places, via).name;
+    const to = find2(w.places, target).name;
     const why = {
       survey: "小迟指的那洼水，在白龙渡旧桩脚下。",
       route: "旧桩处的水线量好了，得回白龙渡挑一条开沟的路。",
@@ -2094,8 +3014,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ]);
   }
   function scene2(w) {
-    const pei = find(w.people, "pei");
-    const here2 = find(w.places, pei.place);
+    const pei = find2(w.people, "pei");
+    const here2 = find2(w.places, pei.place);
     const s = w.bell ?? { stage: "found" };
     if (s.ending) return closing(s);
     const { stage, route } = s;
@@ -2244,18 +3164,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function available(w) {
     const view = scene2(w);
-    const pei = find(w.people, "pei");
+    const pei = find2(w.people, "pei");
     view.options = view.options.filter((o) => o.cost <= pei.coins);
     return view;
   }
   function bellScene(w) {
     const { options: options2, ...view } = available(w);
-    return { ...view, options: options2.map(({ id, label, detail }) => ({ id, label, detail })) };
+    return { ...view, options: options2.map(({ id, label: label2, detail }) => ({ id, label: label2, detail })) };
   }
   function finish(w, s, id, actors) {
-    const ferry = find(w.places, "ferry");
-    const boat = find(w.factions, "boat");
-    const wild = find(w.factions, "wild");
+    const ferry = find2(w.places, "ferry");
+    const boat = find2(w.factions, "boat");
+    const wild = find2(w.factions, "wild");
     const reeds = s.route === "reed";
     const bank = id === "bank";
     s.ending = s.route + "-" + id;
@@ -2283,17 +3203,17 @@ nav{gap:clamp(12px,1.75vw,38px)}
   };
   function ringBell(w, optionId) {
     const view = available(w);
-    const choice = find(view.options, optionId);
+    const choice = find2(view.options, optionId);
     if (!choice) throw new RangeError("眼下不能这样续听铃声");
-    const pei = find(w.people, "pei");
-    const source = find(w.places, pei.place);
+    const pei = find2(w.people, "pei");
+    const source = find2(w.places, pei.place);
     const s = { ...w.bell, stage: choice.next };
     if (optionId === "bowl" || optionId === "sleeve") s.vessel = optionId;
     if (optionId === "reed" || optionId === "kiln") s.route = optionId;
     pei.coins -= choice.cost;
     if (!choice.action) pei.last = w.day + 1;
     const wishes2 = pei.wishes;
-    const today = advance(w, choice.action ? { personId: "pei", id: choice.action } : null);
+    const today = advance(w, choice.action ? { personId: "pei", id: choice.action } : null, true);
     if (optionId === "pay") source.prosperity = cap(source.prosperity + 3);
     const actors = [pei];
     const report = choice.report + (s.stage === "done" ? finish(w, s, optionId, actors) : "");
@@ -2306,7 +3226,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       water: w.water,
       place: pei.place
     };
-    const title = s.ending ? "白龙渡 · " + endings[s.ending][0] : headlines[optionId] ?? "裴野带小迟赶到" + find(w.places, pei.place).name;
+    const title = s.ending ? "白龙渡 · " + endings[s.ending][0] : headlines[optionId] ?? "裴野带小迟赶到" + find2(w.places, pei.place).name;
     const wages = choice.action === "work" ? "裴野接了趟短差，挣了十二文脚钱。" : "";
     const dike = choice.action === "repair" ? "街坊补牢堤脚，抢出了六份粮。" : "";
     Object.assign(event, {
@@ -2330,15 +3250,38 @@ nav{gap:clamp(12px,1.75vw,38px)}
       if (p.memories.length > 12) p.memories.shift();
       p.last = w.day;
     }
+    if (w.rules >= 4) afterDay(w, today);
     return today;
   }
 
+  // src/trend.js
+  var tiers = ["雇工", "小户", "东家", "大户"];
+  function capture(w) {
+    const wealth = tiers.map(() => 0);
+    let cash = 0, savings = 0;
+    for (const p of w.people) {
+      const rank = tiers.indexOf(p.social);
+      if (rank !== -1) wealth[rank]++;
+      cash += p.coins;
+      savings += p.invested ?? 0;
+    }
+    return {
+      day: w.day,
+      power: w.factions.map((f) => f.power),
+      wealth,
+      cash,
+      // Claims cancel against debts inside the same population.
+      net: cash + savings + (w.market?.assets ?? []).reduce((sum, a) => sum + a.price, 0),
+      food: w.places.reduce((sum, loc) => sum + loc.food, 0)
+    };
+  }
+
   // src/session.js
-  var VERSION = "lujiang/3";
+  var VERSION = "lujiang/4";
   var SECOND = "lujiang/2";
   var LEGACY = "lujiang/1";
-  var versions = [null, LEGACY, SECOND, VERSION];
-  var lifeTags = /* @__PURE__ */ new Set(["plan", "echo", "gift", "return", "love", "part", "pact", "breach", "letter", "peace", "bell"]);
+  var versions = [null, LEGACY, SECOND, "lujiang/3", VERSION];
+  var lifeTags = /* @__PURE__ */ new Set(["plan", "echo", "gift", "return", "love", "part", "pact", "breach", "letter", "peace", "bell", "business"]);
   var LIMIT = 36e3;
   var DEFAULT_SEED = 7321;
   function start(seed = DEFAULT_SEED, version = VERSION) {
@@ -2353,12 +3296,14 @@ nav{gap:clamp(12px,1.75vw,38px)}
       bells: [],
       checkpoints: /* @__PURE__ */ new Map()
     };
-    if (version === VERSION) game2.lives = Object.fromEntries(game2.w.people.map((p) => [p.id, []]));
+    if (game2.w.rules >= 3) game2.lives = Object.fromEntries(game2.w.people.map((p) => [p.id, []]));
+    if (game2.w.rules >= 4) game2.series = [];
     chronicle(game2, game2.w.events);
     return game2;
   }
   function chronicle(game2, events) {
     const { w, years } = game2;
+    if (game2.series && (w.day === 1 || w.day % 30 === 0)) game2.series.push(capture(w));
     const year = Math.floor((w.day - 1) / 360);
     const month2 = Math.floor((w.day - 1) / 30) % 12;
     const record2 = years[year] ??= { days: 0, count: 0, pact: 0, breach: 0, love: 0, player: 0, months: [] };
@@ -2408,14 +3353,14 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function pack({ w, actions: actions2, role, stars }) {
     return JSON.stringify({ version: versions[w.rules ?? 1], seed: w.seed, day: w.day, actions: actions2, role, stars });
   }
-  function restore(text, until) {
+  function restore(text2, until) {
     const fail = () => {
       throw new Error("存档内容或版本不符，已保留原进度");
     };
-    if (typeof text !== "string" || text.length > 4e6) fail();
+    if (typeof text2 !== "string" || text2.length > 4e6) fail();
     let data;
     try {
-      data = JSON.parse(text);
+      data = JSON.parse(text2);
     } catch {
       fail();
     }
@@ -2442,25 +3387,26 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function rewind(game2, day) {
     if (!Number.isInteger(day) || day < 1 || day > game2.w.day) throw Error("请选已经度过的一日");
-    const base = Math.floor(day / 720) * 720;
-    if (!base || !game2.checkpoints.has(base)) return restore(pack(game2), day);
+    const base2 = Math.floor(day / 720) * 720;
+    if (!base2 || !game2.checkpoints.has(base2)) return restore(pack(game2), day);
     const fork = {
-      w: JSON.parse(game2.checkpoints.get(base)),
-      actions: game2.actions.filter((a) => a[0] <= base).map((a) => a.slice()),
+      w: JSON.parse(game2.checkpoints.get(base2)),
+      actions: game2.actions.filter((a) => a[0] <= base2).map((a) => a.slice()),
       role: game2.role,
       stars: game2.stars.slice(),
-      years: structuredClone(game2.years.slice(0, base / 360)),
-      bells: structuredClone(game2.bells.filter((e) => e.day <= base)),
-      checkpoints: new Map([...game2.checkpoints].filter(([d]) => d <= base))
+      years: structuredClone(game2.years.slice(0, base2 / 360)),
+      bells: structuredClone(game2.bells.filter((e) => e.day <= base2)),
+      checkpoints: new Map([...game2.checkpoints].filter(([d]) => d <= base2))
     };
+    if (game2.series) fork.series = structuredClone(game2.series.filter((row) => row.day <= base2));
     if (game2.lives) {
       fork.lives = {};
       for (const [id, events] of Object.entries(game2.lives)) {
-        fork.lives[id] = events.filter((e) => e.day <= base);
+        fork.lives[id] = events.filter((e) => e.day <= base2);
       }
     }
     for (const [when, actor, choice] of game2.actions) {
-      if (when <= base) continue;
+      if (when <= base2) continue;
       if (when > day) break;
       while (fork.w.day < when - 1) step(fork);
       step(fork, actor, choice);
@@ -2471,8 +3417,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function history(game2, day) {
     if (day >= game2.w.day - 29) return game2.w;
     if (game2.recent && day <= game2.recent.day && day >= game2.recent.day - 29) return game2.recent;
-    const base = Math.floor(day / 720) * 720;
-    const world = base ? JSON.parse(game2.checkpoints.get(base)) : createWorld(game2.w.seed, game2.w.rules ?? 1);
+    const base2 = Math.floor(day / 720) * 720;
+    const world = base2 ? JSON.parse(game2.checkpoints.get(base2)) : createWorld(game2.w.seed, game2.w.rules ?? 1);
     const end = day + 14;
     for (const [when, actor, choice] of game2.actions) {
       if (when <= world.day) continue;
@@ -2485,14 +3431,14 @@ nav{gap:clamp(12px,1.75vw,38px)}
     return world;
   }
   function dateOf(day) {
-    const num = (n) => n < 10 ? "〇一二三四五六七八九"[n] : (n >= 20 ? "二三"[Math.floor(n / 10) - 2] : "") + "十" + (n % 10 ? num(n % 10) : "");
+    const num2 = (n) => n < 10 ? "〇一二三四五六七八九"[n] : (n >= 20 ? "二三"[Math.floor(n / 10) - 2] : "") + "十" + (n % 10 ? num2(n % 10) : "");
     const y2 = Math.floor((day - 1) / 360) + 1;
     const month2 = Math.floor((day - 1) / 30) % 12 + 1;
     const d = (day - 1) % 30 + 1;
     return {
       season: "春夏秋冬"[Math.floor((month2 - 1) / 3)],
-      date: (month2 === 1 ? "正" : num(month2)) + "月" + (d <= 10 ? "初" : "") + num(d),
-      year: y2 === 1 ? "元年" : y2 < 40 ? num(y2) + "年" : y2 + "年"
+      date: (month2 === 1 ? "正" : num2(month2)) + "月" + (d <= 10 ? "初" : "") + num2(d),
+      year: y2 === 1 ? "元年" : y2 < 40 ? num2(y2) + "年" : y2 + "年"
     };
   }
 
@@ -2518,7 +3464,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     return items;
   }
   var issue = (world, day) => day > world.day || day < 1 ? [] : ranked(world, world.events.filter((e) => e.day === day));
-  var count = (events) => new Set(events.flatMap((e) => e.actors)).size;
+  var count2 = (events) => new Set(events.flatMap((e) => e.actors)).size;
   function pick2(values, key) {
     let n = 2166136261;
     for (const c of key) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
@@ -2540,7 +3486,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     const busy = busiest(items);
     const places = new Set(items.map((e) => e.place));
-    const total = count(items);
+    const total = count2(items);
     const columns = [{
       title: "沿江采闻",
       text: `今日${places.size}处传来${items.length}则消息${total ? `，牵涉${total}位山民` : ""}。` + (busy.length > 1 ? `${where(world, busy[0])}最热闹，独占${busy.length}则。` : "")
@@ -2555,7 +3501,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function echo(world, main, witnessId) {
     if (!witnessId) return null;
-    let best = null;
+    let best2 = null;
     let highest = -Infinity;
     for (const other of world.events) {
       const interval = main.day - other.day;
@@ -2569,11 +3515,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
       const connected = pair && (other.tag === "gift" && main.tag === "return" && other.actors[1] === main.actors[0] || other.tag === "pact" && main.tag === "breach" || other.kind === "纷争" && main.tag === "peace");
       const score = 30 * Number(connected) + 20 * Number(pair) + 2 * other.weight - interval;
       if (score > highest) {
-        best = other;
+        best2 = other;
         highest = score;
       }
     }
-    return best;
+    return best2;
   }
   var settings = {
     ferry: [
@@ -3878,8 +4824,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
       "@把笔尖上将落未落的那滴墨抹在砚边。头一句最难写，下笔轻了，总怕人家瞧不见，下笔重了，又怕像吵架。",
       "信捎走了，余下的两张纸还在桌上。@把纸摊平，翻到背面，重新磨起墨来。下一回，说不定就知道怎么开口了。"
     ];
-    const base = collection(main);
-    const set = main.tag === "breach" && !main.text.includes("扔进了水里") ? base.slice(1) : base;
+    const base2 = collection(main);
+    const set = main.tag === "breach" && !main.text.includes("扔进了水里") ? base2.slice(1) : base2;
     const alternate = Math.floor((main.day - 1) / 16) % 2;
     const special = main.tag === "wonder" ? (alternate ? witnesses : marvels)[main.place] : actionScene(main, cast(world, main));
     if (main.player) {
@@ -3897,22 +4843,22 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     const used = [...days.values()].filter((rows) => {
       const old = ranked(world, rows)[0];
-      return !old.player && old.tag !== "wonder" && collection(old) === base;
+      return !old.player && old.tag !== "wonder" && collection(old) === base2;
     }).length;
     const offset = pick2([0, 1, 2], `${world.seed}/${topic}`);
     return set[(used + block * Math.ceil(set.length / 4) + offset) % set.length];
   }
-  function flashback(world, main, before, name) {
+  function flashback(world, main, before, name2) {
     const time = ago[main.day - before.day];
     const place2 = where(world, before);
     let line;
     if (before.tag === "gift" && main.tag === "return") line = `说起这八文钱，还得往前倒一倒。${time}，在${place2}。`;
     else if (before.tag === "pact" && main.tag === "breach") line = `谁还记得${time}的光景？彼时来${place2}贺喜的人，挤都挤不下。`;
-    else if (before.kind === "行旅") line = `说来，${name}也是${time}才落的脚。`;
-    else if (main.kind === "心愿") line = `旁人记不记得难说，${name}可还记得${time}在${place2}的那一回。`;
+    else if (before.kind === "行旅") line = `说来，${name2}也是${time}才落的脚。`;
+    else if (main.kind === "心愿") line = `旁人记不记得难说，${name2}可还记得${time}在${place2}的那一回。`;
     else line = pick2([
       `${place2}的人还记得${time}那一幕。`,
-      `提起${name}，倒有人想起${time}在${place2}的一桩旧事。`,
+      `提起${name2}，倒有人想起${time}在${place2}的一桩旧事。`,
       `把日子往前翻一翻，${time}的${place2}也有过一阵热闹。`
     ], main.id);
     return line + before.text;
@@ -4100,9 +5046,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ]
   };
   function undertaking(world, main, day) {
-    const { label, previous, stage, outcome: outcome2 } = main.arc;
+    const { label: label2, previous, stage, outcome: outcome2 } = main.arc;
     const [actor] = cast(world, main);
-    const scene4 = serials[label];
+    const scene4 = serials[label2];
     if (!scene4 || !actor || ![1, 2, 3].includes(stage)) return retell(world, main, actor);
     const prior = previous && world.events.find((e) => e.id === previous && e.day >= day - 15 && e.day < main.day && e.arc?.id === main.arc.id && e.arc.stage === stage - 1 && e.actors[0] === main.actors[0]);
     const paragraphs = [scene4[stage * 2 - 1]];
@@ -4146,21 +5092,189 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ];
     return { title: scene4[0], paragraphs: [scene4[1], scene4[2], main.text, scene4[3]], events: [main] };
   }
+  var trades = {
+    buy: [
+      [
+        "印泥未干",
+        "“把我那一笔写大些，挤到边上也成。”",
+        "@眼看着笔锋拐弯，拐到最末一画，自己也跟着屏住了气。买东西买了半辈子，还头一回盼着人家慢点落笔。",
+        "回去路上，@一路摊着那根按过手印的指头。过桥时有人问路，一指过去，半条街都是红的。"
+      ],
+      [
+        "两份契纸",
+        "“这一张，我能拿回去么？”",
+        "桌边摆着两份字迹相同的契书。@拿指尖沿着名字比过去，连墨汁溅出来的小点也瞧了个仔细。",
+        "临走，@把自家那张揣好，又朝桌上瞥了一眼。少了几串钱腾出来的地方，刚好够放这一页薄纸。"
+      ]
+    ],
+    sell: [
+      [
+        "交割",
+        "“有件事，契里写不下。”",
+        "@想把经营的窍门都给新东家讲一遍。好容易等到文书摊开，记起来的倒是从前一桩桩赔钱的事。",
+        "“有个卖茶的大爷，来了别跟他收钱。”@都走出几步了，又折回来，“开张那天，他是头一个来的。”"
+      ],
+      [
+        "旧名新字",
+        "“往后要找东家，可得改口了。”",
+        "写契的蘸了两回墨。@坐着没催，只拿帕子擦掉纸边上一小块灰，擦了又擦。",
+        "隔壁有人喊了一声“东家”。@先应了声哎，才想起来，隔壁大概叫的是自家东家。"
+      ]
+    ],
+    produce: {
+      shop: [[
+        "荷叶香",
+        "“翻面，快翻面！”",
+        "锅里腾起一股甜香。@抄起竹片往底下试探，外边一圈焦黄，正是最馋人的时候。",
+        "末了一张荷叶有个小洞。@拿叶柄撕了根细丝，把洞缝上。香气还是从针眼里一阵阵跑出来。"
+      ]],
+      land: [[
+        "两季谷",
+        "“这个口袋留着，别跟那一堆混。”",
+        "@把包谷种的布袋卷了两卷，塞进怀里。田埂两头，一头等着下种，一头等着收。",
+        "等到挑担子回来，布袋里还藏着一粒谷。@走回田头，按了个小坑，单单把它埋了。"
+      ]],
+      boat: [[
+        "舱里的脚步",
+        "“哪位搭了便船？出来让我瞧瞧。”",
+        "舱里窸窸窣窣。@伏在舱口听了半天，才看清一只小螃蟹正沿着缆绳往上爬。",
+        "船停稳了，螃蟹还伏在绳结上。@取了片叶子送它上岸。“这位客官下回记得先问个价。”"
+      ]]
+    },
+    hire: [
+      [
+        "工钱的响声",
+        "“先把你的那份搁这儿。”",
+        "做东家的@单拨出一小堆钱，拿只茶盅倒扣着。每回伸手够茶，底下就响一阵。",
+        "临收工，茶盅总算翻了过来。@倒了两盅凉茶，把满的那盅往对面推了推。"
+      ],
+      [
+        "收工的时辰",
+        "“影子挪到门口，就该歇了。”",
+        "@在地上画了一道白线。找人搭手，最怕说不清几时算做完一天的活。",
+        "那道白线到傍晚叫鞋底蹭没了。@把粉笔往耳朵上一夹，笑道，“明儿得画墙上。”"
+      ]
+    ],
+    job: [
+      [
+        "缝紧的口袋",
+        "“缺个做活的么？这双手可不怕磨。”",
+        "说这话的时候，@还在拿牙咬断一截线头。出门找活以前，衣裳上那个破口袋总得先补起来。",
+        "往回走了半里，@把口袋拍了又拍。针脚密得很，一文也没漏，倒是把指头扎了个小眼。"
+      ],
+      [
+        "手上有数",
+        "“工钱几时能领？我得赶在收市前。”",
+        "@路过鞋摊，试了一只鞋就赶紧脱了。摊主问合不合脚，@答得响亮，“等我做完工再来试另一只。”",
+        "再走过鞋摊，@果真又坐了下去。摊主把凳子往里挪了挪，慢悠悠解开了第二只鞋的带子。"
+      ]
+    ],
+    retail: [
+      [
+        "秤杆上的星",
+        "“劳驾，把秤杆转过来给我看看。”",
+        "公仓门口的小吏把秤提得老高。@仰着头，等那一排晃来晃去的小铜星慢慢停住。",
+        "回去时，@顺手把扁担往肩上一挑。扁担轻得过了头，险些把后头的人帽子挑掉。"
+      ],
+      [
+        "过仓门",
+        "“且等等，门槛底下堵着东西。”",
+        "@蹲下身去，抠出一枚掉下的算盘珠。管仓的从门后探出头，一摸手里那架算盘，正少了一颗。",
+        "领过钱，@听见背后又拨起了算盘。噼里啪啦一阵，忽然有人叫，“这回给我按住那头！”"
+      ],
+      [
+        "一张戳记",
+        "“这一笔记谁名下？”",
+        "仓门口挨着好几条长凳。@坐上去，跟着前头送货的人，一点一点往记账的案边挪。",
+        "小吏把收货的木戳往下一按。@起身时，后头那些人呼啦一下，齐齐往前挪了一个座。"
+      ]
+    ],
+    borrow: [
+      [
+        "还钱的日子",
+        "“把日子念慢点，我再记一遍。”",
+        "@把随身的麻绳解了下来。旁人记数写在纸上，@想在绳子上多留个记号。",
+        "出门时多了串钱。@先摸摸绳结，再摸摸钱袋，仿佛这两样东西有哪样会先跑掉。"
+      ],
+      [
+        "借字难写",
+        "“那个借字，旁边是个人吧？”",
+        "小伙计说是。@拿小指在案上蘸了一点茶水，写得小心翼翼，写完正好一笔水痕干了。",
+        "钱数了两遍，日子念了三遍。等@再去瞧桌面，那个借字只剩下最末的一横。"
+      ]
+    ],
+    repay: [
+      [
+        "一个小圆孔",
+        "“这张纸，能还给我么？”",
+        "@从袖中抽出一张叠得方方正正的旧纸。钱庄的人朝窗外喊了一声，叫人递把锥子进来。",
+        "@把纸举到眼前。隔着那个小圆孔，钱庄檐下那盏灯恰好一分不多，一分不少。"
+      ]
+    ],
+    default: [
+      [
+        "划去旧名",
+        "“单子给我瞧一眼，我再瞧一眼。”",
+        "@用指甲抵住那行字。纸上列的家当，哪样值多少，闭上眼都能报出来。",
+        "账房问还要不要看第二遍。@摆了摆手，走到门口，又回头看了一眼。"
+      ]
+    ],
+    bankrupt: [
+      [
+        "柜面上那道缝",
+        "“别急，兴许滚到缝里去了。”",
+        "@伏到柜面上，朝两块木板间的细缝吹了口气。灰尘四散，露出一点黄亮的铜色。",
+        "那点亮色原来是颗铜钉。@拿袖口把它擦干净了。账房始终没有催。"
+      ],
+      [
+        "还有几张纸",
+        "“往后一个月，还用来么？”",
+        "账房把一册蓝皮簿子推到@面前。那上头密密麻麻排着许多名字，末了还空着窄窄一行。",
+        "末尾那行也有了名字。@起身给后来的人让座，才发觉掌心里全是汗。"
+      ],
+      [
+        "摘下钱绳",
+        "“绳子还我吧，这东西没人收。”",
+        "@解钱串用的那根绳子已经磨得起了毛。每捋一遍，就多粘几根短麻丝在手上。",
+        "到了街上，@把那根绳子挽成一圈，系在袖口上。往后做活，至少不必时时挽袖子了。"
+      ]
+    ]
+  };
+  function businessChapter(w, main, day) {
+    const d = main.deal;
+    const [actor] = cast(w, main);
+    const kind = d.type === "produce" && w.market?.assets.find((a) => a.id === d.asset)?.kind;
+    const options2 = kind ? trades.produce[kind] : trades[d.type];
+    if (!Array.isArray(options2) || !actor) return retell(w, main, actor);
+    const [title, quote, setup, ending] = pick2(options2, w.seed + "/" + main.id);
+    const voice = (s) => s.replaceAll("@", actor.name);
+    const paragraphs = [quote, voice(setup)];
+    const events = [main];
+    if (["repay", "default", "bankrupt"].includes(d.type)) {
+      const loan = w.events.find((e) => e.deal?.type === "borrow" && e.day >= day - 15 && e.day < main.day && e.deal.due === d.due && e.deal.borrower === d.borrower && e.deal.lender === d.lender);
+      if (loan) {
+        paragraphs.push("当初借钱那一幕，" + actor.name + "还记得分明。" + loan.text);
+        events.push(loan);
+      }
+    }
+    paragraphs.push(main.text, voice(ending));
+    return { title, paragraphs, events };
+  }
   function retell(world, main, person2) {
     const key = `${world.seed}/${main.id}/${person2?.id ?? ""}`;
     const actor = main.player || ["part", "letter", "gift", "return"].includes(main.tag) ? cast(world, main)[0] : person2;
-    const name = actor?.name ?? "跑腿的小伙计";
+    const name2 = actor?.name ?? "跑腿的小伙计";
     const [title, quote, setup, ending] = frame(world, main);
     const plain = main.kind === "行旅" || main.tag === "project";
     const place2 = plain ? "" : pick2(settings[main.place] ?? ["鹭江两岸的人，隔着水也爱说上几句闲话。"], key);
     const air = plain ? "" : pick2(skies2[main.weather] ?? [""], `air/${key}`);
-    const address = (sentence) => sentence.replaceAll("@", () => name);
+    const address = (sentence) => sentence.replaceAll("@", () => name2);
     const before = echo(world, main, actor?.id);
     const paragraphs = [quote, place2 + address(setup)];
-    if (before) paragraphs.push(flashback(world, main, before, name));
+    if (before) paragraphs.push(flashback(world, main, before, name2));
     paragraphs.push(before && !main.text.startsWith("“") ? "到了今日，" + main.text : main.text);
     paragraphs.push(air + address(ending));
-    const heading2 = main.kind === "心愿" && person2 ? `${name} · ${title}` : title;
+    const heading2 = main.kind === "心愿" && person2 ? `${name2} · ${title}` : title;
     return { title: heading2, paragraphs, events: before ? [main, before] : [main] };
   }
   function chapter(world, day = world.day, focusId = null) {
@@ -4168,9 +5282,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const daily = issue(world, day);
     let candidates = daily;
     if (person2 && daily.length) {
-      const recent = world.events.filter((e) => e.day <= day && day - e.day <= 7 && e.actors.includes(focusId));
-      const lastDay = Math.max(...recent.map((e) => e.day));
-      candidates = recent.filter((e) => e.day === lastDay);
+      const recent2 = world.events.filter((e) => e.day <= day && day - e.day <= 7 && e.actors.includes(focusId));
+      const lastDay = Math.max(...recent2.map((e) => e.day));
+      candidates = recent2.filter((e) => e.day === lastDay);
     }
     const [main] = person2 ? ranked(world, candidates) : candidates;
     if (!main || focusId && !person2) {
@@ -4183,6 +5297,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     else if (main.tag === "bell") result = bellChapter(world, main);
     else if (main.tag === "plan" && main.arc) result = undertaking(world, main, day);
     else if (main.tag === "echo" && main.origin) result = oldKindness(world, main);
+    else if (world.rules >= 4 && main.tag === "business" && main.deal) result = businessChapter(world, main, day);
     else result = retell(world, main, person2 ?? cast(world, main)[0]);
     if (main.day !== day) result.title = `旧事 · ${result.title}`;
     return result;
@@ -4215,10 +5330,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     return `<span class="face" aria-hidden="true" style="background-position:${i % 4 * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%"></span>`;
   }
-  var btn = (cmd, label, cls = "", attrs = "") => `<button type="button" class="${cls}" data-do="${cmd}" ${attrs}>${label}</button>`;
-  var tool = (cmd, name, title, cls = "") => btn(cmd, icon(name), "tool " + cls, `title="${title}" aria-label="${title}"`);
-  var section = (name, extra = "") => `<h3>${name}${extra}</h3>`;
-  var link = (cmd, text) => btn(cmd, text, "link");
+  var btn = (cmd, label2, cls = "", attrs = "") => `<button type="button" class="${cls}" data-do="${cmd}" ${attrs}>${label2}</button>`;
+  var tool = (cmd, name2, title, cls = "") => btn(cmd, icon(name2), "tool " + cls, `title="${title}" aria-label="${title}"`);
+  var section = (name2, extra = "") => `<h3>${name2}${extra}</h3>`;
+  var link2 = (cmd, text2) => btn(cmd, text2, "link");
   var empty = (message) => `<p class="empty">${message}</p>`;
   var meter = (n, style = "") => `<meter class="${style}" min="0" max="100" value="${n}">${n}</meter>`;
   var badge = (a, b) => `<span class="metric"><small>${a}</small><b>${b}</b></span>`;
@@ -4230,17 +5345,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
   var heading = (e) => `<em class="kind ${mood(e.kind)}">${e.kind}</em>${e.player ? '<em class="kind rust">亲历</em>' : ""}`;
   var finalNotice = () => "<p>百年卷终。仍可翻阅旧闻、导出存档，或重返旧日继续游历。</p>" + btn("save", "存档与新世界", "primary");
   function nav() {
-    const tabs = [
-      ["map", "山河图"],
-      ["people", "众生录"],
+    const tabs2 = [
+      ["map", '山河<span class="tiny-tab">图</span>'],
+      ["people", '众生<span class="tiny-tab">录</span>'],
       ["fate", "命书"],
-      ["faction", "势力志"],
+      ["faction", '势力<span class="tiny-tab">志</span>'],
       ["news", '<span class="long-tab">万妖山</span>日报'],
       ["book", '话本<span class="long-tab">阁</span>'],
-      ["fork", '<span class="long-tab">平行</span>推演']
+      ["fork", '<span class="long-tab">平行</span>推演'],
+      ["lab", "实验室"]
     ];
     return `<div class="brand"><span>万妖山</span><i>鹭江</i></div>
-  <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + "<span>" + name + "</span>", id === "map" ? "on" : "", id === "fork" ? 'aria-label="平行推演"' : ""))}</nav>
+  <nav>${join(tabs2, ([id, name2]) => btn(id, icon(id) + "<span>" + name2 + "</span>", id === "map" ? "on" : "", id === "fork" ? 'aria-label="平行推演"' : id === "lab" ? 'aria-label="世界实验室"' : ""))}</nav>
   <div class="tools">${tool("save", "save", "存档与新世界")}${tool("help", "help", "游玩指南")}${document.fullscreenEnabled ? tool("full", "expand", "切换全屏") : ""}</div>`;
   }
   function drawMap(game2) {
@@ -4252,12 +5368,12 @@ nav{gap:clamp(12px,1.75vw,38px)}
     $("#map").dataset.weather = w.weather;
     $("#pins").innerHTML = join(w.places, (loc) => {
       const [x2, y2] = marks[loc.id];
-      const count2 = w.people.filter((o) => o.place === loc.id).length;
+      const count3 = w.people.filter((o) => o.place === loc.id).length;
       return btn(
         "place:" + loc.id,
-        `<span>${loc.name}<small>${count2}</small></span><i></i>`,
+        `<span>${loc.name}<small>${count3}</small></span><i></i>`,
         "mark " + (loc.id === p.place ? "here" : ""),
-        `style="left:${x2}%;top:${y2}%" aria-label="${loc.name}，${count2} 位居民"`
+        `style="left:${x2}%;top:${y2}%" aria-label="${loc.name}，${count3} 位居民"`
       );
     });
     $("#hud").innerHTML = `<div class="calendar">
@@ -4284,7 +5400,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const { w, stars } = game2;
     const events = sorted(w.events.filter((e) => filter2 === "day" ? e.day === w.day : filter2 === "stars" ? e.actors.some((id) => stars.includes(id)) || stars.includes(e.recipient) : e.player));
     $("#feed").innerHTML = `<div class="feed-title"><h2>${icon("quill")}江湖见闻</h2>${btn("news", "读日报" + icon("right"), "link")}</div>
-  <div class="tabs">${join([["day", "今日"], ["stars", "关注"], ["mine", "亲历"]], ([id, name]) => btn("filter:" + id, name + (filter2 === id ? " " + events.length : ""), filter2 === id ? "on" : "", 'aria-pressed="' + (filter2 === id) + '"'))}</div>
+  <div class="tabs">${join([["day", "今日"], ["stars", "关注"], ["mine", "亲历"]], ([id, name2]) => btn("filter:" + id, name2 + (filter2 === id ? " " + events.length : ""), filter2 === id ? "on" : "", 'aria-pressed="' + (filter2 === id) + '"'))}</div>
   <div class="scroll stream">${filter2 === "day" ? "" : '<small class="range">近 45 日</small>'}
     ${timeline(w, events, filter2 === "day") || (filter2 === "stars" ? empty("还没收到关注的人的消息。") + btn("people", "去众生录看看", "soft") : w.day >= LIMIT ? empty("近 45 日没有亲历，可翻阅年鉴查找往事。") + btn("year", "翻阅年鉴", "soft") : empty("扮演一位居民，亲手做个决定，这里就会记下你的故事。") + btn("play:pei", "扮演裴野", "soft"))}</div>`;
   }
@@ -4301,7 +5417,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ${btn("speed", speed2 + "×", "speed", 'title="切换推演速度" aria-label="切换推演速度"')}
     ${btn("step", "下一日" + icon("next"), "primary")}</div>`;
   }
-  function roster(w, list) {
+  function roster2(w, list) {
     return join(list, (p) => btn("person:" + p.id, `${face(p)}<span><b>${p.name}</b><small>${whereabouts(w, p)}</small></span>
     <em class="kind ${p.kind === "妖" ? "rust" : "jade"}">${p.kind}</em>`, "member")) || empty("没有找到相符的人物。");
   }
@@ -4325,23 +5441,25 @@ nav{gap:clamp(12px,1.75vw,38px)}
     return `<div class="profile">${face(p)}<div><h2>${p.name}
     ${btn("star:" + p.id, icon("star") + (starred ? "已关注" : "关注"), "star " + (starred ? "lit" : ""), 'aria-pressed="' + starred + '"')}</h2>
     <p>${p.age} 岁 · ${p.kind === "人" ? "人" : p.species + "妖"} · ${p.role} · ${p.trait}</p>
-    <div class="row">${link("place:" + p.place, icon("pin") + region(w, p.place))}${link("faction:" + p.faction, get(w.factions, p.faction).name)}<small>${p.coins} 文</small></div></div></div>
+    <div class="row">${link2("place:" + p.place, icon("pin") + region(w, p.place))}${link2("faction:" + p.faction, get(w.factions, p.faction).name)}<small>${p.coins} 文</small></div></div></div>
     <p>${p.bio}</p>
     <div class="row actions">${w.day >= LIMIT ? "" : btn((role === p.id ? "act:" : "play:") + p.id, role === p.id ? "今日行动" : "扮演" + p.name, "primary")}
-    ${w.rules === 3 ? btn("fate:" + p.id, icon("fate") + "翻命书", "soft") : ""}
-    ${btn("book:" + w.day + ":" + p.id, "读人物话本", "soft")}${role === p.id ? link("leave", "回到旁观") : ""}</div>
-    ${w.rules === 3 ? `<div class="life-lead">${link("fate:" + p.id, (p.plan.stage === 3 ? "最近一桩事" : "眼下打算") + " · " + p.plan.label + icon("right"))}
-    ${link("fork:" + p.id, icon("fork") + "平行推演")}</div>` : link("fork:" + p.id, "平行推演")}
+    ${w.rules >= 3 ? btn("fate:" + p.id, icon("fate") + "翻命书", "soft") : ""}
+    ${btn("book:" + w.day + ":" + p.id, "读人物话本", "soft")}${role === p.id ? link2("leave", "回到旁观") : ""}</div>
+    ${w.rules >= 4 ? `<div class="life-lead">${link2("lab:" + p.id + ":network", icon("lab") + "心境与人脉")}${link2("lab:" + p.id + ":estate", p.social + " · 查家业" + icon("right"))}</div>` : ""}
+    ${w.rules >= 3 ? `<div class="life-lead">${link2("fate:" + p.id, (p.plan.stage === 3 ? "最近一桩事" : "眼下打算") + " · " + p.plan.label + icon("right"))}
+    ${link2("fork:" + p.id, icon("fork") + "平行推演")}</div>` : link2("fork:" + p.id, "平行推演")}
     <div class="wish">${section("心愿", `<small>${p.wishes ? "已获资助 " + p.wishes + " 回 · " : ""}进度 ${Math.min(100, p.progress)}%</small>`)}
     ${p.goal}${meter(p.progress)}
     ${w.rules >= 2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn ?? 0} 文买粮。
       ${w.day > 1 ? "当日存入 " + p.lastInvestment + " 文，生活开支 " + p.outlay + " 文，饭钱另计。" : ""}</small>` : ""}
+    ${p.relief ? `<small class="ledger">第 ${p.relief.day} 日在${region(w, p.relief.place)}领到一份应急粮，自付 ${p.relief.self} 文，各家合补 ${p.relief.aid} 文。</small>` : ""}
     <details><summary>藏在心里的事</summary>${p.secret}。</details></div>
     ${section("交情", "<small>从疏远到亲近，范围为 −100 到 100</small>")}
     <div class="ties">${join(bonds, ([id, n]) => {
       const other = get(w.people, id);
-      const tie = [id === p.ally ? "盟友" : "", id === p.partner ? "结缘" : ""].filter(Boolean).join(" · ");
-      return btn("person:" + id, face(other) + `<span>${other.name}<small>${tie || other.role}</small></span><b class="${n < 0 ? "red" : ""}">${n > 0 ? "+" : ""}${n}</b>`, "member");
+      const tie2 = [id === p.ally ? "盟友" : "", id === p.partner ? "结缘" : ""].filter(Boolean).join(" · ");
+      return btn("person:" + id, face(other) + `<span>${other.name}<small>${tie2 || other.role}</small></span><b class="${n < 0 ? "red" : ""}">${n > 0 ? "+" : ""}${n}</b>`, "member");
     }) || empty("初到此地，还没有结识故人。")}</div>
     ${section("旧事", "<small>最近十二段记忆</small>")}
     ${timeline(w, [...p.memories].reverse()) || empty("今日无事，正好偷个闲。")}`;
@@ -4353,9 +5471,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     return `<div class="vista" style="background-position:${x2}% ${y2}%"><strong>${loc.name}</strong></div>
     <p>${loc.desc}</p>
     <div class="metrics">${badge("存粮", loc.food + " 份")}${badge("粮价", loc.price + " 文")}${badge("繁荣", loc.prosperity)}${badge("堤防", loc.levee)}</div>
-    <div class="row roads"><small>相邻</small>${join(loc.roads, (id) => link("place:" + id, region(w, id)))}</div>
+    <div class="row roads"><small>相邻</small>${join(loc.roads, (id) => link2("place:" + id, region(w, id)))}</div>
     ${move ? btn("choice:" + move.id, get(w.people, role).name + " · " + move.label + "（一日）", "primary") : ""}
-    ${section("此地众生", "<small>" + group.length + " 位</small>")}<div class="roster">${roster(w, group)}</div>
+    ${section("此地众生", "<small>" + group.length + " 位</small>")}<div class="roster">${roster2(w, group)}</div>
     ${section("近闻")}${timeline(w, sorted(w.events.filter((e) => e.place === loc.id)).slice(0, 4))}`;
   }
   function factionView({ w }, id) {
@@ -4371,28 +5489,29 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const list = w.people.filter((p) => p.faction === id);
     return `<p>${f.desc}</p><div class="metrics">${badge("声势", f.power)}${badge("公账", f.coins + " 文")}${badge("成员", list.length + " 位")}</div>
     ${w.rules >= 2 ? '<small class="ledger">迄今替其他势力赈济 ' + (f.relief ?? 0) + " 次。</small>" : ""}
-    ${section("同道")}<div class="roster">${roster(w, list)}</div>
+    ${section("同道")}<div class="roster">${roster2(w, list)}</div>
     ${section("成员近闻")}${timeline(w, sorted(w.events.filter((e) => e.actors.some((a) => list.some((p) => p.id === a)))).slice(0, 5))}`;
   }
-  function eventView(w, e, receipt) {
+  function eventView(w, e, receipt2) {
     let result = "";
-    if (receipt) {
-      const { actor, delta, action } = receipt;
+    if (receipt2) {
+      const { actor, delta, action } = receipt2;
       const repeat = action === "work" || action === "repair";
-      const label = action === "work" ? "再做一趟" : "再修一次堤";
+      const label2 = action === "work" ? "再做一趟" : "再修一次堤";
       result = `<div class="receipt"><strong>${actor.name} · 当日收支 ${delta > 0 ? "+" : ""}${delta} 文</strong>
       <small>现有 ${actor.coins} 文 · ${region(w, actor.place)}</small>
       ${actor.lastInvestment ? "<small>当日存入心愿积蓄 " + actor.lastInvestment + " 文。</small>" : ""}
       ${w.day >= LIMIT ? finalNotice() : `<div class="row">
-        ${repeat ? btn("choice:" + action, label + "（一日）", "primary") : ""}
+        ${repeat ? btn("choice:" + action, label2 + "（一日）", "primary") : ""}
         ${btn("act:" + actor.id, repeat ? "换个行动" : "继续行动", repeat ? "soft" : "primary")}</div>`}</div>`;
     }
-    return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link("place:" + e.place, region(w, e.place))}</div>
+    return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link2("place:" + e.place, region(w, e.place))}</div>
     <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>${result}
-    ${e.arc ? `<div class="life-lead">${link("fate:" + e.actors[0] + ":plans~0", icon("fate") + e.arc.label + " · " + ["", "起意", "转折", "收尾"][e.arc.stage])}
-      <small>${e.arc.reason}</small></div>` : ""}
-    ${e.origin ? `<div class="life-lead">${link("news:" + e.origin.day, "翻到第 " + e.origin.day + " 日 · " + (e.origin.tag === "gift" ? "那笔接济" : "当年的旧约"))}
-      ${link("fate:" + e.actors[0] + ":memory~0", "查看命书")}</div>` : ""}
+    ${e.deal ? `<div class="life-lead">${link2("lab:" + e.actors[0] + ":estate", icon("lab") + "查今日家业与欠款")}${link2("fork:" + e.actors[0], "平行推演")}</div>` : ""}
+    ${e.arc ? `<div class="life-lead">${link2("fate:" + e.actors[0] + ":plans~0", icon("fate") + e.arc.label + " · " + ["", "起意", "转折", "收尾"][e.arc.stage])}
+      <small>${e.arc.reason}</small>${e.arc.influence?.day ? link2("news:" + e.arc.influence.day, "缘起 · 第 " + e.arc.influence.day + " 日") : ""}</div>` : ""}
+    ${e.origin ? `<div class="life-lead">${link2("news:" + e.origin.day, "翻到第 " + e.origin.day + " 日 · " + (e.origin.tag === "gift" ? "那笔接济" : "当年的旧约"))}
+      ${link2("fate:" + e.actors[0] + ":memory~0", "查看命书")}</div>` : ""}
     <div class="row">${join(e.actors, (id) => personLink(get(w.people, id)))}</div>
     <div class="row actions">${btn("news:" + e.day, "翻阅当日日报", "soft")}${btn("book:" + e.day + ":" + (e.actors[0] || ""), "读当日话本", "soft")}</div>`;
   }
@@ -4401,9 +5520,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   function actionView(w, p) {
     const list = choices(w, p.id);
-    return `<div class="row">${personLink(p)}<small>${region(w, p.place)} · ${p.coins} 文</small>${link("leave", "退出扮演")}</div>
+    const business2 = list.filter((a) => a.id.startsWith("biz-"));
+    return `<div class="row">${personLink(p)}<small>${region(w, p.place)} · ${p.coins} 文</small>${link2("leave", "退出扮演")}</div>
     <p>${p.goal}。<br><small>选择一次行动，众生随你度过一日。直接推演会让人物自行决定。</small></p>
-    ${options(list.filter((a) => !a.id.startsWith("move-")), "choice")}
+    ${options(list.filter((a) => !a.id.startsWith("move-") && !a.id.startsWith("biz-")), "choice")}
+    ${w.market ? section("经营与借贷", link2("lab:" + p.id + ":estate", p.social + " · 查家业")) + (business2.length ? options(business2, "choice") : empty("此地暂无合适的买卖。换个地方或过几日再试。")) : ""}
     ${section("动身远行")}${options(list.filter((a) => a.id.startsWith("move-")), "choice")}`;
   }
   function bellView(w, bells2) {
@@ -4442,7 +5563,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     <label>第 <input type="number" id="page-day" aria-label="查阅日期" value="${day}" min="1" max="${lastDay}"> 日</label>
     ${btn(mode + ":" + (day + 1) + ":" + focus, icon("right"), "tool", 'aria-label="后一日" ' + (next ? "" : "disabled"))}
     ${btn("jump", "翻至", "soft")}
-    ${link(switchTo + ":" + day, mode === "news" ? "读当日话本" : "对照日报")}</div>`;
+    ${link2(switchTo + ":" + day, mode === "news" ? "读当日话本" : "对照日报")}</div>`;
     if (mode === "news") {
       const paper = edition(w, day);
       return controls + `<div class="paper"><div>${printDate(day)}　鹭江两岸</div>
@@ -4471,10 +5592,10 @@ nav{gap:clamp(12px,1.75vw,38px)}
 
   // src/fork.js
   var watch = { id: "watch", label: "旁观一日", detail: "不替他人做决定，让所有人照常生活。" };
-  var find2 = (items, id) => items.find((item) => item.id === id);
+  var find3 = (items, id) => items.find((item) => item.id === id);
   var actions = (w, id) => [watch, ...choices(w, id)];
   var periods = (day) => [...new Set([30, 90, 360].map((n) => Math.min(n, LIMIT - day)))];
-  function copySession({ checkpoints, recent, ...data }) {
+  function copySession({ checkpoints, recent: recent2, ...data }) {
     return { ...structuredClone(data), checkpoints: new Map(checkpoints) };
   }
   function forkBase(game2, day = game2.w.day) {
@@ -4485,14 +5606,20 @@ nav{gap:clamp(12px,1.75vw,38px)}
     return prior;
   }
   function snapshot(w, personId, origin) {
-    const p = find2(w.people, personId);
-    const loc = find2(w.places, origin);
+    const p = find3(w.people, personId);
+    const loc = find3(w.places, origin);
     return {
       day: w.day,
       name: p.name,
       place: p.place,
       coins: p.coins,
       invested: p.invested ?? 0,
+      ...w.market ? {
+        net: bookValue(w, p),
+        class: p.social,
+        assets: w.market.assets.filter((a) => a.owner === p.id).length,
+        debt: w.market.loans.filter((l) => l.borrower === p.id).reduce((n, l) => n + l.amount, 0)
+      } : {},
       wishes: p.wishes,
       progress: p.progress,
       plan: p.plan?.label ?? "",
@@ -4506,7 +5633,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       prosperity: loc.prosperity,
       levee: loc.levee,
       localFood: loc.food,
-      power: find2(w.factions, p.faction).power
+      power: find3(w.factions, p.faction).power
     };
   }
   function simulate(game2, personId, action, days, origin) {
@@ -4550,8 +5677,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
       chain.push({ via, event });
       const people = event.actors.filter((id) => id !== via).concat(via);
       const next = events.filter((e) => e.day > event.day && people.some((id) => e.actors.includes(id)) && !chain.some((item) => e.title === item.event.title));
-      const link2 = next.find((e) => e.arc?.previous === event.id || e.origin?.id === event.id);
-      event = link2 || next.find((e) => e.actors.includes(people[0]) && ["plan", "echo", "return", "pact", "part"].includes(e.tag)) || next.find((e) => e.actors.includes(people[0])) || next[0];
+      const link4 = next.find((e) => e.arc?.previous === event.id || e.origin?.id === event.id);
+      event = link4 || next.find((e) => e.actors.includes(people[0]) && ["plan", "echo", "return", "pact", "part"].includes(e.tag)) || next.find((e) => e.actors.includes(people[0])) || next[0];
       if (event) via = people.find((id) => event.actors.includes(id));
     }
     return chain;
@@ -4565,15 +5692,15 @@ nav{gap:clamp(12px,1.75vw,38px)}
   } = {}) {
     if (!Number.isInteger(days) || days < 1 || days > 360 || day >= LIMIT) throw new RangeError("推演须在终卷前开始，时长为 1 至 360 日。");
     const start2 = forkBase(game2, day);
-    const p = find2(start2.w.people, personId);
+    const p = find3(start2.w.people, personId);
     if (!p) throw new RangeError("找不到这位居民。");
     const options2 = actions(start2.w, personId);
-    if (left === right || !find2(options2, left) || !find2(options2, right)) throw new RangeError("请选两种当时可做的不同决定。");
+    if (left === right || !find3(options2, left) || !find3(options2, right)) throw new RangeError("请选两种当时可做的不同决定。");
     const span = Math.min(days, LIMIT - day);
-    const base = snapshot(start2.w, personId, p.place);
+    const base2 = snapshot(start2.w, personId, p.place);
     const copy = copySession(start2);
-    const a = simulate(start2, personId, find2(options2, left), span, base.place);
-    const b = simulate(copy, personId, find2(options2, right), span, base.place);
+    const a = simulate(start2, personId, find3(options2, left), span, base2.place);
+    const b = simulate(copy, personId, find3(options2, right), span, base2.place);
     const pair = splitEvents(a.events, b.events);
     a.only = pair.only;
     b.only = splitEvents(b.events, a.events).only;
@@ -4584,18 +5711,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
       end: day + span,
       days: span,
       personId,
-      base,
+      base: base2,
       left: a,
       right: b,
       common: { events: pair.common, sameRiver }
     };
   }
-  var escape = (text) => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  var button = (cmd, label, primary = false, disabled = false) => `<button type="button" class="${primary ? "primary" : "soft"}" data-do="forkdo:${cmd}" ${disabled ? "disabled" : ""}>${label}</button>`;
-  var field = (id, label, entries2, selected) => `<label>${label}<select id="fork-${id}">${entries2.map(([v, name]) => `<option value="${escape(v)}" ${v === selected ? "selected" : ""}>${escape(name)}</option>`).join("")}</select></label>`;
+  var escape = (text2) => String(text2).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  var button = (cmd, label2, primary = false, disabled = false) => `<button type="button" class="${primary ? "primary" : "soft"}" data-do="forkdo:${cmd}" ${disabled ? "disabled" : ""}>${label2}</button>`;
+  var field = (id, label2, entries2, selected) => `<label>${label2}<select id="fork-${id}">${entries2.map(([v, name2]) => `<option value="${escape(v)}" ${v === selected ? "selected" : ""}>${escape(name2)}</option>`).join("")}</select></label>`;
   function initial(game2, page2) {
     const day = game2.w.day === LIMIT ? LIMIT - 30 : game2.w.day;
-    const personId = find2(game2.w.people, page2.arg)?.id || game2.role || "pei";
+    const personId = find3(game2.w.people, page2.arg)?.id || game2.role || "pei";
     return { day, personId, left: "work", right: "watch", days: periods(day)[0] };
   }
   function worldAt(game2, state) {
@@ -4606,24 +5733,24 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function form(game2, state) {
     const { day, personId, left, right, days } = state;
     const w = worldAt(game2, state);
-    const p = find2(w.people, personId);
+    const p = find3(w.people, personId);
     const menu2 = actions(w, personId);
     const dates = [];
     for (let d = Math.min(game2.w.day, LIMIT - 1); d >= Math.max(1, game2.w.day - 90); d--) {
       const ago2 = game2.w.day - d;
       dates.push([d, "第 " + d + " 日 · " + (ago2 ? ago2 + " 日前" : "今日")]);
     }
-    const side = (id, title, value) => `<div>
-    ${field(id, title, menu2.map((a) => [a.id, a.label]), value)}
-    <p>${escape(find2(menu2, value).detail)}</p></div>`;
-    const roster2 = w.people.map((person2) => [person2.id, person2.name + " · " + person2.role]);
+    const side = (id, title, value2) => `<div>
+    ${field(id, title, menu2.map((a) => [a.id, a.label]), value2)}
+    <p>${escape(find3(menu2, value2).detail)}</p></div>`;
+    const roster3 = w.people.map((person2) => [person2.id, person2.name + " · " + person2.role]);
     return `<p class="fork-intro">从同一天出发，看看一个决定会把日子带向哪儿。</p>
     <div class="fork-inputs">
       ${field("day", "从哪一天出发", dates, day)}
-      ${field("person", "看谁的际遇", roster2, personId)}
+      ${field("person", "看谁的际遇", roster3, personId)}
       ${field("days", "往后推演", periods(day).map((n) => [n, n + " 日"]), days)}
     </div>
-    <p class="fork-context">${escape(p.name)}在${escape(find2(w.places, p.place).name)}，手头有 ${p.coins} 文。眼下想${escape(p.plan?.outcome === "open" ? p.plan.label : p.goal)}。</p>
+    <p class="fork-context">${escape(p.name)}在${escape(find3(w.places, p.place).name)}，手头有 ${p.coins} 文。眼下想${escape(p.plan?.outcome === "open" ? p.plan.label : p.goal)}。</p>
     <div class="fork-columns">${side("left", "甲卷 · 明日的决定", left)}${side("right", "乙卷 · 明日的决定", right)}</div>
     <div class="fork-run">${button("run", "推演至第 " + (day + days) + " 日", true, left === right)}
       <small role="status">${left === right ? "两卷的决定相同，请换一项。" : "只在头一天做决定，此后各自旁观。试演期间，原卷停在第 " + game2.w.day + " 日。"}</small>
@@ -4631,33 +5758,34 @@ nav{gap:clamp(12px,1.75vw,38px)}
   }
   var change2 = (n) => (n > 0 ? "+" : "") + n;
   function table(result) {
-    const { base, left, right, personId } = result;
+    const { base: base2, left, right, personId } = result;
     const w = left.game.w;
-    const origin = find2(w.places, base.place).name;
-    const name = (id) => escape(find2(w.people, id)?.name || "无");
-    const head = (label, branch) => `<th scope="col">${label}卷<small>${escape(branch.action.label)}</small></th>`;
-    function row(label, start2, a, b, delta = false) {
-      const cell = (value) => `<td>${escape(value)}${delta && value !== start2 ? "<small>" + change2(value - start2) + "</small>" : ""}</td>`;
-      return `<tr><th scope="row">${escape(label)}<small>原为 ${escape(start2)}</small></th>${cell(a)}${cell(b)}</tr>`;
+    const origin = find3(w.places, base2.place).name;
+    const name2 = (id) => escape(find3(w.people, id)?.name || "无");
+    const head = (label2, branch) => `<th scope="col">${label2}卷<small>${escape(branch.action.label)}</small></th>`;
+    function row(label2, start2, a, b, delta = false) {
+      const cell = (value2) => `<td>${escape(value2)}${delta && value2 !== start2 ? "<small>" + change2(value2 - start2) + "</small>" : ""}</td>`;
+      return `<tr><th scope="row">${escape(label2)}<small>原为 ${escape(start2)}</small></th>${cell(a)}${cell(b)}</tr>`;
     }
-    const line = (label, key, delta = false) => row(label, base[key], left.final[key], right.final[key], delta);
-    const place2 = (data) => find2(w.places, data.place).name;
+    const line = (label2, key, delta = false) => row(label2, base2[key], left.final[key], right.final[key], delta);
+    const place2 = (data) => find3(w.places, data.place).name;
     const relations = w.people.filter((p) => p.id !== personId).map((p) => {
-      const values = [base, left.final, right.final].map((s) => s.relations[p.id] ?? 0);
+      const values = [base2, left.final, right.final].map((s) => s.relations[p.id] ?? 0);
       return { name: p.name, values, gap: Math.abs(values[1] - values[2]) };
     }).sort((a, b) => b.gap - a.gap);
-    const tie = relations[0];
+    const tie2 = relations[0];
     const plan = (s) => s.plan ? s.plan + ({ done: "（办成）", lost: "（未成）", open: "（筹办中）" }[s.outcome] || "") : "未定";
     return `<table><thead><tr><th scope="col">第 ${result.end} 日</th>${head("甲", left)}${head("乙", right)}</tr></thead>
-    <tbody>${row("首日现钱 · 文", base.coins, left.first.coins, right.first.coins, true)}
+    <tbody>${row("首日现钱 · 文", base2.coins, left.first.coins, right.first.coins, true)}
     ${line("期末现钱 · 文", "coins", true)}
+    ${w.market ? line("净家底 · 文", "net", true) + line("名下产业 · 处", "assets", true) + line("待还本息 · 文", "debt", true) + line("身份", "class") : ""}
     ${w.rules >= 2 ? line("心愿积蓄 · 文", "invested", true) : ""}
-    ${row("所在之处", place2(base), place2(left.final), place2(right.final))}
+    ${row("所在之处", place2(base2), place2(left.final), place2(right.final))}
     ${line("心愿获资助 · 回", "wishes", true)}
-    ${base.plan || left.final.plan || right.final.plan ? row("手头的事", plan(base), plan(left.final), plan(right.final)) : ""}
-    ${tie.gap ? row("与" + tie.name + "的交情", ...tie.values, true) : ""}
-    ${base.ally || left.final.ally || right.final.ally ? row("合伙人", name(base.ally), name(left.final.ally), name(right.final.ally)) : ""}
-    ${base.partner || left.final.partner || right.final.partner ? row("伴侣", name(base.partner), name(left.final.partner), name(right.final.partner)) : ""}
+    ${base2.plan || left.final.plan || right.final.plan ? row("手头的事", plan(base2), plan(left.final), plan(right.final)) : ""}
+    ${tie2.gap ? row("与" + tie2.name + "的交情", ...tie2.values, true) : ""}
+    ${base2.ally || left.final.ally || right.final.ally ? row("合伙人", name2(base2.ally), name2(left.final.ally), name2(right.final.ally)) : ""}
+    ${base2.partner || left.final.partner || right.final.partner ? row("伴侣", name2(base2.partner), name2(left.final.partner), name2(right.final.partner)) : ""}
     ${line(origin + "存粮 · 份", "localFood", true)}
     ${line(origin + "繁荣", "prosperity", true)}
     ${line("七地存粮 · 份", "food", true)}
@@ -4665,16 +5793,16 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ${line("结缘伴侣 · 对", "pairs", true)}
     </tbody></table>`;
   }
-  function thread(branch, label) {
+  function thread(branch, label2) {
     const { game: { w }, chain, only } = branch;
     const chosen = new Set(chain.map((item) => item.event));
     const extra = only.filter((e) => !chosen.has(e)).sort((a, b) => b.weight - a.weight)[0];
     const fact = (e, caption) => `<details>
     <summary><small>第 ${e.day} 日 · ${escape(caption)}</small>${escape(e.title)}</summary>
     <p>${escape(e.text)}</p></details>`;
-    return `<div><b>${label}卷独有 ${only.length} 则</b>
-    ${chain.map(({ event, via }) => fact(event, find2(w.people, via).name)).join("")}
-    ${extra ? fact(extra, find2(w.places, extra.place).name + "见闻") : ""}
+    return `<div><b>${label2}卷独有 ${only.length} 则</b>
+    ${chain.map(({ event, via }) => fact(event, find3(w.people, via).name)).join("")}
+    ${extra ? fact(extra, find3(w.places, extra.place).name + "见闻") : ""}
     ${only.length ? "" : "<p>本卷所记，另一卷都有。</p>"}</div>`;
   }
   function outcome(r) {
@@ -4709,24 +5837,24 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     if (state.result || arg !== "options" && arg !== "run") throw new Error("请先重选条件。");
     const read2 = (id) => document.getElementById("fork-" + id).value;
-    const active = document.activeElement.id;
+    const active2 = document.activeElement.id;
     const day = Number(read2("day"));
     const personId = read2("person");
     const days = Number(read2("days"));
-    if (day < game2.w.day - 90 || day >= LIMIT || !find2(game2.w.people, personId)) throw new Error("起点已过期，请重选。");
+    if (day < game2.w.day - 90 || day >= LIMIT || !find3(game2.w.people, personId)) throw new Error("起点已过期，请重选。");
     const spans = periods(day);
     Object.assign(state, { day, personId, days: spans.find((n) => n >= days) ?? spans.at(-1) });
     const menu2 = actions(worldAt(game2, state), personId);
-    state.left = find2(menu2, read2("left"))?.id ?? "work";
-    state.right = find2(menu2, read2("right"))?.id ?? "watch";
+    state.left = find3(menu2, read2("left"))?.id ?? "work";
+    state.right = find3(menu2, read2("right"))?.id ?? "watch";
     if (arg === "options") {
       page2.scroll = document.querySelector(".inside").scrollTop;
-      requestAnimationFrame(() => document.getElementById(active)?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => document.getElementById(active2)?.focus({ preventScroll: true }));
       return;
     }
     state.busy = true;
     const run2 = document.querySelector(".fork-run button");
-    const label = run2.textContent;
+    const label2 = run2.textContent;
     run2.textContent = "两卷推演中…";
     run2.disabled = true;
     try {
@@ -4736,7 +5864,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
       page2.scroll = 0;
     } finally {
       state.busy = false;
-      run2.textContent = label;
+      run2.textContent = label2;
       run2.disabled = false;
     }
   }
@@ -4752,7 +5880,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const { year, date } = dateOf(day);
     return year + date;
   };
-  var read = (day, label) => btn("news:" + day, label, "link");
+  var read = (day, label2) => btn("news:" + day, label2, "link");
   var place = (w, id) => w.places.find((loc) => loc.id === id)?.name ?? "鹭江";
   var stateOf = (arc) => arc.outcome === "done" ? "办成" : arc.outcome === "lost" ? "未成" : stageLabel[arc.stage] ?? "筹办中";
   function entries(log, id) {
@@ -4812,9 +5940,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const render = (k) => {
       const other = people.get(k.from);
       if (!other) return "";
-      const name = btn(diary(k.from), other.name, "link");
+      const name2 = btn(diary(k.from), other.name, "link");
       return `<li>
-      ${k.tag === "gift" ? "受过" + name + "的接济" : name + "曾经背约"}
+      ${k.tag === "gift" ? "受过" + name2 + "的接济" : name2 + "曾经背约"}
       <div>${read(k.day, "第 " + k.day + " 日")}
         ${k.answered ? read(k.answered, "第 " + k.answered + " 日回音") : "<small>记在心里</small>"}
       </div></li>`;
@@ -4827,6 +5955,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const reader = e.actors.includes(p.id) ? p.id : e.actors[0];
     const contacts = [.../* @__PURE__ */ new Set([...e.actors, e.recipient])].filter((id) => id !== p.id && people.has(id));
     const reason = e.arc?.reason;
+    const cause = e.arc?.influence;
     const tag = e.arc ? stateOf(e.arc) : e.tag === "echo" ? "旧事回音" : e.player ? "亲历" : e.kind;
     const links = join2(contacts, (id) => btn(diary(id), people.get(id).name + "的命书", "link"));
     return `<li class="fate-node">
@@ -4836,6 +5965,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
     <p>${e.text}</p>
     <div class="fate-sources">${read(e.day, icon("news") + "当日日报")}
       ${reader ? btn("book:" + e.day + ":" + reader, icon("book") + (p.id === reader ? "当日话本" : people.get(reader).name + "话本"), "link") : ""}
+      ${cause?.day ? read(cause.day, "缘起 · 第 " + cause.day + " 日") : ""}
+      ${w.market && (cause || e.deal) ? btn("lab:" + reader + ":" + (e.deal ? "estate" : "network"), e.deal ? "查今日家业" : "查今日人脉", "link") : ""}
       ${e.origin ? read(e.origin.day, "翻回第 " + e.origin.day + " 日") : ""}${links}
     </div>
   </li>`;
@@ -4853,9 +5984,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function pagination(id, filter2, groups, index) {
     const last = Math.ceil(groups.length / pageSize) - 1;
     if (last < 1) return "";
-    const go = (target, text, cls = "link") => btn(
+    const go2 = (target, text2, cls = "link") => btn(
       diary(id, filter2 + "~" + target),
-      text,
+      text2,
       cls,
       target < 0 || target > last ? "disabled" : ""
     );
@@ -4865,16 +5996,16 @@ nav{gap:clamp(12px,1.75vw,38px)}
       if (!years.has(y2)) years.set(y2, Math.floor(i / pageSize));
     }
     return `<div class="fate-jump">
-    <div>${go(index - 1, icon("back") + "晚近")}
+    <div>${go2(index - 1, icon("back") + "晚近")}
       <small>${index + 1} / ${last + 1}</small>
-      ${go(index + 1, "更早" + icon("right"))}
+      ${go2(index + 1, "更早" + icon("right"))}
     </div>
-    ${years.size > 1 ? `<details><summary>按年份翻阅</summary><div>${join2([...years], ([year, target]) => go(target, "第" + year + "年"))}</div></details>` : ""}
+    ${years.size > 1 ? `<details><summary>按年份翻阅</summary><div>${join2([...years], ([year, target]) => go2(target, "第" + year + "年"))}</div></details>` : ""}
   </div>`;
   }
   function fateView(game2, page2) {
     const { w } = game2;
-    if (w.rules !== 3) return "<p>此卷没有命书。新开一局即可翻阅。</p>";
+    if (!(w.rules >= 3)) return "<p>此卷没有命书。新开一局即可翻阅。</p>";
     const people = new Map(w.people.map((p2) => [p2.id, p2]));
     const p = people.get(page2.arg);
     if (!p) return "<p>未找到此人，请到众生录中另选一位。</p>";
@@ -4892,9 +6023,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const index = Math.max(0, Math.min(Math.ceil(groups.length / pageSize) - 1, Math.floor(Number(requested) || 0)));
     const pager = pagination(p.id, filter2, groups, index);
     const rows = groups.slice(index * pageSize, (index + 1) * pageSize);
-    const recent = p.memories.at(-1);
-    const blank = filter2 !== "all" ? "<p>这个门类还没记下什么事。</p>" : recent ? `<p>还没有记入命书的大事。最近一次见到${p.name}，是在${place(w, recent.place)}。</p>
-      ${groupView(w, people, p, { events: [recent] })}` : `<p>${p.name}的这一页还空着。等江上过几日，再来看那桩心愿有了什么眉目。</p>`;
+    const recent2 = p.memories.at(-1);
+    const blank = filter2 !== "all" ? "<p>这个门类还没记下什么事。</p>" : recent2 ? `<p>还没有记入命书的大事。最近一次见到${p.name}，是在${place(w, recent2.place)}。</p>
+      ${groupView(w, people, p, { events: [recent2] })}` : `<p>${p.name}的这一页还空着。等江上过几日，再来看那桩心愿有了什么眉目。</p>`;
     return `<div class="fate">
     ${portrait(game2, p)}
     <div class="fate-spread">
@@ -4912,6 +6043,232 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ) : ""}
       </section>
     </div>
+  </div>`;
+  }
+
+  // src/lab.js
+  var tabs = { overview: "财富分布", network: "关系网", estate: "家业", power: "势力消长" };
+  var pigments = ["#aa6942", "#388579", "#24616b", "#9d392c", "#80608a", "#6f7534"];
+  var traits = { duty: "重义", fear: "惧失", ambition: "求进", resolve: "执念" };
+  var kinds2 = { shop: "铺子", land: "田地", boat: "船只" };
+  var fmt = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1 });
+  var num = (n) => fmt.format(n);
+  var signed = (n) => (n > 0 ? "+" : "") + num(n);
+  var find4 = (list, id) => list.find((p) => p.id === id);
+  var each = (list, fn) => list.map(fn).join("");
+  var label = (w, id) => find4(w.people, id)?.name ?? "无";
+  var go = (id, view) => "lab:" + id + ":" + view;
+  var name = (w, id) => find4(w.places, id).name;
+  var link3 = (cmd, text2) => btn(cmd, text2, "link");
+  var hint = (text2) => '<small class="lab-hint">' + text2 + "</small>";
+  var value = (key, text2) => "<div><small>" + key + "</small><strong>" + text2 + "</strong></div>";
+  var svg = (width, height, title, content, cls = "") => `<svg class="${cls}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}"><title>${title}</title>${content}</svg>`;
+  var text = (x2, y2, str, anchor = "middle") => `<text x="${x2}" y="${y2}" text-anchor="${anchor}">${str}</text>`;
+  var grid = (x1, x2, y2) => `<line x1="${x1}" x2="${x2}" y1="${y2}" y2="${y2}" class="lab-grid"/>`;
+  function distribution(w) {
+    const rows = w.people.map((p) => ({ id: p.id, name: p.name, tier: classOf(p), net: bookValue(w, p) })).sort((a, b) => a.net - b.net);
+    const n = rows.length;
+    const total = rows.reduce((sum, p) => sum + p.net, 0);
+    const median = n ? (rows[Math.floor((n - 1) / 2)].net + rows[Math.floor(n / 2)].net) / 2 : 0;
+    const top2 = rows.slice(-10).reduce((sum, p) => sum + p.net, 0);
+    return { rows, total, median, top: top2 };
+  }
+  function skyline(rows, p) {
+    const max = Math.max(1, rows.at(-1).net), min = Math.min(0, rows[0].net);
+    const y2 = (n) => 14 + 166 * (max - n) / (max - min);
+    const width = 463 / rows.length;
+    const zero = y2(0);
+    const bars = each(rows, (r, i) => {
+      const top2 = y2(r.net);
+      const x2 = 60 + i * width;
+      const line = `<rect x="${x2}" y="${Math.min(top2, zero)}" width="${width * 0.78}" height="${Math.abs(top2 - zero)}" fill="${pigments[tiers.indexOf(r.tier)]}"><title>${r.name} · ${num(r.net)} 文</title></rect>`;
+      return r.id === p.id ? line + `<circle cx="${x2 + width * 0.39}" cy="${top2}" r="5" fill="#982f22" stroke="#fff9ec" stroke-width="1.5"/>` : line;
+    });
+    const ticks = [max, 0];
+    if (zero > 94) ticks.splice(1, 0, Math.round(max / 2));
+    if (zero < 157) ticks.push(min);
+    return svg(
+      534,
+      214,
+      "按净值排序，每条代表一人，圆点标出" + p.name,
+      each([...new Set(ticks)], (n) => grid(58, 525, y2(n)) + text(53, y2(n) + 5, num(n), "end")) + bars + text(60, 207, "净值最低", "start") + text(523, 207, "净值最高", "end"),
+      "lab-chart lab-skyline"
+    );
+  }
+  function census(w) {
+    const n = w.people.length;
+    let offset = 0;
+    const classes = tiers.map((tier, i) => ({ tier, people: w.people.filter((p) => classOf(p) === tier), color: pigments[i] }));
+    const ring = each(classes, ({ people, tier, color }) => {
+      const share = 100 * people.length / n;
+      const wedge = `<circle cx="60" cy="60" r="49" pathLength="100" fill="none" stroke="${color}" stroke-width="15" stroke-dasharray="${share} ${100 - share}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"><title>${tier} ${people.length} 人</title></circle>`;
+      offset += share;
+      return share ? wedge : "";
+    });
+    return `<div class="lab-census">${svg(120, 120, "四种阶层的人数占比", ring + text(60, 62, n) + text(60, 79, "居民"), "lab-ring")}
+    <div>${each(classes, ({ people, tier, color }) => `<div><i style="--tone:${color}"></i>${tier}<b>${people.length} 人</b></div>`)}</div></div>`;
+  }
+  function major(w) {
+    const rank = (e) => e.weight + (e.player ? 4 : 0) + (["bankrupt", "default"].includes(e.deal?.type) || e.tag === "echo" ? 3 : 0);
+    const taken = /* @__PURE__ */ new Set();
+    const events = [...w.events].sort((a, b) => rank(b) - rank(a) || b.day - a.day).filter((e) => {
+      if (taken.has(e.day)) return false;
+      taken.add(e.day);
+      return true;
+    }).slice(0, 4).sort((a, b) => b.day - a.day);
+    return `<h3>近来大事<small>点开查阅当日日报</small></h3><div class="lab-news">${each(events, (e) => btn("news:" + e.day, `<small>第 ${e.day} 日 · ${name(w, e.place)}</small><b>${e.title}</b>`, "lab-story"))}</div>`;
+  }
+  function overview(w, p) {
+    const { rows, total, median, top: top2 } = distribution(w);
+    const index = rows.findIndex((r) => r.id === p.id);
+    const { stats } = w.market;
+    return `<div class="lab-numbers">
+    ${value("全体净值 · 文", num(total))}${value("中位数 · 文", num(median))}
+    ${value("前十人合计 · 文", num(top2))}${value("产业成交 · 次", num(stats.sales))}</div>
+    <div class="lab-split">
+      <section><h3>百人家底<small>单位为文</small></h3>
+        ${skyline(rows, p)}
+        <div class="lab-key"><span>●</span>${link3(go(p.id, "estate"), p.name + " · " + num(rows[index].net) + " 文")}<small>每根柱代表一人</small></div></section>
+      <section><h3>阶层分布</h3>${census(w)}
+        ${hint("阶层按在手钱、负债与产业规模划分。心愿积蓄计入净值，不参与分层。")}</section>
+    </div>
+    ${hint("净值为现钱、心愿积蓄、产业现价和应收款之和，扣除应还款。存货已计入产业现价。")}
+    ${major(w)}
+    <details><summary>按净值查阅全部居民</summary><div class="lab-roster">${each([...rows].reverse(), (r) => btn(go(r.id, "estate"), `<b>${r.name}</b><small>${r.tier} · ${num(r.net)} 文</small>`, "lab-record"))}</div></details>`;
+  }
+  function connections(w, p) {
+    const known = new Map((p.network ?? []).map((edge) => [edge.id, edge]));
+    const out = [];
+    for (const q of w.people) {
+      if (p.id === q.id) continue;
+      const labels2 = [q.id === p.partner ? "伴侣" : "", q.id === p.ally ? "合伙" : "", known.get(q.id)?.label].filter(Boolean);
+      const score = p.relations[q.id] ?? 0;
+      if (!labels2.length && !score && !q.relations[p.id]) continue;
+      out.push({ person: q, labels: labels2, score, back: q.relations[p.id] ?? 0 });
+    }
+    return out.sort((a, b) => b.labels.length - a.labels.length || Math.abs(b.score) - Math.abs(a.score));
+  }
+  var points = [[50, 14], [84, 31], [84, 69], [50, 86], [16, 69], [16, 31]];
+  function web(p, edges) {
+    const selected = edges.slice(0, points.length);
+    const wires = each(selected, ({ score }, i) => {
+      const [x2, y2] = points[i];
+      return `<line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${score < 0 ? "#a53d25" : "#35796f"}" stroke-width="${1.2 + Math.abs(score) / 45}" ${score < 0 ? 'stroke-dasharray="5 4"' : ""} vector-effect="non-scaling-stroke"/>`;
+    });
+    const links = each(selected, ({ person: q, labels: labels2, score }, i) => {
+      const [x2, y2] = points[i];
+      const subject = labels2[0] || (score < 0 ? "旧怨" : "相识");
+      return btn(
+        go(q.id, "network"),
+        face(q) + `<b>${q.name}</b><small>${subject} ${signed(score)}</small>`,
+        "lab-node" + (score < 0 ? " lab-rival" : ""),
+        `style="left:${x2}%;top:${y2}%" aria-label="查看${q.name}的关系网，${subject}，交情${signed(score)}"`
+      );
+    });
+    return `<div class="lab-web"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <ellipse cx="50" cy="50" rx="39" ry="37" fill="none" stroke="#a787535a" stroke-width=".3" stroke-dasharray="1 1"/>
+    ${wires}</svg>${links}${btn("person:" + p.id, face(p) + "<b>" + p.name + "</b>", "lab-center")}</div>`;
+  }
+  function identity(w, p) {
+    return `<div class="lab-identity">${face(p)}<div><h2>${p.name}<em>${classOf(p)}</em></h2>
+    <small>${name(w, p.place)} · ${p.role} · ${p.trait}</small></div></div>`;
+  }
+  function mind(w, p) {
+    const shifts2 = (p.turns ?? []).slice(-3).reverse();
+    const ripples = (p.ripples ?? []).slice(-3).reverse();
+    return `<section>${identity(w, p)}<div class="lab-mind">${each(Object.entries(traits), ([key, title]) => `<div>${title}<meter min="0" max="100" value="${p.mind[key]}" aria-label="${title}"></meter><b>${p.mind[key]}</b></div>`)}</div>
+    ${shifts2.length ? "<h3>性情转折</h3>" + each(shifts2, (e) => `<p>${link3("news:" + e.day, "第 " + e.day + " 日")}　${traits[e.key] || e.key} ${e.before} → ${e.after}<br>${e.reason}</p>`) : hint("四项取值为 0 至 100。还没有记下性情转折。")}
+    ${ripples.length ? "<h3>传来的口碑</h3>" + each(ripples, (e) => `<p>${link3("news:" + e.day, "第 " + e.day + " 日")}　听${link3(go(e.via, "network"), label(w, e.via))}提起${link3(go(e.target, "network"), label(w, e.target))}，搭伙意愿 ${signed(e.delta)}<br>${e.reason}</p>`) : ""}
+  </section>`;
+  }
+  function network(w, p) {
+    const edges = connections(w, p);
+    return `<div class="lab-split lab-relations"><section>
+    <h3>${p.name}的往来<small>点头像换人</small></h3>
+    ${web(p, edges)}${hint("实线表示交情非负，虚线表示有隙。先列亲友与师徒等，再按交情深浅选取，最多六人。")}
+    </section>${mind(w, p)}</div>
+    <h3>彼此的交情<small>前为${p.name}的看法，后为对方的看法</small></h3>
+    <div class="lab-roster">${each(edges, (e) => btn(
+      go(e.person.id, "network"),
+      `<b>${e.person.name}</b><small>${e.labels.join(" · ")}</small><span>${signed(e.score)} / ${signed(e.back)}</span>`,
+      "lab-record"
+    ))}</div>`;
+  }
+  function estate(w, p, role) {
+    const assets = w.market.assets.filter((a) => a.owner === p.id);
+    const loans = w.market.loans.filter((l) => l.lender === p.id || l.borrower === p.id);
+    const lent = loans.filter((l) => l.lender === p.id).reduce((n, l) => n + l.amount, 0);
+    const owed2 = loans.filter((l) => l.borrower === p.id).reduce((n, l) => n + l.amount, 0);
+    const closed = w.market.ledger.filter((l) => l.lender === p.id || l.borrower === p.id).reverse();
+    const holdings = assets.reduce((n, a) => n + a.price, 0);
+    const { stats } = w.market;
+    return `<div class="lab-balance">${identity(w, p)}${value("个人净值 · 文", num(bookValue(w, p)))}</div>
+    <div class="lab-numbers lab-ledger">${each([["现钱", p.coins], ["心愿积蓄", p.invested], ["产业", holdings], ["应收", lent], ["应还", owed2]], ([k, n]) => value(k, num(n)))}</div>
+    ${hint("账目以文计，应收与应还均含利息。产业现价包含存货，心愿积蓄不用于抵债。")}
+    ${p.insolventUntil > w.day ? "<p>正在破产限制期。第 " + p.insolventUntil + " 日起可重新借款。</p>" : ""}
+    <h3>名下产业<small>${assets.length} 处</small>
+      ${w.day < LIMIT ? link3((role === p.id ? "act:" : "play:") + p.id, role === p.id ? "今日行动" : "扮演" + p.name) : ""}</h3>
+    <div class="lab-assets">${each(assets, (a) => `<article data-asset="${a.id}"><b>${a.name}</b><strong>${num(a.price)} 文</strong>
+      <small>${name(w, a.place)} · ${kinds2[a.kind]} · 存货 ${a.stock} 份</small>
+      ${a.worker && a.worked ? "<small>第 " + a.worked + " 日请" + label(w, a.worker) + "帮过工</small>" : ""}</article>`) || hint("暂未置产。可以去有产业的地方做工或买卖。")}</div>
+    <h3>未结借据</h3>${each(loans, (l) => {
+      const incoming = l.lender === p.id;
+      const other = incoming ? l.borrower : l.lender;
+      return `<div class="lab-note">${link3(go(other, "estate"), label(w, other))}　${incoming ? "应收" : "应还"} ${l.amount} 文<small>本金 ${l.principal} 文 · 第 ${l.due} 日到期</small></div>`;
+    }) || hint("没有待收或待还的借款。")}
+    ${closed.length ? `<details><summary>结算记录 · 从全山最近十二笔中查得 ${closed.length} 笔</summary>${each(closed, (l) => {
+      const received = l.lender === p.id;
+      const other = received ? l.borrower : l.lender;
+      const action = received ? "收回" : "偿付";
+      const loss = l.loss ? " · " + (received ? "损失" : "免还") + l.loss + " 文" : "";
+      const sale2 = l.asset ? " · 拍卖" + find4(w.market.assets, l.asset).name + "得 " + l.proceeds + " 文" : "";
+      return `<div class="lab-note">第 ${l.day} 日　${link3(go(other, "estate"), label(w, other))}<small>${action} ${l.amount} 文${sale2}${loss}</small></div>`;
+    })}</details>` : ""}
+    <h3>七地生意<small>自开卷以来</small></h3>
+    <div class="lab-numbers">${value("雇工 · 次", num(stats.jobs))}${value("阶层变动 · 次", num(stats.mobility))}
+    ${value("违约 · 次", num(stats.defaults))}${value("破产 · 次", num(stats.bankruptcies))}</div>
+    <details><summary>各处产业与东家</summary><div class="lab-roster">${each(w.market.assets, (a) => btn(go(a.owner, "estate"), `<b>${a.name}</b><small>${label(w, a.owner)} · ${num(a.price)} 文</small>`, "lab-record"))}</div></details>`;
+  }
+  function power(game2) {
+    const { w } = game2;
+    const rows = (game2.series ?? []).filter((s) => s.day >= w.day - 360 && s.day < w.day).concat(capture(w));
+    const start2 = rows[0].day;
+    const x2 = (s) => start2 === w.day ? 507 : 38 + (s.day - start2) * 469 / (w.day - start2);
+    const y2 = (n) => 198 - n * 1.83;
+    const path = each(w.factions, (f, i) => {
+      const points2 = rows.map((s) => x2(s) + "," + y2(s.power[i])).join(" ");
+      return `<polyline stroke="${pigments[i]}" stroke-width="2.6" fill="none" stroke-linejoin="round" points="${points2}"><title>${f.name}</title></polyline>
+      <circle cx="507" cy="${y2(f.power)}" r="3.5" fill="${pigments[i]}"/>`;
+    });
+    const chart = svg(
+      520,
+      228,
+      "六方声势，范围从零至一百",
+      each([0, 25, 50, 75, 100], (n) => grid(38, 507, y2(n)) + text(31, y2(n) + 5, n, "end")) + text(38, 223, "第 " + start2 + " 日", "start") + text(507, 223, "第 " + w.day + " 日", "end") + path,
+      "lab-chart lab-line"
+    );
+    return `<h3>六方声势<small>第 ${start2} 日至第 ${w.day} 日</small></h3>
+    ${rows.length > 1 ? chart : hint("今日是起点。到下一个月末，图中会多一笔记录。")}
+    <div class="lab-houses">${each(w.factions, (f, i) => btn(
+      "faction:" + f.id,
+      `<i style="--tone:${pigments[i]}"></i><b>${f.name}</b><strong>${f.power}</strong>
+       <small>${rows.length > 1 ? "较起点 " + signed(f.power - rows[0].power[i]) + " · " : ""}公账 ${num(f.coins)} 文</small>`,
+      "lab-house"
+    ))}</div>
+    ${hint("保留最近一年的月末记录，另取今日实数。点势力名称查阅成员与近闻。")}
+    <details><summary>按日查当时的存粮与家底</summary>
+      ${each([...rows].reverse(), (r) => `<div class="lab-note">${link3("news:" + r.day, "第 " + r.day + " 日")}<small>存粮 ${num(r.food)} 份 · 居民净值 ${num(r.net)} 文</small></div>`)}</details>`;
+  }
+  function labView(game2, page2 = {}) {
+    const { w } = game2;
+    if (!(w.rules >= 4 && w.market)) return "<p>本卷沿用旧规则。另开一卷即可查阅家业、关系网与势力消长。</p>" + btn("save", "存档与新世界", "soft");
+    const p = find4(w.people, page2.arg) || find4(w.people, game2.role) || w.people[0];
+    const tab = Object.hasOwn(tabs, page2.focus) ? page2.focus : "overview";
+    return `<div class="lab" data-lab="${tab}">
+    <div class="lab-tabs" role="group" aria-label="实验室视图">${each(Object.entries(tabs), ([key, title]) => btn(go(p.id, key), title, "", 'aria-pressed="' + (key === tab) + '"'))}</div>
+    <div class="lab-tools"><select id="lab-person" aria-label="切换查阅人物">${each(w.people, (q) => `<option value="${q.id}" ${p.id === q.id ? "selected" : ""}>${q.name} · ${q.role}</option>`)}</select>
+      ${link3("fate:" + p.id, "命书")}${link3("fork:" + p.id, "平行推演")}<small>第 ${w.day} 日</small></div>
+    ${tab === "power" ? power(game2) : tab === "estate" ? estate(w, p, game2.role) : tab === "network" ? network(w, p) : overview(w, p)}
   </div>`;
   }
 
@@ -4970,7 +6327,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   // src/main.js
   var shelf = openShelf({
     getItem: (key) => localStorage.getItem(key),
-    setItem: (key, value) => localStorage.setItem(key, value)
+    setItem: (key, value2) => localStorage.setItem(key, value2)
   });
   var game;
   var timer;
@@ -4987,11 +6344,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
   var y = 0;
   var drag;
   var blockClick = false;
-  function toast(text) {
+  function toast(text2) {
     const el = $("#toast");
     if (dlg.open) dlg.append(el);
     else document.body.append(el);
-    el.textContent = text;
+    el.textContent = text2;
     el.hidden = false;
     clearTimeout(notice);
     notice = setTimeout(() => el.hidden = true, 3300);
@@ -5012,11 +6369,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
     $("#nav").classList.toggle("unsaved", !saved);
     toast(saved ? "已到第 " + game.w.day + " 日。上一卷保存在存档页" : shelf.issue);
   }
-  function download(name, text) {
+  function download(name2, text2) {
     const a = document.createElement("a");
-    const url = URL.createObjectURL(new Blob([text], { type: name.endsWith(".json") ? "application/json" : "text/plain;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([text2], { type: name2.endsWith(".json") ? "application/json" : "text/plain;charset=utf-8" }));
     a.href = url;
-    a.download = name;
+    a.download = name2;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 3e4);
   }
@@ -5107,7 +6464,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   function desk() {
     const { seed, day } = game.w;
     return `<h2>鹭江 · 第 ${day} 日</h2><p>种子 ${seed}　${game.actions.length} 次亲历</p>
-    <p><small>${game.w.rules === 3 ? "此卷使用 2.0 规则。" : "此卷沿用 " + (game.w.rules === 2 ? "1.1" : "1.0") + " 规则。另开一卷即可体验命书与长久的人情。"}</small></p>
+    <p><small>${game.series ? "此卷使用 3.0 规则。" : "此卷沿用 " + ["", "1.0", "1.1", "2.0"][game.w.rules ?? 1] + " 规则。另开一卷即可经营产业、追踪人情与身世。"}</small></p>
     <p>${shelf.issue || "每次选择和推演都会自动保存在此浏览器。换设备或移动页面前，请导出存档。"}</p>
     ${shelf.damaged ? btn("damaged", "下载受保护的旧档", "soft") : ""}
     <div class="row actions">${btn("export", "导出存档", "primary")}${btn("import", "导入存档", "soft")}
@@ -5127,6 +6484,8 @@ nav{gap:clamp(12px,1.75vw,38px)}
     ${game.lives ? `<p>在年鉴里推演一年，再翻命书。每个人都有自己的打算。捎去八文钱，受助人也许在一年后还记着。若曾经散伙，重逢时也可能有人不肯再签约。</p>` : "<p>此卷保留旧版规则。在存档匣另开一卷，便可查阅百人命书。</p>"}
     <p>平行推演从同一日出发，替一个人作两种选择。你可以先旁观后果，再决定是否接续其中一卷。</p>
     <div class="row actions">${game.lives ? btn("fate", "翻命书", "soft") : ""}${btn("fork", "平行推演", "soft")}</div>
+    ${game.series ? `<h3>盘一份家业</h3><p>扮演一位居民，翻到今日行动里的「经营与借贷」。买下当地产业，雇人做工或亲自生产，再把货卖出去。手头短缺时也能借钱，留心还款日。</p>
+    <p>在世界实验室选中此人，查家底、交情和近来的心境变化。再看各地生活与六方声势怎样随年月推移。</p>${btn("lab", "世界实验室", "soft")}` : ""}
     <h3>从一声铃响开始</h3><p>点地图右下角的铜铃，陪裴野听一桩心愿。每次选择花一天，退出后仍可接着走。</p>
     <h3>认路，认人</h3><p>地名旁的数字是当地人数，红色标出裴野或你扮演的人所在之处。点地名看居民与米价，滚轮或加减号缩放，拖动画面游览。点头像看交情、记忆和心愿，关注后在见闻里追踪。</p>
     <h3>让日子往前走</h3><p>点下一日或按空格推演，播放键可连续旁观。翻开详情或切到后台会暂停。每月三十日，四季共三百六十日，一卷最长一百年。</p>
@@ -5141,7 +6500,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     dlg.close();
     dlg.innerHTML = "";
   }
-  function openPanel(type, arg = "", focus = "", replace = false, receipt = null) {
+  function openPanel(type, arg = "", focus = "", replace = false, receipt2 = null) {
     pause();
     const current2 = top();
     if (current2) {
@@ -5151,7 +6510,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     }
     if (replace) stack.pop();
     if (stack.length >= 40) stack.shift();
-    stack.push({ type, arg, focus, scroll: 0, receipt });
+    stack.push({ type, arg, focus, scroll: 0, receipt: receipt2 });
     renderPanel();
   }
   function renderPanel() {
@@ -5160,7 +6519,11 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const { type, arg, focus } = page2;
     const { w } = game;
     let title, body, wide = false;
-    if (type === "fate") {
+    if (type === "lab") {
+      title = "世界实验室";
+      wide = !!game.series;
+      body = game.series ? labView(game, page2) : "<p>此卷继续沿用原有的规则。另开一卷后，可查看百人家业、人物关系与六方声势的变化。</p>" + btn("save", "存档与新世界", "primary");
+    } else if (type === "fate") {
       title = "人物命书";
       wide = !!game.lives;
       body = game.lives ? fateView(game, page2) : "<p>旧卷仍按原来的规则继续。新开一卷后，可以追踪每个人的打算、转折和结局。</p>" + btn("save", "存档与新世界", "primary");
@@ -5224,7 +6587,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
     const page2 = top();
     page2.group = $("#group").value;
     const rows = filterRoster(game, page2.group, $("#query").value);
-    $("#roster").innerHTML = roster(game.w, rows);
+    $("#roster").innerHTML = roster2(game.w, rows);
     $("#heading").textContent = "众生录 · " + rows.length + " 位";
   }
   function clearError(input) {
@@ -5233,26 +6596,26 @@ nav{gap:clamp(12px,1.75vw,38px)}
     input.removeAttribute("aria-invalid");
     input.removeAttribute("aria-errormessage");
   }
-  function invalid(input, text) {
+  function invalid(input, text2) {
     clearError(input);
-    const hint = document.createElement("p");
-    hint.id = input.id + "-error";
-    hint.className = "input-error";
-    hint.setAttribute("role", "alert");
-    hint.textContent = text;
-    input.closest(".row,.issue").after(hint);
+    const hint2 = document.createElement("p");
+    hint2.id = input.id + "-error";
+    hint2.className = "input-error";
+    hint2.setAttribute("role", "alert");
+    hint2.textContent = text2;
+    input.closest(".row,.issue").after(hint2);
     input.setAttribute("aria-invalid", "true");
-    input.setAttribute("aria-errormessage", hint.id);
+    input.setAttribute("aria-errormessage", hint2.id);
     input.focus();
-    hint.scrollIntoView({ block: "nearest" });
+    hint2.scrollIntoView({ block: "nearest" });
   }
   function chosenDay(selector) {
     const input = $(selector);
-    const value = input.valueAsNumber;
-    if (!Number.isInteger(value) || value < 1 || value > game.w.day) {
+    const value2 = input.valueAsNumber;
+    if (!Number.isInteger(value2) || value2 < 1 || value2 > game.w.day) {
       return invalid(input, "请输入 1 到 " + game.w.day + " 之间的整数日期。");
     }
-    return value;
+    return value2;
   }
   async function handleFork(arg) {
     const page2 = top();
@@ -5276,6 +6639,9 @@ nav{gap:clamp(12px,1.75vw,38px)}
       case "back":
         stack.pop();
         renderPanel();
+        break;
+      case "lab":
+        openPanel("lab", arg || game.role || "pei", focus || "overview", top()?.type === "lab");
         break;
       case "fate":
         openPanel("fate", arg || game.role || "pei", focus, top()?.type === "fate");
@@ -5456,14 +6822,18 @@ nav{gap:clamp(12px,1.75vw,38px)}
   dlg.addEventListener("change", async (e) => {
     const el = e.target;
     if (el.id === "fate-person") click("fate:" + el.value);
+    if (el.id === "lab-person") {
+      click("lab:" + el.value + ":" + top().focus);
+      $("#lab-person")?.focus({ preventScroll: true });
+    }
     if (el.id.startsWith("fork-")) await handleFork("options");
     if (el.id === "group") listPeople();
     if (el.id === "focus") openPanel("book", top().day, el.value, true);
     if (el.id === "load" && el.files[0]) {
       try {
         if (el.files[0].size > 4e6) throw new Error("文件太大，请选择本游戏导出的存档");
-        const text = await el.files[0].text();
-        if (el.isConnected) swap(restore(text));
+        const text2 = await el.files[0].text();
+        if (el.isConnected) swap(restore(text2));
       } catch (err) {
         toast(err.message);
       }

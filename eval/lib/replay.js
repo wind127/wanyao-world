@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { ROOT, BASE, LEGACY_BASE, digest } from './core.js'
+import { ROOT, BASE, V11, LEGACY_BASE, digest } from './core.js'
 
 const state = s=>digest([s.w,s.years,s.bells])
 const reading = (story,w,d)=>digest([story.edition(w,d),story.chapter(w,d),story.chapter(w,d,'pei')])
@@ -28,8 +28,9 @@ export async function evaluate({seeds,days,session,engine,story,storage,bell}) {
   }
   const fixtures=JSON.parse(await readFile(join(ROOT,'eval','fixtures.json'),'utf8'))
   const v11=JSON.parse(await readFile(join(ROOT,'eval','fixtures-11.json'),'utf8'))
-  if (fixtures.from!==LEGACY_BASE || v11.from!==BASE || [fixtures,v11].some(f=>f.fixtures.length!==4)) throw Error('旧档样本来源不符')
-  const archived=[...fixtures.fixtures,...v11.fixtures].map(({save,signature,nextMonth})=>{
+  const v20=JSON.parse(await readFile(join(ROOT,'eval','fixtures-20.json'),'utf8'))
+  if (fixtures.from!==LEGACY_BASE || v11.from!==V11 || v20.from!==BASE || [fixtures,v11,v20].some(f=>f.fixtures.length!==4)) throw Error('旧档样本来源不符')
+  const archived=[...fixtures.fixtures,...v11.fixtures,...v20.fixtures].map(({save,signature,nextMonth})=>{
     const row={seed:save.seed,day:save.day,version:save.version}
     try {
       const s=session.restore(JSON.stringify(save))
@@ -41,7 +42,7 @@ export async function evaluate({seeds,days,session,engine,story,storage,bell}) {
     } catch (e) {row.error=e.message}
     return row
   })
-  gate('legacy','原版存档不兼容',archived,'由 1.0 与 1.1 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性')
+  gate('legacy','原版存档不兼容',archived,'由 1.0、1.1 与 2.0 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性')
 
   const reloads=[],rewinds=[],pages=[]
   for(const seed of seeds) {

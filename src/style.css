@@ -464,3 +464,7 @@ nav{gap:clamp(12px,1.75vw,38px)}
   #nav{gap:5px}nav button{font-size:14px}
 }
 @media(min-width:791px) and (max-width:850px) and (max-height:600px){#nav{padding-inline:14px}nav{gap:12px}}
+@media(min-width:791px) and (min-aspect-ratio:1/1) and (max-width:1410px){nav{gap:14px}nav button{gap:5px;font-size:17px}}
+@media(max-width:1190px){nav .long-tab{display:none}}
+@media(max-width:930px){nav .tiny-tab{display:none}}
+@media(max-width:380px){nav button{padding-inline:0;font-size:clamp(12px,4vw,14px)}}

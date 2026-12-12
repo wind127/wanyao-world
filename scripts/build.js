@@ -11,7 +11,7 @@ const asset = async name => {
   const bytes = await sharp(`public/${name}.png`).webp({ quality: 92 }).toBuffer()
   return `url("data:image/webp;base64,${bytes.toString('base64')}")`
 }
-const css = (await Promise.all(['style','fate','fork'].map(name=>readFile('src/'+name+'.css','utf8')))).join('\n')
+const css = (await Promise.all(['style','fate','fork','lab'].map(name=>readFile('src/'+name+'.css','utf8')))).join('\n')
 const html = `<!doctype html>
 <html lang="zh-CN">
 <head>

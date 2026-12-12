@@ -32,6 +32,8 @@ const replay=restore(save)
 assert.deepEqual(replay.w,game.w)
 assert.deepEqual(replay.years,game.years)
 assert.deepEqual(replay.lives,game.lives)
+assert.equal(game.series.length,1201)
+assert.deepEqual(replay.series,game.series)
 assert.throws(()=>step(replay))
 console.log({seed:game.w.seed,days:game.w.day,ms,events:stats.total,kinds:stats.kinds.size,
   weather:stats.weather.size,...stats.tags,issuesChecked:snapshots.size,bytes:Buffer.byteLength(save)})

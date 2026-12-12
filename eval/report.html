@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-<title>万妖山 · 2.0 评测簿</title>
+<title>万妖山 · 3.0 评测簿</title>
 <style>
 :root{--ink:#153334;--rust:#9a3928;--dim:#676759;--line:#d8d2be;--jade:#156451;--kai:KaiTi,STKaiti,serif}
 *{box-sizing:border-box}
@@ -75,6 +75,13 @@ summary{cursor:pointer}
 .bars em{display:block;height:100%;background:var(--jade)}
 .bars.old em{background:#b49365}
 .bars.old{color:var(--dim)}
+#economy{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}
+#economy p{margin-top:10px}
+#economy h3{margin-top:13px}
+#decade th,#decade td{text-align:center;width:auto}
+#decade tbody tr:last-child{background:#e3ebda}
+#decade .trial{display:block;height:4px;margin:4px auto 0;max-width:68px;background:#e5dfcf}
+#decade .trial i{display:block;height:100%;background:var(--jade)}
 .prose{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin-top:18px}
 .prose h3{border-bottom:2px solid #b39362;padding-bottom:8px}
 .prose p{font:16px/1.85 SimSun,serif;margin-top:8px}
@@ -115,7 +122,7 @@ summary{cursor:pointer}
 <main class="wrap">
 <div id="lead" aria-live="polite"></div>
 <div id="facts"></div>
-<div class="tags"><a href="#sample">按种子看样本</a><a href="#reading">查一段命书</a><a id="goSweep" href="#sweep">百种子巡检</a></div>
+<div class="tags"><a href="#sample">按种子看样本</a><a href="#economy">十年对照</a><a href="#reading">查一段命书</a><a id="goSweep" href="#sweep">千世界巡检</a></div>
 <section>
 <div class="control"><h2>逐项核验</h2><select id="profile" aria-label="样本组"></select><select id="area" aria-label="指标分类"></select><select id="filter" aria-label="筛选结果"><option value="all">全部结果</option><option value="fix">修复项</option><option value="fail">未过门槛</option><option value="watch">观察项</option></select>
 <button id="expand">展开口径</button></div>
@@ -125,6 +132,7 @@ summary{cursor:pointer}
 <section id="sample">
 <div class="control"><h2>回看一个世界</h2><select id="seed" aria-label="世界种子"></select></div>
 <div id="samplebody"></div>
+<div id="economy"></div>
 </section>
 <section id="reading">
   <h2>命书、旧恩与另一条路</h2>
@@ -137,6 +145,7 @@ summary{cursor:pointer}
 <p>话本先去掉取材原文、人地名、势力名、数字和标点，再看连续五个汉字组成的集合。对照此前二十九篇，交集占较短集合六成以上计一次雷同。此值能发现套用场景，无法给文采或情感打分。</p>
 <p>同一种子可复现同一套规则。规则改动后，人物际遇会逐步分岔。版本差异反映样本整体表现，单个居民的命运不宜直接归因于某一条修改。</p>
 <p>性格对照测试切换「热心」和「好强」两种极端倾向，比较实际开销或同行者。分支测试用独立读档验证选择和续行。它们检验规则如何运作，玩家的兴趣和人物是否可信仍需要真人试读。</p>
+<p>另做三次对照，每半月用相同快照，分别恢复先天心境、移去人脉加成、只移去传来的口碑。观察筹划和同行者是否变化。相同居民会被反复询问，比例表示规则响应频率。</p>
 <details id="proof"><summary>查看本组原始数据与指纹</summary><pre id="raw"></pre></details>
 </section><div id="foot"></div>
 </main>
@@ -207,6 +216,7 @@ function sample(){
  html+='</table><p class="trace">旁观前 '+Math.min(360,active.plan.days)+' 篇话本，发现 '+detail.observe.repeats+' 篇雷同。'+
    (repeat?'首对出现在第 '+repeat[0]+' 日和第 '+repeat[1]+' 日，连续五字集合重合 '+repeat[2]+'%。':'')+'</p>'
  $('samplebody').innerHTML=html
+ economy(seed)
  const s=active.samples.life.find(r=>r.seed===seed)
  const trial=s.cases[0], plan=s.example
  const pairs=active.samples.fork.filter(r=>r.seed===seed)
@@ -225,16 +235,37 @@ function sample(){
    ${choice('甲卷',pair.left)}${choice('乙卷',pair.right)}
    <small>共推演 ${pair.days} 日，${pair.weather} 日同天气同水位，${pair.shared} 则见闻相同。</small></article>`
 }
+function economy(seed){
+ const one=key=>active.samples[key].find(s=>s.seed===seed)
+ const market=one('market'), s=one('society'), f=one('branch')
+ const graph=s.graphs.at(-1), m=market.stats
+ const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'暂无样本'
+ const cell=n=>`<td>${n}<span class="trial"><i style="width:${n}%"></i></span></td>`
+ const period=f.years.at(-1)?.day===3600?'十年':'一季有余'
+ $('economy').innerHTML=`<h3>一百人的买卖与交情</h3>
+ <p>产业易手 ${m.sales} 次，雇工 ${m.jobs} 次，付出工钱 ${m.wages} 文。${market.moved} 人的身份曾有变化。</p>
+ <p>借出 ${m.loans} 笔，正常还清 ${m.repaid} 笔，违约 ${m.defaults} 笔，其中 ${m.bankruptcies} 笔破产。尚有 ${market.outstanding} 笔未到期。</p>
+ <p>期末有 ${graph.family} 对义亲、${graph.mentor} 对师徒、${graph.circle} 对同行。${graph.cross} 条关系跨越势力。沿这些关系能走到的最大圈子有 ${graph.largest} 人。</p>
+ <p>把心境恢复到开局，${pct(s.mind,s.trials)} 的筹划决定会变。拿掉人脉与口碑的加成，${pct(s.links,s.choices)} 的同行人选会变。只去掉口碑，有 ${s.rumors} 人次换了同伴。</p>
+ <h3>同一笔买卖，${period}之后</h3>
+ <p>甲卷第 2 日，${esc(f.first||'没有成交')} 乙卷全程旁观。此后都不干预。</p>
+ <table id="decade"><thead><tr><th>日</th><th>甲卷<br>家底</th><th>乙卷<br>家底</th><th>余钱<br>不同</th><th>地点<br>不同</th><th>筹划<br>不同</th></tr></thead>
+ <tbody>${f.years.map(r=>`<tr><td>${r.day}</td><td>${r.wealth[0]}</td><td>${r.wealth[1]}</td>${cell(r.coins)}${cell(r.place)}${cell(r.plan)}</tr>`).join('')}</tbody></table>
+ <p class="hint">两卷家底为裴野的净值，单位为文。后三列逐人配对，条长代表百人中有多少人不同。两卷天气与偶遇也可能分化。</p>`
+}
 function sweep(){
  const survey=active.sweep
  $('goSweep').hidden=$('sweep').hidden=!survey
  if(!survey)return
- const lines={residents:'走完整条故事的居民数',completedBy:'全员完成首条故事的日期',done:'办成的件数',lost:'受挫的件数',hungry:'饥饿人日',longest:'最长连续饥饿天数',silence:'最长缺席天数'}
+ const lines={residents:'走完整条故事的居民数',completedBy:'全员完成首条故事的日期',done:'办成的件数',lost:'受挫的件数',hungry:'饥饿人日',longest:'最长连续饥饿天数',meals:'紧急合付餐数',silence:'最长缺席天数',sales:'产业成交次数',jobs:'雇工次数',loans:'新增借款笔数',defaults:'违约笔数',bankruptcies:'破产次数'}
  const worst=survey.rows.reduce((a,b)=>a.longest>=b.longest?a:b)
- $('sweep').innerHTML=`<h2>百种子巡检</h2><p class="hint">均匀取一百个额外种子，各旁观一年。以下数值按世界汇总，单列观察。</p>
+ const century=active.samples.endurance
+ $('sweep').innerHTML=`<h2>千世界巡检</h2><p class="hint">把种子范围等分成一千段，每段抽一个世界，各旁观一年。以下数值按世界汇总，单列观察。全员完成日期为零表示年内尚未全员完成。</p>
  <table><tr><th>指标</th><th>最少</th><th>中位数</th><th>第 90 百分位</th><th>最多</th></tr>
  ${Object.entries(lines).map(([k,name])=>{const v=survey.stats[k];return `<tr><td>${name}</td><td>${v.min}</td><td>${v.median}</td><td>${v.p90}</td><td>${v.max}</td></tr>`}).join('')}</table>
- <p class="hint">最长连续饥饿样本位于种子 ${worst.seed}，${esc(worst.case?.name||'')}在第 ${worst.case?.day||0} 日已连续 ${worst.longest} 日饥饿，包含恢复期。</p>`
+ <p class="hint">最长连续饥饿样本位于种子 ${worst.seed}，${esc(worst.case?.name||'')}在第 ${worst.case?.day||0} 日已连续 ${worst.longest} 日饥饿，包含恢复期。</p>
+ <h2>百年后，集市还开吗</h2>
+ <p>种子 7321 连续旁观到第 36,000 日。第一年成交 ${century[0].sales} 次，第一百年成交 ${century.at(-1).sales} 次。百年里最清淡的一年也有 ${Math.min(...century.map(r=>r.sales))} 次成交。${century.filter(r=>r.errors.length).length} 份年末账簿有异常。</p>`
 }
 function init(){
  active=$('profile').value==='main'?current:extra
@@ -247,11 +278,9 @@ function init(){
  for(const n of active.plan.seeds)addOption('seed','种子 '+n,n)
  $('filter').value='all'
  $('filter').querySelector('[value=fix]').disabled=!compare
- const lives=active.samples.life
- const total=k=>lives.reduce((v,s)=>v+s[k],0)
- const trials=lives.reduce((v,s)=>v+s.cases.length,0)
- $('facts').innerHTML=`<article><strong>完整的三阶段故事</strong><strong class="number">${total('chains').toLocaleString('zh-CN')} 桩</strong><small>${total('won')} 桩办成，${total('lost')} 桩受挫</small></article>
- <article><strong>接济一年后的回响</strong><strong class="number">${total('known')} / ${trials}</strong><small>移除这段记忆后，${total('controls')} 次出现回响</small></article>`
+ const trades=k=>active.samples.market.reduce((a,m)=>a+m.stats[k],0)
+ $('facts').innerHTML=`<article><strong>产业易手</strong><strong class="number">${trades('sales').toLocaleString('zh-CN')} 次</strong><small>雇工 ${trades('jobs')} 次，放贷 ${trades('loans')} 笔</small></article>
+ <article><strong>经历改变筹划选择</strong><strong class="number">${measurement(active.checks.find(m=>m.id==='society.mind'))}</strong><small>同一快照，分别按当下与先天心境做决定</small></article>`
  if(compare)for(const id of ['story.observerRepeat']) {
    const a=compare.checks.find(m=>m.id===id),b=active.checks.find(m=>m.id===id)
    const ceiling=Math.max(id==='story.observerRepeat'?100:b.limit,a.value,b.value,1)

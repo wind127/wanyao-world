@@ -1,0 +1,176 @@
+{
+  "node": "v22.17.1",
+  "platform": "win32",
+  "base": "92f376c707458a338cf5a86596a86b1b44957add",
+  "evaluator": "efda32c2889c69dfd7d6053b0a1b5a410bc74a563b80937c00e8e6d08f5b8b85",
+  "baseline": {
+    "build": {
+      "version": "2.0.0",
+      "code": "2041153f45f48e9e41221102ff24a897ddcb2658c0336cdeaf7a2c7ce96a31f6",
+      "html": "8b77d921cec04111aa11dff9651929dc291f80cb2457c14904e820bc3453012b"
+    },
+    "checks": [
+      {
+        "id": "perf.size",
+        "label": "离线单页体积",
+        "value": 2.36,
+        "op": "<=",
+        "limit": 3,
+        "unit": "MiB",
+        "severity": "watch",
+        "note": "打包后 index.html 文件共 2470202 字节，含图片与样式。",
+        "pass": true
+      },
+      {
+        "id": "perf.simulation",
+        "label": "连续推演",
+        "value": 660.87,
+        "limit": 1000,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      },
+      {
+        "id": "perf.restore",
+        "label": "读档恢复",
+        "value": 662.58,
+        "limit": 1000,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      },
+      {
+        "id": "perf.history",
+        "label": "冷查旧报",
+        "value": 172.97,
+        "limit": 300,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      }
+    ],
+    "samples": [
+      {
+        "seed": 7321,
+        "simulation": 765.15,
+        "restore": 487.45,
+        "history": 106.09
+      },
+      {
+        "seed": 0,
+        "simulation": 494.72,
+        "restore": 761.09,
+        "history": 280.53
+      },
+      {
+        "seed": 42,
+        "simulation": 660.87,
+        "restore": 583.02,
+        "history": 130.37
+      },
+      {
+        "seed": 20261212,
+        "simulation": 562.11,
+        "restore": 662.58,
+        "history": 187.33
+      },
+      {
+        "seed": 8675309,
+        "simulation": 803.63,
+        "restore": 800.39,
+        "history": 172.97
+      }
+    ]
+  },
+  "current": {
+    "build": {
+      "version": "3.0.0",
+      "code": "ff32e1490f33f085c05595e97c736baa647bc0b083207fa66735cb3eb0bba5c7",
+      "html": "a47bd0848318f219da192cf8a42196381f0135b882d214abcffc7e942ccf93fa"
+    },
+    "checks": [
+      {
+        "id": "perf.size",
+        "label": "离线单页体积",
+        "value": 2.42,
+        "op": "<=",
+        "limit": 3,
+        "unit": "MiB",
+        "severity": "watch",
+        "note": "打包后 index.html 文件共 2541754 字节，含图片与样式。",
+        "pass": true
+      },
+      {
+        "id": "perf.simulation",
+        "label": "连续推演",
+        "value": 707.24,
+        "limit": 1000,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      },
+      {
+        "id": "perf.restore",
+        "label": "读档恢复",
+        "value": 616.03,
+        "limit": 1000,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      },
+      {
+        "id": "perf.history",
+        "label": "冷查旧报",
+        "value": 178.82,
+        "limit": 300,
+        "op": "<=",
+        "unit": "ms",
+        "severity": "watch",
+        "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+        "pass": true
+      }
+    ],
+    "samples": [
+      {
+        "seed": 7321,
+        "simulation": 1514,
+        "restore": 1423.49,
+        "history": 283.43
+      },
+      {
+        "seed": 0,
+        "simulation": 852.31,
+        "restore": 671.97,
+        "history": 178.82
+      },
+      {
+        "seed": 42,
+        "simulation": 707.24,
+        "restore": 598.42,
+        "history": 183.2
+      },
+      {
+        "seed": 20261212,
+        "simulation": 704.03,
+        "restore": 616.03,
+        "history": 144.78
+      },
+      {
+        "seed": 8675309,
+        "simulation": 686.42,
+        "restore": 553.67,
+        "history": 145.99
+      }
+    ]
+  }
+}

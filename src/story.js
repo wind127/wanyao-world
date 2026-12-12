@@ -1141,6 +1141,117 @@ function oldKindness(w, main) {
   return { title: scene[0], paragraphs: [scene[1],scene[2],main.text,scene[3]], events: [main] }
 }
 
+// A deed may already have changed hands again when the reader opens an
+// earlier issue. Only the type of property is read from the asset register.
+// All parties, payments and balances come from the receipt for this day.
+const trades = {
+  buy: [
+    ['印泥未干', '“把我那一笔写大些，挤到边上也成。”',
+      '@眼看着笔锋拐弯，拐到最末一画，自己也跟着屏住了气。买东西买了半辈子，还头一回盼着人家慢点落笔。',
+      '回去路上，@一路摊着那根按过手印的指头。过桥时有人问路，一指过去，半条街都是红的。'],
+    ['两份契纸', '“这一张，我能拿回去么？”',
+      '桌边摆着两份字迹相同的契书。@拿指尖沿着名字比过去，连墨汁溅出来的小点也瞧了个仔细。',
+      '临走，@把自家那张揣好，又朝桌上瞥了一眼。少了几串钱腾出来的地方，刚好够放这一页薄纸。']
+  ],
+  sell: [
+    ['交割', '“有件事，契里写不下。”',
+      '@想把经营的窍门都给新东家讲一遍。好容易等到文书摊开，记起来的倒是从前一桩桩赔钱的事。',
+      '“有个卖茶的大爷，来了别跟他收钱。”@都走出几步了，又折回来，“开张那天，他是头一个来的。”'],
+    ['旧名新字', '“往后要找东家，可得改口了。”',
+      '写契的蘸了两回墨。@坐着没催，只拿帕子擦掉纸边上一小块灰，擦了又擦。',
+      '隔壁有人喊了一声“东家”。@先应了声哎，才想起来，隔壁大概叫的是自家东家。']
+  ],
+  produce: {
+    shop: [['荷叶香', '“翻面，快翻面！”',
+      '锅里腾起一股甜香。@抄起竹片往底下试探，外边一圈焦黄，正是最馋人的时候。',
+      '末了一张荷叶有个小洞。@拿叶柄撕了根细丝，把洞缝上。香气还是从针眼里一阵阵跑出来。']],
+    land: [['两季谷', '“这个口袋留着，别跟那一堆混。”',
+      '@把包谷种的布袋卷了两卷，塞进怀里。田埂两头，一头等着下种，一头等着收。',
+      '等到挑担子回来，布袋里还藏着一粒谷。@走回田头，按了个小坑，单单把它埋了。']],
+    boat: [['舱里的脚步', '“哪位搭了便船？出来让我瞧瞧。”',
+      '舱里窸窸窣窣。@伏在舱口听了半天，才看清一只小螃蟹正沿着缆绳往上爬。',
+      '船停稳了，螃蟹还伏在绳结上。@取了片叶子送它上岸。“这位客官下回记得先问个价。”']]
+  },
+  hire: [
+    ['工钱的响声', '“先把你的那份搁这儿。”',
+      '做东家的@单拨出一小堆钱，拿只茶盅倒扣着。每回伸手够茶，底下就响一阵。',
+      '临收工，茶盅总算翻了过来。@倒了两盅凉茶，把满的那盅往对面推了推。'],
+    ['收工的时辰', '“影子挪到门口，就该歇了。”',
+      '@在地上画了一道白线。找人搭手，最怕说不清几时算做完一天的活。',
+      '那道白线到傍晚叫鞋底蹭没了。@把粉笔往耳朵上一夹，笑道，“明儿得画墙上。”']
+  ],
+  job: [
+    ['缝紧的口袋', '“缺个做活的么？这双手可不怕磨。”',
+      '说这话的时候，@还在拿牙咬断一截线头。出门找活以前，衣裳上那个破口袋总得先补起来。',
+      '往回走了半里，@把口袋拍了又拍。针脚密得很，一文也没漏，倒是把指头扎了个小眼。'],
+    ['手上有数', '“工钱几时能领？我得赶在收市前。”',
+      '@路过鞋摊，试了一只鞋就赶紧脱了。摊主问合不合脚，@答得响亮，“等我做完工再来试另一只。”',
+      '再走过鞋摊，@果真又坐了下去。摊主把凳子往里挪了挪，慢悠悠解开了第二只鞋的带子。']
+  ],
+  retail: [
+    ['秤杆上的星', '“劳驾，把秤杆转过来给我看看。”',
+      '公仓门口的小吏把秤提得老高。@仰着头，等那一排晃来晃去的小铜星慢慢停住。',
+      '回去时，@顺手把扁担往肩上一挑。扁担轻得过了头，险些把后头的人帽子挑掉。'],
+    ['过仓门', '“且等等，门槛底下堵着东西。”',
+      '@蹲下身去，抠出一枚掉下的算盘珠。管仓的从门后探出头，一摸手里那架算盘，正少了一颗。',
+      '领过钱，@听见背后又拨起了算盘。噼里啪啦一阵，忽然有人叫，“这回给我按住那头！”'],
+    ['一张戳记', '“这一笔记谁名下？”',
+      '仓门口挨着好几条长凳。@坐上去，跟着前头送货的人，一点一点往记账的案边挪。',
+      '小吏把收货的木戳往下一按。@起身时，后头那些人呼啦一下，齐齐往前挪了一个座。']
+  ],
+  borrow: [
+    ['还钱的日子', '“把日子念慢点，我再记一遍。”',
+      '@把随身的麻绳解了下来。旁人记数写在纸上，@想在绳子上多留个记号。',
+      '出门时多了串钱。@先摸摸绳结，再摸摸钱袋，仿佛这两样东西有哪样会先跑掉。'],
+    ['借字难写', '“那个借字，旁边是个人吧？”',
+      '小伙计说是。@拿小指在案上蘸了一点茶水，写得小心翼翼，写完正好一笔水痕干了。',
+      '钱数了两遍，日子念了三遍。等@再去瞧桌面，那个借字只剩下最末的一横。']
+  ],
+  repay: [
+    ['一个小圆孔', '“这张纸，能还给我么？”',
+      '@从袖中抽出一张叠得方方正正的旧纸。钱庄的人朝窗外喊了一声，叫人递把锥子进来。',
+      '@把纸举到眼前。隔着那个小圆孔，钱庄檐下那盏灯恰好一分不多，一分不少。']
+  ],
+  default: [
+    ['划去旧名', '“单子给我瞧一眼，我再瞧一眼。”',
+      '@用指甲抵住那行字。纸上列的家当，哪样值多少，闭上眼都能报出来。',
+      '账房问还要不要看第二遍。@摆了摆手，走到门口，又回头看了一眼。']
+  ],
+  bankrupt: [
+    ['柜面上那道缝', '“别急，兴许滚到缝里去了。”',
+      '@伏到柜面上，朝两块木板间的细缝吹了口气。灰尘四散，露出一点黄亮的铜色。',
+      '那点亮色原来是颗铜钉。@拿袖口把它擦干净了。账房始终没有催。'],
+    ['还有几张纸', '“往后一个月，还用来么？”',
+      '账房把一册蓝皮簿子推到@面前。那上头密密麻麻排着许多名字，末了还空着窄窄一行。',
+      '末尾那行也有了名字。@起身给后来的人让座，才发觉掌心里全是汗。'],
+    ['摘下钱绳', '“绳子还我吧，这东西没人收。”',
+      '@解钱串用的那根绳子已经磨得起了毛。每捋一遍，就多粘几根短麻丝在手上。',
+      '到了街上，@把那根绳子挽成一圈，系在袖口上。往后做活，至少不必时时挽袖子了。']
+  ]
+}
+function businessChapter(w, main, day) {
+  const d = main.deal
+  const [actor] = cast(w, main)
+  const kind = d.type === 'produce' && w.market?.assets.find(a => a.id === d.asset)?.kind
+  const options = kind ? trades.produce[kind] : trades[d.type]
+  if (!Array.isArray(options) || !actor) return retell(w, main, actor)
+  const [title, quote, setup, ending] = pick(options, w.seed + '/' + main.id)
+  const voice = s => s.replaceAll('@', actor.name)
+  const paragraphs = [quote, voice(setup)]
+  const events = [main]
+  if (['repay','default','bankrupt'].includes(d.type)) {
+    const loan = w.events.find(e => e.deal?.type === 'borrow' && e.day >= day - 15 &&
+      e.day < main.day && e.deal.due === d.due && e.deal.borrower === d.borrower &&
+      e.deal.lender === d.lender)
+    if (loan) {
+      paragraphs.push('当初借钱那一幕，' + actor.name + '还记得分明。' + loan.text)
+      events.push(loan)
+    }
+  }
+  paragraphs.push(main.text, voice(ending))
+  return { title, paragraphs, events }
+}
+
 function retell(world, main, person) {
   const key = `${world.seed}/${main.id}/${person?.id ?? ''}`
   const actor = main.player || ['part', 'letter', 'gift', 'return'].includes(main.tag) ? cast(world, main)[0] : person
@@ -1185,6 +1296,7 @@ export function chapter(world, day = world.day, focusId = null) {
   else if (main.tag === 'bell') result = bellChapter(world, main)
   else if (main.tag === 'plan' && main.arc) result = undertaking(world, main, day)
   else if (main.tag === 'echo' && main.origin) result = oldKindness(world, main)
+  else if (world.rules >= 4 && main.tag === 'business' && main.deal) result = businessChapter(world, main, day)
   else result = retell(world, main, person ?? cast(world, main)[0])
   if (main.day !== day) result.title = `旧事 · ${result.title}`
   return result

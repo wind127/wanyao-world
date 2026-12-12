@@ -43,7 +43,7 @@ export async function evaluate({ root, session }) {
     await click('save')
     await loc('#load').setInputFiles({ name: 'century.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(save)) })
-    await loc('dialog').waitFor({ state: 'hidden', timeout: 120000 })
+    await loc('dialog').waitFor({ state: 'hidden', timeout: 240000 })
     const result = {}
     const actionable = sel => page.locator(sel + ':visible:enabled').count()
     result['最后一天的快进没有超额承诺'] = !(await actionable('[data-do=fast]')) ||

@@ -1,4 +1,5 @@
 import { advance } from './engine.js'
+import { afterDay } from './social.js'
 
 // Only decisions go into the save. Routes, prices and possible companions
 // are checked again when the player returns from another person's story.
@@ -194,7 +195,7 @@ export function ringBell(w, optionId) {
   pei.coins -= choice.cost
   if (!choice.action) pei.last = w.day + 1
   const wishes = pei.wishes
-  const today = advance(w, choice.action ? { personId: 'pei', id: choice.action } : null)
+  const today = advance(w, choice.action ? { personId: 'pei', id: choice.action } : null, true)
   if (optionId === 'pay') source.prosperity = cap(source.prosperity + 3)
   const actors = [pei]
   const report = choice.report + (s.stage === 'done' ? finish(w, s, optionId, actors) : '')
@@ -226,5 +227,6 @@ export function ringBell(w, optionId) {
     if (p.memories.length > 12) p.memories.shift()
     p.last = w.day
   }
+  if (w.rules>=4) afterDay(w,today)
   return today
 }

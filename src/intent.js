@@ -1,3 +1,5 @@
+import { affinity as socialAffinity, startingMind } from './social.js'
+
 // Every undertaking has a portable object. A merchant can take a pot along
 // if daily travel moves them between chapters. Each row contains a purpose,
 // an opening, a concrete snag, an attempted remedy and two possible ends.
@@ -57,7 +59,7 @@ function draw(w, p, cycle, purpose, size) {
   return ((value ^ (value >>> 16)) >>> 0) % size
 }
 
-function objective(w, p, loc, number) {
+function objective(w, p, loc, number, mind = w.rules >= 4 ? p.mind : null) {
   const low = p.coins < loc.price * 7
   const demand = loc.food < 36 || loc.price >= 5
   const distressed = adverse(w) && !loc.levee
@@ -68,6 +70,15 @@ function objective(w, p, loc, number) {
     water: (distressed ? 8 : 0) + (p.generous && !loc.levee ? 2 : 0),
     trace: (p.place !== p.home ? 4 : 0) + (p.kind === '妖' ? 2 : 0)
   }
+  if (mind) {
+    const { duty, fear, ambition, resolve } = mind
+    urge.trade += (ambition - 50) / 5 - (fear - 50) / 9
+    urge.craft += (resolve - 50) / 8 + (fear - 50) / 8
+    urge.food += (duty - 50) / 5 + (fear - 50) / 9
+    urge.water += (fear - 50) / 6 + (duty - 50) / 11
+    urge.trace += (resolve - 50) / 6
+    if (p.plan?.outcome === 'lost') urge[p.plan.kind] += Math.max(0, (resolve - 50) / 2)
+  }
   let best = -Infinity, kind
   for (const k of kinds) {
     const vocation = subjects[k].test(p.goal + p.role) || affinity[p.id]?.includes(k)
@@ -77,6 +88,8 @@ function objective(w, p, loc, number) {
   }
   let index = draw(w, p, number, 'subject', scenes[kind].length)
   if (number === 1 && signature[p.id] && !(demand || low || distressed)) [kind, index] = signature[p.id]
+  const retry = mind && mind.resolve >= 66 && p.plan?.outcome === 'lost' && p.plan.kind === kind
+  if (retry && scenes[kind][p.plan.index]) index = p.plan.index
   const reason = {
     trade: low ? '手边的铜钱不够买七日口粮' : p.bold ? '想趁集市抢个头彩' : '想替自己的心愿攒些本钱',
     craft: '想用手艺省下一笔置办钱',
@@ -84,10 +97,11 @@ function objective(w, p, loc, number) {
     water: distressed ? '水势反常，堤边又没有防备' : '想给靠水吃饭的人留条稳当路',
     trace: p.place !== p.home ? '人在外乡，正好找人探听旧事' : '旧物里或许藏着旁人记不清的来路'
   }[kind]
-  return { kind, index, reason, label: scenes[kind][index][0] }
+  return { kind, index, reason: retry ? '上回没办成，心里一直放不下，想换个法子再试' : reason,
+    label: scenes[kind][index][0] }
 }
 
-function companion(w, p, plan, method) {
+function companion(w, p, plan, method, options) {
   let candidate = '', score = -Infinity
   for (const q of w.people) {
     if (q.place !== p.place || q.id === p.id || q.last === w.day) continue
@@ -96,7 +110,8 @@ function companion(w, p, plan, method) {
     const known = q.id === p.ally || q.id === p.partner
     const merit = (q.id === plan.helper ? 120 : 0) + (known ? 22 : 0) + trust / 2 +
       (q.faction === p.faction ? 8 : 0) + (subjects[plan.kind].test(q.role) ? 15 : 0) +
-      (method === 'share' && q.coins < 25 ? 36 : 0)
+      (method === 'share' && q.coins < 25 ? 36 : 0) +
+      (w.rules >= 4 && options.network !== false ? socialAffinity(p, q.id, options.rumors !== false) : 0)
     if (merit > score) { score = merit; candidate = q.id }
   }
   return candidate
@@ -104,27 +119,33 @@ function companion(w, p, plan, method) {
 
 // Pure and also used by pursue(). No mutations, UI strings or generated
 // narrative are required to compare strategy, spending and collaboration.
-export function decidePlan(w, p) {
+export function decidePlan(w, p, options = {}) {
   const loc = here(w, p)
+  const mind = w.rules >= 4 ? (options.mind === false ? startingMind(p) : p.mind) : null
   const continuing = p.plan?.stage === 1 || p.plan?.stage === 2
   const number = continuing ? p.plan.number : (p.plan?.number || 0) + 1
-  const plan = continuing ? p.plan : objective(w, p, loc, number)
+  const plan = continuing ? p.plan : objective(w, p, loc, number, mind)
   const stage = continuing ? plan.stage + 1 : 1
   const spare = Math.max(0, p.coins - 2 * loc.price)
   const moved = continuing && plan.site !== p.place
   const setback = adverse(w) || moved || loc.price >= 5
+  // A shock can overrule temperament. Never spend the food reserve, even
+  // for the strongest ambition, and do not rush a second stage in a flood.
+  const cautious = mind && mind.fear >= 68
+  const share = !cautious && (mind ? mind.duty >= (p.generous ? 45 : 65) : p.generous)
+  const rush = !cautious && (mind ? mind.ambition >= (p.bold ? 47 : 69) : p.bold)
   let reason = plan.reason, method, cost = 0
   if (stage === 1) {
     if (spare < 3 || p.hunger) method = 'labor'
-    else if (p.generous) method = 'share'
-    else if (p.bold) method = 'rush'
+    else if (share) method = 'share'
+    else if (rush) method = 'rush'
     else method = 'steady'
     cost = Math.min(spare, { labor: 0, share: 5, rush: 8, steady: 3 }[method])
     if (method === 'labor') reason = '手头只够留口粮，得拿工夫抵钱'
   } else if (stage === 2) {
     if (spare < 2 || p.hunger) { method = 'patch'; reason = '钱得留着吃饭，只能利用旧料' }
-    else if (p.generous) { method = 'share'; reason = '愿意让帮工也挣一份脚钱' }
-    else if (p.bold && !setback) { method = 'rush'; reason = '不愿把先机让给别人' }
+    else if (share) { method = 'share'; reason = '愿意让帮工也挣一份脚钱' }
+    else if (rush && !setback) { method = 'rush'; reason = '不愿把先机让给别人' }
     else if (moved) { method = 'adapt'; reason = '换了地方，旧法子未必合用' }
     else { method = 'steady'; reason = setback ? '眼下行情不稳，宁肯多试一遍' : '上回的纰漏得补齐' }
     cost = Math.min(spare, { patch: 0, share: 4, rush: 2, adapt: 3, steady: 3 }[method])
@@ -138,13 +159,13 @@ export function decidePlan(w, p) {
       }[plan.kind]
   }
   const ask = stage === 2 || (stage === 1 && method === 'share') || (stage === 3 && plan.helper)
-  const other = ask ? companion(w, p, plan, method) : ''
+  const other = ask && !options.skipCompanion ? companion(w, p, plan, method, options) : ''
   return { kind: plan.kind, label: plan.label, index: plan.index, number, stage,
     reason, method, cost, companion: stage === 3 && other !== plan.helper ? '' : other, moved }
 }
 
 export function initPlans(w) {
-  if (w.rules !== 3) return
+  if (!(w.rules >= 3)) return
   for (const p of w.people) {
     const { kind, index, label, reason } = objective(w, p, here(w, p), 1)
     p.plan = { kind, index, label, reason, id: p.id + '-1', number: 0, stage: 0,
@@ -238,8 +259,55 @@ function settle(w, p, loc, choice, plan) {
   return '消息捎回了' + org.name + '。'
 }
 
+// Cite only changes that survive a paired test at this exact decision.
+// An old report can still guide a decision after the newspaper has expired.
+// Store identifiers, never references to another entire scene or person.
+function traceChoice(w, p, choice) {
+  const { stage, companion: chosen } = choice
+  if (stage === 3) return
+  const name = id => w.people.find(q => q.id === id).name
+  if (chosen && p.ripples.length) {
+    const plain = decidePlan(w, p, { rumors:false }).companion
+    if (chosen !== plain) {
+      for (let i = p.ripples.length - 1; i >= 0; i--) {
+        const r = p.ripples[i]
+        if (r.target !== (r.delta > 0 ? chosen : plain)) continue
+        const note = r.delta > 0 ? '听' + name(r.via) + '夸过' + name(chosen) :
+          '听' + name(r.via) + '讲了' + name(plain) + '的事，换请' + name(chosen)
+        choice.reason += '。' + note
+        return { type:'rumor', day:r.day, eventId:r.eventId, via:r.via, target:r.target, delta:r.delta }
+      }
+    }
+  }
+  const edge = chosen && p.network.find(t => t.id === chosen)
+  if (edge && chosen !== decidePlan(w,p,{ network:false }).companion) {
+    choice.reason += '。有' + edge.label + name(chosen) + '在身边，搭手也放心'
+    return { type:edge.kind, day:edge.day, eventId:edge.eventId, target:chosen }
+  }
+  // Test the latest shift of each trait independently. A fresh change may
+  // cancel an older one, so never assign causality by chronology alone.
+  const seen = new Set()
+  for (let i = p.turns.length - 1; i >= 0; i--) {
+    const t = p.turns[i]
+    if (seen.has(t.key)) continue
+    seen.add(t.key)
+    const back = { ...p, mind:{ ...p.mind, [t.key]:t.before } }
+    const alt = decidePlan(w,back,{skipCompanion:true})
+    if (choice.kind === alt.kind && choice.method === alt.method) continue
+    const why = {
+      fear:['手里的本钱，还是留点余地好', '心里的顾虑少了些'],
+      duty:['也想顾一顾旁人的难处', '眼下得先顾自己'],
+      ambition:['有了些底气，还想多挣一份', '不急着挣钱了'],
+      resolve:['心里还有些不甘', '旧事放下了，正好换个活计']
+    }[t.key][Number(t.after < t.before)]
+    choice.reason += '。' + why
+    return { type:'mind', day:t.day, eventId:t.eventId, key:t.key, before:t.before, after:t.after }
+  }
+}
+
 function enact(w, p, record) {
   const choice = decidePlan(w, p)
+  const influence = w.rules >= 4 && traceChoice(w,p,choice)
   const { kind, index, label, stage, reason, cost, method, number } = choice
   const loc = here(w, p)
   const helper = choice.companion && w.people.find(q => q.id === choice.companion)
@@ -284,6 +352,7 @@ function enact(w, p, record) {
   const e = record(w, categories[kind], p.place, helper ? [p, helper] : [p],
     title, text, stage === 3 ? 4 : stage + 1, false, 'plan')
   e.arc = { id: plan.id, kind, label, stage, outcome, reason, previous: plan.previous, method, cost }
+  if (influence) e.arc.influence = influence
   const wait = stage === 3 ? 150 + draw(w, p, number, 'cool', 60) : 4 + draw(w, p, number, stage, 5)
   p.plan = { ...plan, kind, label, index, number, stage, method, reason, outcome,
     previous: e.id, ready: w.day + wait, helper: choice.companion, site: p.place }
@@ -292,7 +361,7 @@ function enact(w, p, record) {
 
 export function pursue(w, record, limit = 2) {
   const events = []
-  if (w.rules !== 3 || w.day === 1 || limit < 1) return events
+  if (!(w.rules >= 3) || w.day === 1 || limit < 1) return events
   // Keep the roster in its original order. Plans in motion and pressing
   // needs go first, but a long wait eventually outweighs either priority.
   const due = []

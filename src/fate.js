@@ -99,6 +99,7 @@ function eventRow(w, people, p, e) {
   const reader = e.actors.includes(p.id) ? p.id : e.actors[0]
   const contacts = [...new Set([...e.actors, e.recipient])].filter(id => id !== p.id && people.has(id))
   const reason = e.arc?.reason
+  const cause = e.arc?.influence
   const tag = e.arc ? stateOf(e.arc) : e.tag === 'echo' ? '旧事回音' : e.player ? '亲历' : e.kind
   const links = join(contacts, id => btn(diary(id), people.get(id).name + '的命书', 'link'))
   return `<li class="fate-node">
@@ -109,6 +110,8 @@ function eventRow(w, people, p, e) {
     <div class="fate-sources">${read(e.day, icon('news') + '当日日报')}
       ${reader ? btn('book:' + e.day + ':' + reader, icon('book') +
         (p.id === reader ? '当日话本' : people.get(reader).name + '话本'), 'link') : ''}
+      ${cause?.day ? read(cause.day,'缘起 · 第 '+cause.day+' 日') : ''}
+      ${w.market && (cause || e.deal) ? btn('lab:'+reader+':'+(e.deal?'estate':'network'),e.deal?'查今日家业':'查今日人脉','link') : ''}
       ${e.origin ? read(e.origin.day, '翻回第 ' + e.origin.day + ' 日') : ''}${links}
     </div>
   </li>`
@@ -147,7 +150,7 @@ function pagination(id, filter, groups, index) {
 
 export function fateView(game, page) {
   const { w } = game
-  if (w.rules !== 3) return '<p>此卷没有命书。新开一局即可翻阅。</p>'
+  if (!(w.rules >= 3)) return '<p>此卷没有命书。新开一局即可翻阅。</p>'
   const people = new Map(w.people.map(p => [p.id, p]))
   const p = people.get(page.arg)
   if (!p) return '<p>未找到此人，请到众生录中另选一位。</p>'

@@ -42,11 +42,11 @@ const heading = e => `<em class="kind ${mood(e.kind)}">${e.kind}</em>${e.player 
 const finalNotice = () => '<p>百年卷终。仍可翻阅旧闻、导出存档，或重返旧日继续游历。</p>' + btn('save','存档与新世界','primary')
 
 export function nav() {
-  const tabs = [['map','山河图'],['people','众生录'],['fate','命书'],['faction','势力志'],
+  const tabs = [['map','山河<span class="tiny-tab">图</span>'],['people','众生<span class="tiny-tab">录</span>'],['fate','命书'],['faction','势力<span class="tiny-tab">志</span>'],
     ['news','<span class="long-tab">万妖山</span>日报'],['book','话本<span class="long-tab">阁</span>'],
-    ['fork','<span class="long-tab">平行</span>推演']]
+    ['fork','<span class="long-tab">平行</span>推演'],['lab','实验室']]
   return `<div class="brand"><span>万妖山</span><i>鹭江</i></div>
-  <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + '<span>'+name+'</span>', id === 'map' ? 'on' : '',id==='fork'?'aria-label="平行推演"':''))}</nav>
+  <nav>${join(tabs, ([id, name]) => btn(id, icon(id) + '<span>'+name+'</span>', id === 'map' ? 'on' : '',id==='fork'?'aria-label="平行推演"':id==='lab'?'aria-label="世界实验室"':''))}</nav>
   <div class="tools">${tool('save','save','存档与新世界')}${tool('help','help','游玩指南')}${document.fullscreenEnabled ? tool('full','expand','切换全屏') : ''}</div>`
 }
 
@@ -141,14 +141,16 @@ export function personView(game, p) {
     <div class="row">${link('place:'+p.place,icon('pin')+region(w,p.place))}${link('faction:'+p.faction, get(w.factions,p.faction).name)}<small>${p.coins} 文</small></div></div></div>
     <p>${p.bio}</p>
     <div class="row actions">${w.day>=LIMIT ? '' : btn((role===p.id?'act:':'play:')+p.id,role===p.id?'今日行动':'扮演'+p.name,'primary')}
-    ${w.rules===3?btn('fate:'+p.id,icon('fate')+'翻命书','soft'):''}
+    ${w.rules>=3?btn('fate:'+p.id,icon('fate')+'翻命书','soft'):''}
     ${btn('book:'+w.day+':'+p.id,'读人物话本','soft')}${role===p.id?link('leave','回到旁观'):''}</div>
-    ${w.rules===3?`<div class="life-lead">${link('fate:'+p.id,(p.plan.stage===3?'最近一桩事':'眼下打算')+' · '+p.plan.label+icon('right'))}
+    ${w.rules>=4?`<div class="life-lead">${link('lab:'+p.id+':network',icon('lab')+'心境与人脉')}${link('lab:'+p.id+':estate',p.social+' · 查家业'+icon('right'))}</div>`:''}
+    ${w.rules>=3?`<div class="life-lead">${link('fate:'+p.id,(p.plan.stage===3?'最近一桩事':'眼下打算')+' · '+p.plan.label+icon('right'))}
     ${link('fork:'+p.id,icon('fork')+'平行推演')}</div>`:link('fork:'+p.id,'平行推演')}
     <div class="wish">${section('心愿',`<small>${p.wishes ? '已获资助 '+p.wishes+' 回 · ' : ''}进度 ${Math.min(100,p.progress)}%</small>`)}
     ${p.goal}${meter(p.progress)}
     ${w.rules>=2 ? `<small class="ledger">心愿积蓄 ${p.invested} 文，曾取回 ${p.drawn??0} 文买粮。
       ${w.day>1?'当日存入 '+p.lastInvestment+' 文，生活开支 '+p.outlay+' 文，饭钱另计。':''}</small>` : ''}
+    ${p.relief?`<small class="ledger">第 ${p.relief.day} 日在${region(w,p.relief.place)}领到一份应急粮，自付 ${p.relief.self} 文，各家合补 ${p.relief.aid} 文。</small>`:''}
     <details><summary>藏在心里的事</summary>${p.secret}。</details></div>
     ${section('交情', '<small>从疏远到亲近，范围为 −100 到 100</small>')}
     <div class="ties">${join(bonds,([id,n]) => {
@@ -202,8 +204,9 @@ export function eventView(w, e, receipt) {
   }
   return `<div class="row">${heading(e)}<small>第 ${e.day} 日 · ${e.weather}</small>${link('place:'+e.place,region(w,e.place))}</div>
     <h2 class="headline">${e.title}</h2><p class="passage">${e.text}</p>${result}
+    ${e.deal?`<div class="life-lead">${link('lab:'+e.actors[0]+':estate',icon('lab')+'查今日家业与欠款')}${link('fork:'+e.actors[0],'平行推演')}</div>`:''}
     ${e.arc?`<div class="life-lead">${link('fate:'+e.actors[0]+':plans~0',icon('fate')+e.arc.label+' · '+['','起意','转折','收尾'][e.arc.stage])}
-      <small>${e.arc.reason}</small></div>`:''}
+      <small>${e.arc.reason}</small>${e.arc.influence?.day?link('news:'+e.arc.influence.day,'缘起 · 第 '+e.arc.influence.day+' 日'):''}</div>`:''}
     ${e.origin?`<div class="life-lead">${link('news:'+e.origin.day,'翻到第 '+e.origin.day+' 日 · '+(e.origin.tag==='gift'?'那笔接济':'当年的旧约'))}
       ${link('fate:'+e.actors[0]+':memory~0','查看命书')}</div>`:''}
     <div class="row">${join(e.actors,id=>personLink(get(w.people,id)))}</div>
@@ -215,9 +218,12 @@ function options(list, type) {
 }
 export function actionView(w, p) {
   const list = choices(w,p.id)
+  const business = list.filter(a=>a.id.startsWith('biz-'))
   return `<div class="row">${personLink(p)}<small>${region(w,p.place)} · ${p.coins} 文</small>${link('leave','退出扮演')}</div>
     <p>${p.goal}。<br><small>选择一次行动，众生随你度过一日。直接推演会让人物自行决定。</small></p>
-    ${options(list.filter(a=>!a.id.startsWith('move-')),'choice')}
+    ${options(list.filter(a=>!a.id.startsWith('move-')&&!a.id.startsWith('biz-')),'choice')}
+    ${w.market ? section('经营与借贷',link('lab:'+p.id+':estate',p.social+' · 查家业')) +
+      (business.length ? options(business,'choice') : empty('此地暂无合适的买卖。换个地方或过几日再试。')) : ''}
     ${section('动身远行')}${options(list.filter(a=>a.id.startsWith('move-')),'choice')}`
 }
 

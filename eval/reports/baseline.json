@@ -1,11 +1,11 @@
 {
-  "schema": 2,
+  "schema": 3,
   "profile": "full",
-  "release": "880d7599705a767a65abf09dbd1495bc3d6238a6",
+  "release": "92f376c707458a338cf5a86596a86b1b44957add",
   "build": {
-    "version": "1.1.0",
-    "code": "86f10d8eb6346d4d5b42a376039bbfca4b39ae2fa8c2f84c655a611675be1f62",
-    "html": "0a4d52661828a00c4eabbd17d4e6f5b510f412ef34c591d09ccca127da421fd6"
+    "version": "2.0.0",
+    "code": "2041153f45f48e9e41221102ff24a897ddcb2658c0336cdeaf7a2c7ce96a31f6",
+    "html": "8b77d921cec04111aa11dff9651929dc291f80cb2457c14904e820bc3453012b"
   },
   "plan": {
     "days": 1080,
@@ -20,7 +20,7 @@
       914003
     ]
   },
-  "evaluator": "08233a236f36bca34918bd219025d0fc5ea5ed58fc18d5b5e535a2b8b7f3d82d",
+  "evaluator": "efda32c2889c69dfd7d6053b0a1b5a410bc74a563b80937c00e8e6d08f5b8b85",
   "env": {
     "node": "v22.17.1",
     "platform": "win32",
@@ -54,7 +54,7 @@
     {
       "id": "world.hostility",
       "label": "盟友或伴侣最长连续负交情",
-      "value": 14,
+      "value": 12,
       "op": "<=",
       "limit": 90,
       "unit": "日",
@@ -76,7 +76,7 @@
     {
       "id": "world.silence",
       "label": "最长连续缺席",
-      "value": 17,
+      "value": 18,
       "op": "<=",
       "limit": 29,
       "unit": "日",
@@ -98,7 +98,7 @@
     {
       "id": "world.mobility",
       "label": "最少实际出行居民",
-      "value": 97,
+      "value": 99,
       "op": ">=",
       "limit": 80,
       "unit": "人",
@@ -109,7 +109,7 @@
     {
       "id": "world.saturation",
       "label": "繁荣与声势触顶触底占比",
-      "value": 0.012,
+      "value": 0.003,
       "op": "<=",
       "limit": 5,
       "unit": "%",
@@ -120,7 +120,7 @@
     {
       "id": "world.wealth",
       "label": "期末前十人余钱份额峰值",
-      "value": 17.045,
+      "value": 20.483,
       "op": "<=",
       "limit": 40,
       "unit": "%",
@@ -131,45 +131,45 @@
     {
       "id": "world.cash",
       "label": "末季最低周转吃紧人数",
-      "value": 0,
+      "value": 16,
       "op": ">=",
       "limit": 1,
       "unit": "人",
       "severity": "watch",
       "note": "每种子末90日内至少一天不足25文的居民去重人数。零表示低余钱条件未触发，不要求制造贫困。",
-      "pass": false
+      "pass": true
     },
     {
       "id": "world.hunger",
       "label": "最长连续饥饿",
-      "value": 1,
+      "value": 3,
       "op": "<=",
       "limit": 7,
       "unit": "日",
       "severity": "quality",
-      "note": "逐人统计日终饥饿值持续为正的日数，含恢复期。共71人日。",
+      "note": "逐人统计日终饥饿值持续为正的日数，含恢复期。共562人日。",
       "pass": true
     },
     {
       "id": "world.aid",
       "label": "记住接济带来的还款率增量",
-      "value": 50,
+      "value": 47.917,
       "op": ">=",
       "limit": 15,
       "unit": "个百分点",
       "severity": "quality",
-      "note": "同一接济后只移除对照组受助者的该条记忆。18日内向原出资者首次还款，重复获赠时截止。48对中保留组24次，对照组0次。",
+      "note": "同一接济后只移除对照组受助者的该条记忆。18日内向原出资者首次还款，重复获赠时截止。48对中保留组23次，对照组0次。",
       "pass": true
     },
     {
       "id": "world.dike",
       "label": "灾日修堤比接活多留的粮",
-      "value": 10.172,
+      "value": 11.625,
       "op": ">=",
       "limit": 9,
       "unit": "份",
       "severity": "quality",
-      "note": "每种子取相隔至少14天的前8个自然水旱日，同人同地、原先无堤防、同水位。64对比较日终存粮均差，目标含直接添粮六份和至少一半减灾量。",
+      "note": "每种子取相隔至少14天的前8个自然水旱日，同人同地、原先无堤防、同水位。即使快速组也追踪到第8次，最迟第1080日。64对比较日终存粮均差，目标含直接添粮六份和至少一半减灾量。",
       "pass": true
     },
     {
@@ -230,45 +230,45 @@
     {
       "id": "story.observerRepeat",
       "label": "旁观话本正文雷同率",
-      "value": 14.72,
+      "value": 11.49,
       "op": "<=",
       "limit": 20,
       "unit": "%",
       "severity": "quality",
-      "note": "去掉取材原文、人地名、势力、数字标点，连续五字集合与此前29篇任一篇重合达较短集合的60%计一次，含首篇，各种子单独计（424/2880）。",
+      "note": "去掉取材原文、人地名、势力、数字标点，连续五字集合与此前29篇任一篇重合达较短集合的60%计一次，含首篇，各种子单独计（331/2880）。",
       "pass": true
     },
     {
       "id": "story.roleRepeat",
       "label": "连续扮演正文雷同率",
-      "value": 3.23,
+      "value": 3.33,
       "op": "<=",
       "limit": 25,
       "unit": "%",
       "severity": "quality",
-      "note": "同一判据，裴野、白栀、沈雁回、石大有各轮换行动30日，按角色与种子分组（31/960）。",
+      "note": "同一判据，裴野、白栀、沈雁回、石大有各轮换行动30日，按角色与种子分组（32/960）。",
       "pass": true
     },
     {
       "id": "story.workRepeat",
       "label": "连续接活正文雷同率",
-      "value": 19.17,
+      "value": 19.58,
       "op": "<=",
       "limit": 65,
       "unit": "%",
       "severity": "quality",
-      "note": "同一判据，每种子裴野连续30日接同一类急差，分组统计（46/240）。",
+      "note": "同一判据，每种子裴野连续30日接同一类急差，分组统计（47/240）。",
       "pass": true
     },
     {
       "id": "story.openingRepeat",
       "label": "旁观话本首段复用率",
-      "value": 18.92,
+      "value": 14.51,
       "op": "<=",
       "limit": 25,
       "unit": "%",
       "severity": "watch",
-      "note": "首段去名、数字与标点，逐日对比同种子此前29篇，完全相同计一次（545/2880）。",
+      "note": "首段去名、数字与标点，逐日对比同种子此前29篇，完全相同计一次（418/2880）。",
       "pass": true
     },
     {
@@ -279,7 +279,7 @@
       "op": "==",
       "unit": "处",
       "severity": "hard",
-      "note": "由 1.0 与 1.1 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性。核验 8 例。",
+      "note": "由 1.0、1.1 与 2.0 各生成四份存档，含跨年听铃。验导出字段、全世界与年鉴摘要和再过三十日的一致性。核验 12 例。",
       "pass": true
     },
     {
@@ -335,6 +335,138 @@
       "unit": "处",
       "severity": "hard",
       "note": "模拟两窗口交错写入、容量不足、损坏内容和禁止访问，核对原始数据或恢复提示。核验 4 例。",
+      "pass": true
+    },
+    {
+      "id": "life.truth",
+      "label": "事件链、回音或命书失真",
+      "value": 0,
+      "limit": 0,
+      "unit": "处",
+      "op": "==",
+      "severity": "hard",
+      "note": "逐节点验证主角、顺序、前因、花费、结果、旧恩来源和人物索引，另抽查每个世界一条故事的原始报道。共 12792 个筹划节点，2683 次回音。",
+      "pass": true
+    },
+    {
+      "id": "life.coverage",
+      "label": "有完整三阶段经历的最少人数",
+      "value": 100,
+      "limit": 90,
+      "unit": "人",
+      "op": ">=",
+      "severity": "quality",
+      "note": "按首位行动者去重，跨种子取最小。合计 4237 条完整故事，其中 468 条未成。",
+      "pass": true
+    },
+    {
+      "id": "life.genres",
+      "label": "完整故事最少题材数",
+      "value": 5,
+      "limit": 4,
+      "unit": "种",
+      "op": ">=",
+      "severity": "quality",
+      "note": "只数走到第三阶段的不同题材。",
+      "pass": true
+    },
+    {
+      "id": "life.both",
+      "label": "同时出现成功与受挫的世界",
+      "value": 8,
+      "limit": 8,
+      "unit": "个",
+      "op": ">=",
+      "severity": "quality",
+      "note": "每个世界都要出现两种收束。",
+      "pass": true
+    },
+    {
+      "id": "life.variety",
+      "label": "跨世界首次经历差异率",
+      "value": 88.89,
+      "limit": 10,
+      "unit": "%",
+      "op": ">=",
+      "severity": "quality",
+      "note": "逐对比较同名人物首次办完的事与结果，任一不同计一次。共 2800 对有结局的记录。",
+      "pass": true
+    },
+    {
+      "id": "life.trait",
+      "label": "性格改变实际投入或同行者",
+      "value": 100,
+      "limit": 20,
+      "unit": "%",
+      "op": ">=",
+      "severity": "quality",
+      "note": "保持开局全状态不变，仅切换好强和热心两项倾向。对照实际决策函数，花费或同行者不同才计入。共 800/800 人次。",
+      "pass": true
+    },
+    {
+      "id": "life.source",
+      "label": "记忆实验失配或无因回音",
+      "value": 0,
+      "limit": 0,
+      "unit": "处",
+      "op": "==",
+      "severity": "hard",
+      "note": "第 2 日真实接济，330 日后核验旧报与短期记忆已过期，长期条目仍在。对照组只移除该条目，禁止再对它产生回响。",
+      "pass": true
+    },
+    {
+      "id": "life.long",
+      "label": "跨年记恩的回响率增量",
+      "value": 75,
+      "limit": 50,
+      "unit": "个百分点",
+      "op": ">=",
+      "severity": "quality",
+      "note": "观察受助者到赠与后第 450 日，须明确引用原事件且给原出资者六文钱。保留组 18/24，移除组 0/24。",
+      "pass": true
+    },
+    {
+      "id": "fork.replay",
+      "label": "双卷与独立重演分歧",
+      "value": 0,
+      "op": "==",
+      "limit": 0,
+      "unit": "处",
+      "note": "24 对。从存档按原选择重演至分岔日，分别按正常行动重走两卷，核对钱、地点、完整世界、命书、年鉴与再读档续行。",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "fork.split",
+      "label": "共同与独有事件划分错误",
+      "value": 0,
+      "op": "==",
+      "limit": 0,
+      "unit": "处",
+      "note": "24 对。合并共同与独有记录应还原各卷事实，两卷独有部分不重合。",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "fork.isolation",
+      "label": "原卷或另一卷被改写",
+      "value": 0,
+      "op": "==",
+      "limit": 0,
+      "unit": "处",
+      "note": "24 对。甲卷多走一天，乙卷和原卷完整状态应不变。",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "fork.impact",
+      "label": "期末仍有可见差异的配对",
+      "value": 100,
+      "op": ">=",
+      "limit": 50,
+      "unit": "%",
+      "severity": "quality",
+      "note": "比较两卷期末当事人的收支、计划、人情和七地状态。24/24 对仍有差异。含后续天气与偶遇的影响。",
       "pass": true
     },
     {
@@ -426,20 +558,64 @@
       "pass": true
     },
     {
+      "id": "play.book",
+      "label": "命书追踪、换人与查证",
+      "note": "离线追踪裴野一年，再切到白栀，核对日报与人物话本的日期、参与人及见闻题名。",
+      "value": 1,
+      "op": "==",
+      "limit": 1,
+      "unit": "项",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "play.preview",
+      "label": "平行推演不改原卷",
+      "note": "由命书带入人物，回到十一日前试演九十天，展开原文，退出刷新后导出原卷逐字比对。",
+      "value": 1,
+      "op": "==",
+      "limit": 1,
+      "unit": "项",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "play.adopt",
+      "label": "接续与原卷恢复",
+      "note": "接续甲卷后刷新，与独立逐日模拟的导出结果逐字比对，再换回上一卷复核。",
+      "value": 1,
+      "op": "==",
+      "limit": 1,
+      "unit": "项",
+      "severity": "hard",
+      "pass": true
+    },
+    {
+      "id": "play.fit",
+      "label": "三宽度版式与离线错误",
+      "note": "在 1366、390、320 像素宽度下检查命书、分支和结果页横向溢出、脚本报错及网络请求。",
+      "value": 1,
+      "op": "==",
+      "limit": 1,
+      "unit": "项",
+      "severity": "hard",
+      "pass": true
+    },
+    {
       "id": "perf.size",
       "label": "离线单页体积",
-      "value": 2.28,
+      "value": 2.36,
       "op": "<=",
       "limit": 3,
       "unit": "MiB",
       "severity": "watch",
-      "note": "打包后 index.html 文件共 2389490 字节，含图片与样式。",
+      "note": "打包后 index.html 文件共 2470202 字节，含图片与样式。",
       "pass": true
     },
     {
       "id": "perf.simulation",
       "label": "连续推演",
-      "value": 444.85,
+      "value": 571.11,
       "limit": 1000,
       "op": "<=",
       "unit": "ms",
@@ -450,7 +626,7 @@
     {
       "id": "perf.restore",
       "label": "读档恢复",
-      "value": 554.41,
+      "value": 487.49,
       "limit": 1000,
       "op": "<=",
       "unit": "ms",
@@ -461,7 +637,7 @@
     {
       "id": "perf.history",
       "label": "冷查旧报",
-      "value": 143.97,
+      "value": 107.64,
       "limit": 300,
       "op": "<=",
       "unit": "ms",
@@ -477,79 +653,329 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 13,
+        "longestHostile": 11,
         "maxSilence": 16,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 5,
-        "negativePartnerDays": 151,
+        "hungryDays": 8,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 94,
         "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 19,
         "wealth": [
           {
             "day": 30,
-            "p10": 67,
-            "p50": 120.5,
-            "p90": 169,
-            "top10Pct": 24.033,
-            "medianMeals": 33.125
+            "p10": 61,
+            "p50": 112.5,
+            "p90": 163,
+            "top10Pct": 24.128,
+            "medianMeals": 31.75
           },
           {
             "day": 360,
-            "p10": 51,
-            "p50": 89,
-            "p90": 160,
-            "top10Pct": 19.026,
-            "medianMeals": 23.833
+            "p10": 26,
+            "p50": 108,
+            "p90": 154,
+            "top10Pct": 17.305,
+            "medianMeals": 27.875
+          },
+          {
+            "day": 720,
+            "p10": 9,
+            "p50": 79.5,
+            "p90": 124,
+            "top10Pct": 20.602,
+            "medianMeals": 24
+          },
+          {
+            "day": 1080,
+            "p10": 16,
+            "p50": 84.5,
+            "p90": 128,
+            "top10Pct": 17.934,
+            "medianMeals": 23.375
+          }
+        ],
+        "aidTrials": 6,
+        "paid": 4,
+        "controlPaid": 0,
+        "invalidAid": 0,
+        "dikeTrials": 8,
+        "extraFood": 102,
+        "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 17,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 79,
+            "repair": 39,
+            "work": 27,
+            "delta": 12
+          },
+          {
+            "day": 41,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 81,
+            "repair": 61,
+            "work": 49,
+            "delta": 12
+          },
+          {
+            "day": 55,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 95,
+            "repair": 44,
+            "work": 32,
+            "delta": 12
+          },
+          {
+            "day": 88,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 85,
+            "repair": 52,
+            "work": 31,
+            "delta": 21
+          },
+          {
+            "day": 106,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 83,
+            "repair": 38,
+            "work": 26,
+            "delta": 12
+          },
+          {
+            "day": 121,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 83,
+            "repair": 61,
+            "work": 49,
+            "delta": 12
+          },
+          {
+            "day": 143,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 60,
+            "work": 49,
+            "delta": 11
+          },
+          {
+            "day": 387,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 83,
+            "repair": 46,
+            "work": 36,
+            "delta": 10
+          }
+        ],
+        "silentExample": {
+          "id": "town11",
+          "day": 68
+        },
+        "aidExample": {
+          "day": 2,
+          "giver": "pei",
+          "recipient": "ferry6",
+          "paid": true,
+          "control": false
+        },
+        "hostileExample": {
+          "id": "dye7",
+          "peer": "dye6",
+          "field": "partner",
+          "day": 428,
+          "score": -20
+        },
+        "weather": [
+          "晴",
+          "大雨",
+          "细雨",
+          "多云",
+          "江雾",
+          "酷暑",
+          "北风",
+          "落雪"
+        ],
+        "places": 7,
+        "visitors": 100,
+        "travelDays": 1080,
+        "seasons": 4,
+        "prices": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dikeExample": {
+          "day": 387,
+          "actor": "pei",
+          "place": "ferry",
+          "water": 83,
+          "delta": 10
+        }
+      },
+      {
+        "seed": 0,
+        "days": 1080,
+        "boundary": 0,
+        "invalidBonds": 0,
+        "longestHostile": 10,
+        "maxSilence": 16,
+        "hungryDays": 96,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 50,
+        "negativeAllyDays": 0,
+        "firstMonth": 100,
+        "poorestQuarter": 20,
+        "wealth": [
+          {
+            "day": 30,
+            "p10": 64,
+            "p50": 100,
+            "p90": 154,
+            "top10Pct": 25.562,
+            "medianMeals": 22.025
+          },
+          {
+            "day": 360,
+            "p10": 44,
+            "p50": 86.5,
+            "p90": 124,
+            "top10Pct": 16.858,
+            "medianMeals": 23.125
           },
           {
             "day": 720,
             "p10": 37,
-            "p50": 117.5,
-            "p90": 178,
-            "top10Pct": 16.318,
-            "medianMeals": 34.333
+            "p50": 97.5,
+            "p90": 129,
+            "top10Pct": 15.859,
+            "medianMeals": 26.25
           },
           {
             "day": 1080,
-            "p10": 70,
-            "p50": 107.5,
-            "p90": 165,
-            "top10Pct": 16.636,
-            "medianMeals": 33.375
+            "p10": 18,
+            "p50": 83,
+            "p90": 130,
+            "top10Pct": 17.577,
+            "medianMeals": 26.333
           }
         ],
         "aidTrials": 6,
-        "paid": 1,
+        "paid": 3,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 76,
+        "extraFood": 101,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 24,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 79,
+            "repair": 74,
+            "work": 62,
+            "delta": 12
+          },
+          {
+            "day": 38,
+            "actor": "zhi",
+            "place": "dye",
+            "water": 81,
+            "repair": 52,
+            "work": 40,
+            "delta": 12
+          },
+          {
+            "day": 95,
+            "actor": "zhi",
+            "place": "dye",
+            "water": 83,
+            "repair": 64,
+            "work": 52,
+            "delta": 12
+          },
+          {
+            "day": 116,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 87,
+            "repair": 60,
+            "work": 43,
+            "delta": 17
+          },
+          {
+            "day": 143,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 82,
+            "repair": 72,
+            "work": 60,
+            "delta": 12
+          },
+          {
+            "day": 159,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 83,
+            "repair": 51,
+            "work": 39,
+            "delta": 12
+          },
+          {
+            "day": 385,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 79,
+            "repair": 57,
+            "work": 45,
+            "delta": 12
+          },
+          {
+            "day": 429,
+            "actor": "zhi",
+            "place": "dye",
+            "water": 80,
+            "repair": 69,
+            "work": 57,
+            "delta": 12
+          }
+        ],
         "silentExample": {
           "id": "town13",
-          "day": 72
+          "day": 97
         },
         "hostileExample": {
-          "id": "gorge13",
-          "peer": "gorge11",
+          "id": "ferry8",
+          "peer": "ferry5",
           "field": "partner",
-          "day": 498,
-          "score": -12
+          "day": 176,
+          "score": -21
         },
         "aidExample": {
-          "day": 426,
-          "giver": "dye1",
-          "recipient": "dye6",
+          "day": 214,
+          "giver": "ferry10",
+          "recipient": "ferry5",
           "paid": true,
           "control": false
         },
         "weather": [
           "晴",
-          "大雨",
-          "多云",
           "细雨",
+          "多云",
+          "大雨",
           "江雾",
           "酷暑",
           "北风",
@@ -567,59 +993,59 @@
           6
         ],
         "dikeExample": {
-          "day": 146,
+          "day": 24,
           "actor": "pei",
           "place": "ferry",
-          "water": 85,
-          "delta": 2
+          "water": 79,
+          "delta": 12
         }
       },
       {
-        "seed": 0,
+        "seed": 42,
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 13,
+        "longestHostile": 12,
         "maxSilence": 17,
-        "hungryDays": 48,
+        "hungryDays": 102,
         "longestHunger": 1,
         "saturated": 0,
-        "negativePartnerDays": 148,
-        "negativeAllyDays": 20,
+        "negativePartnerDays": 83,
+        "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 16,
         "wealth": [
           {
             "day": 30,
-            "p10": 60,
-            "p50": 102,
-            "p90": 154,
-            "top10Pct": 25.463,
-            "medianMeals": 27.042
+            "p10": 71,
+            "p50": 124,
+            "p90": 173,
+            "top10Pct": 23.54,
+            "medianMeals": 36.25
           },
           {
             "day": 360,
-            "p10": 61,
-            "p50": 95,
-            "p90": 132,
-            "top10Pct": 16.842,
-            "medianMeals": 25.75
+            "p10": 10,
+            "p50": 69,
+            "p90": 108,
+            "top10Pct": 19.887,
+            "medianMeals": 18.667
           },
           {
             "day": 720,
-            "p10": 63,
-            "p50": 107.5,
-            "p90": 150,
-            "top10Pct": 15.889,
-            "medianMeals": 27.625
+            "p10": 16,
+            "p50": 78,
+            "p90": 140,
+            "top10Pct": 20.9,
+            "medianMeals": 21.792
           },
           {
             "day": 1080,
-            "p10": 73,
-            "p50": 101.5,
-            "p90": 144,
-            "top10Pct": 15.339,
-            "medianMeals": 30
+            "p10": 14,
+            "p50": 101,
+            "p90": 140,
+            "top10Pct": 16.068,
+            "medianMeals": 28.75
           }
         ],
         "aidTrials": 6,
@@ -627,31 +1053,281 @@
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 68,
+        "extraFood": 102,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 27,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 63,
+            "work": 51,
+            "delta": 12
+          },
+          {
+            "day": 49,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 86,
+            "repair": 66,
+            "work": 54,
+            "delta": 12
+          },
+          {
+            "day": 102,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 22,
+            "repair": 55,
+            "work": 43,
+            "delta": 12
+          },
+          {
+            "day": 144,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 85,
+            "repair": 55,
+            "work": 44,
+            "delta": 11
+          },
+          {
+            "day": 163,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 89,
+            "repair": 60,
+            "work": 41,
+            "delta": 19
+          },
+          {
+            "day": 178,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 89,
+            "repair": 47,
+            "work": 35,
+            "delta": 12
+          },
+          {
+            "day": 301,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 22,
+            "repair": 67,
+            "work": 55,
+            "delta": 12
+          },
+          {
+            "day": 393,
+            "actor": "shen",
+            "place": "town",
+            "water": 85,
+            "repair": 63,
+            "work": 51,
+            "delta": 12
+          }
+        ],
         "silentExample": {
           "id": "ferry2",
-          "day": 738
+          "day": 906
         },
         "aidExample": {
           "day": 2,
           "giver": "pei",
-          "recipient": "ferry7",
+          "recipient": "ferry8",
           "paid": true,
           "control": false
         },
         "hostileExample": {
-          "id": "gorge10",
-          "peer": "gorge13",
+          "id": "kiln6",
+          "peer": "kiln5",
           "field": "partner",
-          "day": 563,
-          "score": -26
+          "day": 757,
+          "score": -8
         },
         "weather": [
           "晴",
           "细雨",
+          "多云",
           "大雨",
           "江雾",
+          "酷暑",
+          "北风",
+          "落雪"
+        ],
+        "places": 7,
+        "visitors": 100,
+        "travelDays": 1080,
+        "seasons": 4,
+        "prices": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dikeExample": {
+          "day": 144,
+          "actor": "pei",
+          "place": "ferry",
+          "water": 85,
+          "delta": 11
+        }
+      },
+      {
+        "seed": 20261212,
+        "days": 1080,
+        "boundary": 0,
+        "invalidBonds": 0,
+        "longestHostile": 11,
+        "maxSilence": 17,
+        "hungryDays": 42,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 61,
+        "negativeAllyDays": 0,
+        "firstMonth": 100,
+        "poorestQuarter": 32,
+        "wealth": [
+          {
+            "day": 30,
+            "p10": 61,
+            "p50": 101,
+            "p90": 159,
+            "top10Pct": 25.884,
+            "medianMeals": 26
+          },
+          {
+            "day": 360,
+            "p10": 23,
+            "p50": 72,
+            "p90": 116,
+            "top10Pct": 19.351,
+            "medianMeals": 19
+          },
+          {
+            "day": 720,
+            "p10": 6,
+            "p50": 87.5,
+            "p90": 129,
+            "top10Pct": 20.037,
+            "medianMeals": 22.5
+          },
+          {
+            "day": 1080,
+            "p10": 12,
+            "p50": 91.5,
+            "p90": 148,
+            "top10Pct": 19.736,
+            "medianMeals": 23.125
+          }
+        ],
+        "aidTrials": 6,
+        "paid": 2,
+        "controlPaid": 0,
+        "invalidAid": 0,
+        "dikeTrials": 8,
+        "extraFood": 90,
+        "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 12,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 80,
+            "repair": 72,
+            "work": 60,
+            "delta": 12
+          },
+          {
+            "day": 54,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 70,
+            "work": 58,
+            "delta": 12
+          },
+          {
+            "day": 95,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 88,
+            "repair": 39,
+            "work": 36,
+            "delta": 3
+          },
+          {
+            "day": 109,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 84,
+            "repair": 55,
+            "work": 44,
+            "delta": 11
+          },
+          {
+            "day": 125,
+            "actor": "fan",
+            "place": "gorge",
+            "water": 87,
+            "repair": 58,
+            "work": 38,
+            "delta": 20
+          },
+          {
+            "day": 141,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 81,
+            "repair": 61,
+            "work": 52,
+            "delta": 9
+          },
+          {
+            "day": 179,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 81,
+            "repair": 53,
+            "work": 42,
+            "delta": 11
+          },
+          {
+            "day": 345,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 22,
+            "repair": 49,
+            "work": 37,
+            "delta": 12
+          }
+        ],
+        "silentExample": {
+          "id": "ferry7",
+          "day": 1044
+        },
+        "hostileExample": {
+          "id": "kiln6",
+          "peer": "kiln11",
+          "field": "partner",
+          "day": 683,
+          "score": -1
+        },
+        "aidExample": {
+          "day": 850,
+          "giver": "gorge9",
+          "recipient": "gorge2",
+          "paid": true,
+          "control": false
+        },
+        "weather": [
+          "晴",
+          "细雨",
+          "江雾",
+          "大雨",
           "多云",
           "酷暑",
           "北风",
@@ -669,214 +1345,10 @@
           6
         ],
         "dikeExample": {
-          "day": 24,
+          "day": 95,
           "actor": "pei",
           "place": "ferry",
-          "water": 83,
-          "delta": 3
-        }
-      },
-      {
-        "seed": 42,
-        "days": 1080,
-        "boundary": 0,
-        "invalidBonds": 0,
-        "longestHostile": 13,
-        "maxSilence": 17,
-        "hungryDays": 11,
-        "longestHunger": 1,
-        "saturated": 0,
-        "negativePartnerDays": 171,
-        "negativeAllyDays": 12,
-        "firstMonth": 100,
-        "poorestQuarter": 0,
-        "wealth": [
-          {
-            "day": 30,
-            "p10": 64,
-            "p50": 111,
-            "p90": 160,
-            "top10Pct": 24.049,
-            "medianMeals": 30.75
-          },
-          {
-            "day": 360,
-            "p10": 52,
-            "p50": 103,
-            "p90": 158,
-            "top10Pct": 16.842,
-            "medianMeals": 31.333
-          },
-          {
-            "day": 720,
-            "p10": 60,
-            "p50": 110,
-            "p90": 164,
-            "top10Pct": 15.59,
-            "medianMeals": 28.375
-          },
-          {
-            "day": 1080,
-            "p10": 82,
-            "p50": 117,
-            "p90": 158,
-            "top10Pct": 15.374,
-            "medianMeals": 30.75
-          }
-        ],
-        "aidTrials": 6,
-        "paid": 1,
-        "controlPaid": 0,
-        "invalidAid": 0,
-        "dikeTrials": 8,
-        "extraFood": 72,
-        "invalidDikes": 0,
-        "silentExample": {
-          "id": "kiln13",
-          "day": 348
-        },
-        "hostileExample": {
-          "id": "ridge4",
-          "peer": "ridge12",
-          "field": "partner",
-          "day": 1051,
-          "score": -1
-        },
-        "aidExample": {
-          "day": 426,
-          "giver": "dye1",
-          "recipient": "dye2",
-          "paid": true,
-          "control": false
-        },
-        "weather": [
-          "晴",
-          "细雨",
-          "大雨",
-          "多云",
-          "江雾",
-          "酷暑",
-          "北风",
-          "落雪"
-        ],
-        "places": 7,
-        "visitors": 97,
-        "travelDays": 1080,
-        "seasons": 4,
-        "prices": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "dikeExample": {
-          "day": 134,
-          "actor": "pei",
-          "place": "ferry",
-          "water": 85,
-          "delta": 3
-        }
-      },
-      {
-        "seed": 20261212,
-        "days": 1080,
-        "boundary": 0,
-        "invalidBonds": 0,
-        "longestHostile": 14,
-        "maxSilence": 17,
-        "hungryDays": 4,
-        "longestHunger": 1,
-        "saturated": 4,
-        "negativePartnerDays": 192,
-        "negativeAllyDays": 0,
-        "firstMonth": 100,
-        "poorestQuarter": 10,
-        "wealth": [
-          {
-            "day": 30,
-            "p10": 63,
-            "p50": 105,
-            "p90": 154,
-            "top10Pct": 25.256,
-            "medianMeals": 28.292
-          },
-          {
-            "day": 360,
-            "p10": 61,
-            "p50": 95,
-            "p90": 136,
-            "top10Pct": 16.631,
-            "medianMeals": 27.417
-          },
-          {
-            "day": 720,
-            "p10": 56,
-            "p50": 97.5,
-            "p90": 148,
-            "top10Pct": 15.873,
-            "medianMeals": 29
-          },
-          {
-            "day": 1080,
-            "p10": 32,
-            "p50": 107,
-            "p90": 162,
-            "top10Pct": 17.045,
-            "medianMeals": 31.417
-          }
-        ],
-        "aidTrials": 6,
-        "paid": 4,
-        "controlPaid": 0,
-        "invalidAid": 0,
-        "dikeTrials": 8,
-        "extraFood": 80,
-        "invalidDikes": 0,
-        "silentExample": {
-          "id": "town8",
-          "day": 118
-        },
-        "aidExample": {
-          "day": 2,
-          "giver": "pei",
-          "recipient": "ferry10",
-          "paid": true,
-          "control": false
-        },
-        "hostileExample": {
-          "id": "gorge6",
-          "peer": "gorge5",
-          "field": "partner",
-          "day": 305,
-          "score": -10
-        },
-        "weather": [
-          "晴",
-          "细雨",
-          "大雨",
-          "江雾",
-          "多云",
-          "酷暑",
-          "北风",
-          "落雪"
-        ],
-        "places": 7,
-        "visitors": 99,
-        "travelDays": 1080,
-        "seasons": 4,
-        "prices": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "dikeExample": {
-          "day": 47,
-          "actor": "pei",
-          "place": "ferry",
-          "water": 87,
+          "water": 88,
           "delta": 3
         }
       },
@@ -885,47 +1357,47 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 11,
-        "maxSilence": 16,
-        "hungryDays": 0,
-        "longestHunger": 0,
+        "longestHostile": 10,
+        "maxSilence": 17,
+        "hungryDays": 23,
+        "longestHunger": 1,
         "saturated": 1,
-        "negativePartnerDays": 155,
+        "negativePartnerDays": 60,
         "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 3,
+        "poorestQuarter": 23,
         "wealth": [
           {
             "day": 30,
-            "p10": 71,
-            "p50": 116.5,
-            "p90": 163,
-            "top10Pct": 23.731,
-            "medianMeals": 32.292
+            "p10": 64,
+            "p50": 113.5,
+            "p90": 166,
+            "top10Pct": 24.065,
+            "medianMeals": 30.333
           },
           {
             "day": 360,
-            "p10": 70,
-            "p50": 107,
-            "p90": 200,
-            "top10Pct": 18.259,
-            "medianMeals": 33.167
+            "p10": 24,
+            "p50": 93,
+            "p90": 130,
+            "top10Pct": 18.125,
+            "medianMeals": 22.267
           },
           {
             "day": 720,
-            "p10": 64,
-            "p50": 113.5,
-            "p90": 157,
-            "top10Pct": 16.422,
-            "medianMeals": 30.417
+            "p10": 6,
+            "p50": 81,
+            "p90": 145,
+            "top10Pct": 20.598,
+            "medianMeals": 20.125
           },
           {
             "day": 1080,
-            "p10": 80,
-            "p50": 116,
-            "p90": 164,
-            "top10Pct": 14.784,
-            "medianMeals": 31.267
+            "p10": 6,
+            "p50": 86.5,
+            "p90": 129,
+            "top10Pct": 18.532,
+            "medianMeals": 25.875
           }
         ],
         "aidTrials": 6,
@@ -933,32 +1405,106 @@
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 108,
+        "extraFood": 81,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 75,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 88,
+            "repair": 55,
+            "work": 41,
+            "delta": 14
+          },
+          {
+            "day": 90,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 85,
+            "repair": 57,
+            "work": 45,
+            "delta": 12
+          },
+          {
+            "day": 136,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 46,
+            "work": 34,
+            "delta": 12
+          },
+          {
+            "day": 150,
+            "actor": "shen",
+            "place": "town",
+            "water": 91,
+            "repair": 30,
+            "work": 25,
+            "delta": 5
+          },
+          {
+            "day": 169,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 22,
+            "repair": 52,
+            "work": 43,
+            "delta": 9
+          },
+          {
+            "day": 368,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 80,
+            "repair": 61,
+            "work": 49,
+            "delta": 12
+          },
+          {
+            "day": 392,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 86,
+            "repair": 64,
+            "work": 52,
+            "delta": 12
+          },
+          {
+            "day": 415,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 82,
+            "repair": 43,
+            "work": 38,
+            "delta": 5
+          }
+        ],
         "silentExample": {
-          "id": "ferry9",
-          "day": 446
-        },
-        "hostileExample": {
-          "id": "ferry12",
-          "peer": "ferry3",
-          "field": "partner",
-          "day": 100,
-          "score": -18
+          "id": "gorge7",
+          "day": 455
         },
         "aidExample": {
-          "day": 214,
-          "giver": "ferry10",
-          "recipient": "ferry6",
+          "day": 2,
+          "giver": "pei",
+          "recipient": "ferry2",
           "paid": true,
           "control": false
+        },
+        "hostileExample": {
+          "id": "ridge8",
+          "peer": "ridge5",
+          "field": "partner",
+          "day": 203,
+          "score": -5
         },
         "weather": [
           "晴",
           "多云",
-          "细雨",
           "大雨",
           "江雾",
+          "细雨",
           "酷暑",
           "北风",
           "落雪"
@@ -975,11 +1521,11 @@
           6
         ],
         "dikeExample": {
-          "day": 73,
-          "actor": "pei",
-          "place": "ferry",
-          "water": 78,
-          "delta": 12
+          "day": 150,
+          "actor": "shen",
+          "place": "town",
+          "water": 91,
+          "delta": 5
         }
       },
       {
@@ -987,59 +1533,133 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 11,
-        "maxSilence": 17,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 3,
-        "negativePartnerDays": 94,
-        "negativeAllyDays": 11,
+        "longestHostile": 12,
+        "maxSilence": 18,
+        "hungryDays": 7,
+        "longestHunger": 1,
+        "saturated": 0,
+        "negativePartnerDays": 112,
+        "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 23,
         "wealth": [
           {
             "day": 30,
-            "p10": 56,
-            "p50": 101.5,
-            "p90": 152,
-            "top10Pct": 25.49,
-            "medianMeals": 24.5
+            "p10": 66,
+            "p50": 110,
+            "p90": 170,
+            "top10Pct": 24.093,
+            "medianMeals": 29.833
           },
           {
             "day": 360,
-            "p10": 71,
-            "p50": 100.5,
-            "p90": 158,
-            "top10Pct": 16.808,
-            "medianMeals": 26
+            "p10": 48,
+            "p50": 90,
+            "p90": 136,
+            "top10Pct": 16.601,
+            "medianMeals": 27.792
           },
           {
             "day": 720,
-            "p10": 59,
-            "p50": 104.5,
-            "p90": 207,
-            "top10Pct": 19.752,
-            "medianMeals": 33.125
+            "p10": 11,
+            "p50": 79.5,
+            "p90": 134,
+            "top10Pct": 19.632,
+            "medianMeals": 23
           },
           {
             "day": 1080,
-            "p10": 76,
-            "p50": 103,
-            "p90": 139,
-            "top10Pct": 15.408,
-            "medianMeals": 26.75
+            "p10": 15,
+            "p50": 94,
+            "p90": 146,
+            "top10Pct": 19.881,
+            "medianMeals": 28.708
           }
         ],
         "aidTrials": 6,
-        "paid": 3,
+        "paid": 2,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 86,
+        "extraFood": 94,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 5,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 82,
+            "repair": 77,
+            "work": 65,
+            "delta": 12
+          },
+          {
+            "day": 37,
+            "actor": "pei",
+            "place": "dye",
+            "water": 78,
+            "repair": 66,
+            "work": 54,
+            "delta": 12
+          },
+          {
+            "day": 82,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 84,
+            "repair": 64,
+            "work": 52,
+            "delta": 12
+          },
+          {
+            "day": 97,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 80,
+            "repair": 73,
+            "work": 61,
+            "delta": 12
+          },
+          {
+            "day": 113,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 79,
+            "repair": 50,
+            "work": 38,
+            "delta": 12
+          },
+          {
+            "day": 136,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 89,
+            "repair": 56,
+            "work": 44,
+            "delta": 12
+          },
+          {
+            "day": 150,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 62,
+            "work": 50,
+            "delta": 12
+          },
+          {
+            "day": 169,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 23,
+            "repair": 79,
+            "work": 69,
+            "delta": 10
+          }
+        ],
         "silentExample": {
-          "id": "kiln11",
-          "day": 860
+          "id": "dye13",
+          "day": 68
         },
         "aidExample": {
           "day": 2,
@@ -1049,24 +1669,24 @@
           "control": false
         },
         "hostileExample": {
-          "id": "town8",
-          "peer": "shen",
-          "field": "ally",
-          "day": 108,
-          "score": -1
+          "id": "reed9",
+          "peer": "reed6",
+          "field": "partner",
+          "day": 120,
+          "score": -8
         },
         "weather": [
           "晴",
           "大雨",
-          "细雨",
-          "江雾",
           "多云",
+          "江雾",
+          "细雨",
           "酷暑",
           "北风",
           "落雪"
         ],
         "places": 7,
-        "visitors": 99,
+        "visitors": 100,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -1077,11 +1697,11 @@
           6
         ],
         "dikeExample": {
-          "day": 96,
+          "day": 169,
           "actor": "pei",
           "place": "ferry",
-          "water": 81,
-          "delta": 3
+          "water": 23,
+          "delta": 10
         }
       },
       {
@@ -1090,72 +1710,146 @@
         "boundary": 0,
         "invalidBonds": 0,
         "longestHostile": 12,
-        "maxSilence": 16,
-        "hungryDays": 0,
-        "longestHunger": 0,
-        "saturated": 0,
-        "negativePartnerDays": 163,
+        "maxSilence": 17,
+        "hungryDays": 134,
+        "longestHunger": 1,
+        "saturated": 2,
+        "negativePartnerDays": 94,
         "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 17,
         "wealth": [
           {
             "day": 30,
-            "p10": 64,
-            "p50": 108,
-            "p90": 159,
-            "top10Pct": 24.73,
-            "medianMeals": 26.625
+            "p10": 66,
+            "p50": 110,
+            "p90": 160,
+            "top10Pct": 24.25,
+            "medianMeals": 28.292
           },
           {
             "day": 360,
-            "p10": 79,
-            "p50": 106,
-            "p90": 149,
-            "top10Pct": 16.622,
-            "medianMeals": 29.125
+            "p10": 23,
+            "p50": 85,
+            "p90": 148,
+            "top10Pct": 21.443,
+            "medianMeals": 25
           },
           {
             "day": 720,
-            "p10": 82,
-            "p50": 109,
-            "p90": 142,
-            "top10Pct": 14.877,
-            "medianMeals": 30.375
+            "p10": 15,
+            "p50": 78.5,
+            "p90": 106,
+            "top10Pct": 16.731,
+            "medianMeals": 20.875
           },
           {
             "day": 1080,
-            "p10": 56,
-            "p50": 102.5,
-            "p90": 132,
-            "top10Pct": 16.429,
-            "medianMeals": 27
+            "p10": 26,
+            "p50": 86.5,
+            "p90": 179,
+            "top10Pct": 20.469,
+            "medianMeals": 25.667
           }
         ],
         "aidTrials": 6,
-        "paid": 6,
+        "paid": 3,
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 96,
+        "extraFood": 84,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 42,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 63,
+            "work": 51,
+            "delta": 12
+          },
+          {
+            "day": 56,
+            "actor": "zhi",
+            "place": "dye",
+            "water": 78,
+            "repair": 43,
+            "work": 31,
+            "delta": 12
+          },
+          {
+            "day": 95,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 87,
+            "repair": 48,
+            "work": 36,
+            "delta": 12
+          },
+          {
+            "day": 109,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 100,
+            "repair": 40,
+            "work": 33,
+            "delta": 7
+          },
+          {
+            "day": 123,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 100,
+            "repair": 59,
+            "work": 60,
+            "delta": -1
+          },
+          {
+            "day": 153,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 82,
+            "repair": 50,
+            "work": 38,
+            "delta": 12
+          },
+          {
+            "day": 167,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 84,
+            "repair": 61,
+            "work": 41,
+            "delta": 20
+          },
+          {
+            "day": 181,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 87,
+            "repair": 72,
+            "work": 62,
+            "delta": 10
+          }
+        ],
         "silentExample": {
-          "id": "gorge8",
-          "day": 41
-        },
-        "aidExample": {
-          "day": 2,
-          "giver": "pei",
-          "recipient": "ferry12",
-          "paid": true,
-          "control": false
+          "id": "ferry2",
+          "day": 482
         },
         "hostileExample": {
-          "id": "ridge1",
-          "peer": "ridge2",
+          "id": "ferry1",
+          "peer": "ferry3",
           "field": "partner",
-          "day": 600,
-          "score": -17
+          "day": 54,
+          "score": -7
+        },
+        "aidExample": {
+          "day": 426,
+          "giver": "dye1",
+          "recipient": "dye7",
+          "paid": true,
+          "control": false
         },
         "weather": [
           "晴",
@@ -1168,7 +1862,7 @@
           "落雪"
         ],
         "places": 7,
-        "visitors": 99,
+        "visitors": 100,
         "travelDays": 1080,
         "seasons": 4,
         "prices": [
@@ -1179,11 +1873,11 @@
           6
         ],
         "dikeExample": {
-          "day": 87,
+          "day": 123,
           "actor": "pei",
           "place": "ferry",
-          "water": 84,
-          "delta": 5
+          "water": 100,
+          "delta": -1
         }
       },
       {
@@ -1191,47 +1885,47 @@
         "days": 1080,
         "boundary": 0,
         "invalidBonds": 0,
-        "longestHostile": 11,
-        "maxSilence": 16,
-        "hungryDays": 8,
-        "longestHunger": 1,
+        "longestHostile": 12,
+        "maxSilence": 17,
+        "hungryDays": 150,
+        "longestHunger": 3,
         "saturated": 0,
-        "negativePartnerDays": 95,
+        "negativePartnerDays": 131,
         "negativeAllyDays": 0,
         "firstMonth": 100,
-        "poorestQuarter": 0,
+        "poorestQuarter": 33,
         "wealth": [
           {
             "day": 30,
-            "p10": 58,
-            "p50": 104.5,
-            "p90": 153,
-            "top10Pct": 24.594,
-            "medianMeals": 26.625
+            "p10": 51,
+            "p50": 100,
+            "p90": 143,
+            "top10Pct": 25.348,
+            "medianMeals": 22.55
           },
           {
             "day": 360,
-            "p10": 74,
-            "p50": 103.5,
-            "p90": 151,
-            "top10Pct": 16.909,
-            "medianMeals": 32
+            "p10": 16,
+            "p50": 78.5,
+            "p90": 117,
+            "top10Pct": 17.279,
+            "medianMeals": 21.125
           },
           {
             "day": 720,
-            "p10": 73,
-            "p50": 108,
-            "p90": 145,
-            "top10Pct": 15.368,
-            "medianMeals": 33.333
+            "p10": 8,
+            "p50": 88.5,
+            "p90": 122,
+            "top10Pct": 17.277,
+            "medianMeals": 25
           },
           {
             "day": 1080,
-            "p10": 79,
-            "p50": 111,
-            "p90": 167,
-            "top10Pct": 16.137,
-            "medianMeals": 34.25
+            "p10": 6,
+            "p50": 92,
+            "p90": 136,
+            "top10Pct": 20.483,
+            "medianMeals": 23
           }
         ],
         "aidTrials": 6,
@@ -1239,25 +1933,99 @@
         "controlPaid": 0,
         "invalidAid": 0,
         "dikeTrials": 8,
-        "extraFood": 65,
+        "extraFood": 90,
         "invalidDikes": 0,
+        "disasters": [
+          {
+            "day": 11,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 79,
+            "repair": 67,
+            "work": 55,
+            "delta": 12
+          },
+          {
+            "day": 30,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 83,
+            "repair": 55,
+            "work": 43,
+            "delta": 12
+          },
+          {
+            "day": 50,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 84,
+            "repair": 54,
+            "work": 43,
+            "delta": 11
+          },
+          {
+            "day": 64,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 78,
+            "repair": 60,
+            "work": 48,
+            "delta": 12
+          },
+          {
+            "day": 88,
+            "actor": "zhi",
+            "place": "dye",
+            "water": 86,
+            "repair": 57,
+            "work": 45,
+            "delta": 12
+          },
+          {
+            "day": 111,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 20,
+            "repair": 64,
+            "work": 52,
+            "delta": 12
+          },
+          {
+            "day": 126,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 19,
+            "repair": 47,
+            "work": 37,
+            "delta": 10
+          },
+          {
+            "day": 140,
+            "actor": "pei",
+            "place": "ferry",
+            "water": 94,
+            "repair": 47,
+            "work": 38,
+            "delta": 9
+          }
+        ],
         "silentExample": {
-          "id": "dye11",
-          "day": 121
-        },
-        "aidExample": {
-          "day": 2,
-          "giver": "pei",
-          "recipient": "ferry6",
-          "paid": true,
-          "control": false
+          "id": "town6",
+          "day": 41
         },
         "hostileExample": {
-          "id": "kiln3",
-          "peer": "kiln5",
+          "id": "ferry4",
+          "peer": "ferry8",
           "field": "partner",
-          "day": 241,
-          "score": -6
+          "day": 418,
+          "score": -12
+        },
+        "aidExample": {
+          "day": 214,
+          "giver": "ferry10",
+          "recipient": "ferry7",
+          "paid": true,
+          "control": false
         },
         "weather": [
           "晴",
@@ -1281,11 +2049,11 @@
           6
         ],
         "dikeExample": {
-          "day": 117,
+          "day": 140,
           "actor": "pei",
           "place": "ferry",
-          "water": 80,
-          "delta": -5
+          "water": 94,
+          "delta": 9
         }
       }
     ],
@@ -1294,11 +2062,11 @@
         "seed": 7321,
         "observe": {
           "firstPair": [
-            15,
-            19,
-            68.85
+            10,
+            18,
+            66.13
           ],
-          "repeats": 53
+          "repeats": 34
         },
         "mixed": {
           "firstPair": [
@@ -1312,53 +2080,55 @@
           "firstPair": [
             3,
             26,
-            86.07
+            88.89
           ],
           "repeats": 5
-        }
+        },
+        "reading": "“挑个单数的给我。”\n白龙渡的船一挤，十来把篙子齐刷刷点进江里，跟一桌人抢一条鱼似的。裴野指着竹篮里的橘子，叫摊主犯了难。皮儿还没剥，谁瞧得见里头有几瓣？裴野倒有耐心，蹲下来，一个个捏底下那点花蒂。\n僵了好些天，裴野先把凳子挪过来。秦照水没说话，掰了半张热饼推过去。\n浓雾从江面漫了上来，连远山也一口吞了。摊主追着问要单数做什么。裴野两根指头往一块儿一合：“俩人分着吃。多出来那瓣，总得有个借口推来让去，多说几句话。”"
       },
       {
         "seed": 0,
         "observe": {
           "firstPair": [
-            2,
-            13,
-            75
+            5,
+            12,
+            64
           ],
-          "repeats": 51
+          "repeats": 31
         },
         "mixed": {
           "firstPair": [
             10,
             31,
-            65.83
+            64.75
           ],
-          "repeats": 3
+          "repeats": 4
         },
         "work": {
           "firstPair": [
             3,
             26,
-            63.03
+            62.18
           ],
-          "repeats": 5
-        }
+          "repeats": 6
+        },
+        "reading": "“再问一声，有没有少了一只耳坠的？”\n上回在南岸窑场，石榴也为这件事忙过一阵。来认领的人一口气报出三种花名。石榴和岳砾一起把花样藏好，请人说说背后的暗记。这回又花了二文。\n石榴和岳砾循着新线索又走了一趟。一位老人摸出另一只耳坠，背面同样刻着一对小鱼。消息捎回了山泽盟。\n两只耳坠并在一起，鱼儿的嘴正好相对。石榴把手掌往老人跟前递了递，笑道，“这回可算成双了。”"
       },
       {
         "seed": 42,
         "observe": {
           "firstPair": [
+            2,
             9,
-            11,
-            65.6
+            61.74
           ],
-          "repeats": 55
+          "repeats": 45
         },
         "mixed": {
           "firstPair": [
             10,
             31,
-            76.67
+            64
           ],
           "repeats": 4
         },
@@ -1366,134 +2136,27 @@
           "firstPair": [
             3,
             26,
-            100
+            63.25
           ],
           "repeats": 6
-        }
+        },
+        "reading": "“先盛底下的，别光舀清汤。”\n青衣埠的布一晾开，半条街就剩下蓝色。卖花的打底下过，那一篮白栀子格外显眼。阮流萤卷起袖子，在锅底重重刮了一勺。头一个排到的小孩被问住了。要稠的，怕后边的人分不够。要稀的，肚子又不答应。\n阮流萤从山泽盟支走二十二文，替脚夫备好了明日的口粮。还剩九份粮食，留在本地应急。\n雨小得听不见，伸手一摸，眉毛全湿了。轮到最后一个，勺子贴着锅沿一转，还刮得起厚厚一层。小孩端着碗，在队尾看到这会儿，才肯低头吃第一口。"
       },
       {
         "seed": 20261212,
         "observe": {
           "firstPair": [
-            10,
-            13,
-            66.13
+            3,
+            8,
+            64.57
           ],
-          "repeats": 69
+          "repeats": 49
         },
         "mixed": {
           "firstPair": [
             10,
             31,
-            65.29
-          ],
-          "repeats": 4
-        },
-        "work": {
-          "firstPair": [
-            3,
-            26,
-            65.49
-          ],
-          "repeats": 6
-        }
-      },
-      {
-        "seed": 8675309,
-        "observe": {
-          "firstPair": [
-            5,
-            11,
-            73.45
-          ],
-          "repeats": 48
-        },
-        "mixed": {
-          "firstPair": [
-            10,
-            31,
-            66.12
-          ],
-          "repeats": 4
-        },
-        "work": {
-          "firstPair": [
-            3,
-            26,
-            85.25
-          ],
-          "repeats": 6
-        }
-      },
-      {
-        "seed": 4294967295,
-        "observe": {
-          "firstPair": [
-            3,
-            9,
-            66.13
-          ],
-          "repeats": 51
-        },
-        "mixed": {
-          "firstPair": [
-            10,
-            31,
-            65.83
-          ],
-          "repeats": 4
-        },
-        "work": {
-          "firstPair": [
-            3,
-            26,
-            85.94
-          ],
-          "repeats": 6
-        }
-      },
-      {
-        "seed": 137,
-        "observe": {
-          "firstPair": [
-            2,
-            3,
-            63.28
-          ],
-          "repeats": 53
-        },
-        "mixed": {
-          "firstPair": [
-            10,
-            31,
-            68.97
-          ],
-          "repeats": 4
-        },
-        "work": {
-          "firstPair": [
-            3,
-            26,
-            61.67
-          ],
-          "repeats": 6
-        }
-      },
-      {
-        "seed": 914003,
-        "observe": {
-          "firstPair": [
-            7,
-            35,
-            62.12
-          ],
-          "repeats": 44
-        },
-        "mixed": {
-          "firstPair": [
-            10,
-            31,
-            62.7
+            69.3
           ],
           "repeats": 4
         },
@@ -1504,13 +2167,126 @@
             66.37
           ],
           "repeats": 6
-        }
+        },
+        "reading": "“底下那位，多谢啦！”\n临山县城的巷子窄，楼上伸下来一只竹篮，卖鱼的顺手就把秤钩搭了上去。好些人伏在井沿，等着听一句回话。陶照把绳子一匝一匝绕在辘轳上，绳头还挂着几根雪白的细须。\n陶照趴在井沿朝里看，水底一轮弯月托着只小竹篮，捞上来一看，满是能吃的根茎。\n日头照得人眯起了眼。原声儿兜了好大一个圈，叫井壁还了回来。井里的人也道了声谢，就是听着，嗓子跟陶照一般无二。"
+      },
+      {
+        "seed": 8675309,
+        "observe": {
+          "firstPair": [
+            2,
+            12,
+            63.08
+          ],
+          "repeats": 49
+        },
+        "mixed": {
+          "firstPair": [
+            10,
+            31,
+            66.39
+          ],
+          "repeats": 4
+        },
+        "work": {
+          "firstPair": [
+            3,
+            26,
+            64.1
+          ],
+          "repeats": 6
+        },
+        "reading": "“这一块地方，从前能站人么？”\n黑石峡里人说一句，石壁便学一句，学到分水祠门前，只剩下嗡嗡的尾音。折露卷起裤腿，探脚点了点新冒出来的泥。水里几道浅纹荡出去，越过脚面，一直铺到对岸。\n折露从石缝里救出条银鱼。鱼尾在水面扫了三下，浅滩底下露出一小片能种粮的黑土。\n雨水在脚边聚成一股，打着旋儿找低处走。最后一圈水纹散了。泥上留下两个浅浅的脚窝，一个朝着岸，一个朝着那条小鱼游远的地方。"
+      },
+      {
+        "seed": 4294967295,
+        "observe": {
+          "firstPair": [
+            6,
+            13,
+            61.11
+          ],
+          "repeats": 39
+        },
+        "mixed": {
+          "firstPair": [
+            10,
+            31,
+            65.83
+          ],
+          "repeats": 4
+        },
+        "work": {
+          "firstPair": [
+            3,
+            26,
+            75.81
+          ],
+          "repeats": 6
+        },
+        "reading": "“走到前头，再拐个急弯给我瞧瞧。”\n上回在临山县城，钱十一也为这件事忙过一阵。第一只鞋浸过水，竟比另一只短了一寸。钱十一和柳三声一起把芦秆泡软，两只鞋套在同一副楦头上晾。这回又花了三文。\n钱十一和柳三声请人试了试手艺。挑夫穿着新鞋踏过湿石板，担子里的水一滴没洒。到手十文。\n那双鞋越走越快，脚底的水印却规规矩矩，半点儿也没打滑。钱十一打后头追，都得小跑了。"
+      },
+      {
+        "seed": 137,
+        "observe": {
+          "firstPair": [
+            8,
+            12,
+            65.87
+          ],
+          "repeats": 47
+        },
+        "mixed": {
+          "firstPair": [
+            10,
+            31,
+            66.67
+          ],
+          "repeats": 4
+        },
+        "work": {
+          "firstPair": [
+            3,
+            26,
+            87.9
+          ],
+          "repeats": 6
+        },
+        "reading": "“招牌挂上去，头一桩买卖可得一起做。”\n临山县城的巷子窄，楼上伸下来一只竹篮，卖鱼的顺手就把秤钩搭了上去。老街坊听了，偷偷拉住郁甜，说就怕同时进来两个主顾。话还没说完，两个主顾果真并肩到了。\n郁甜与严宽在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。\n雨小得听不见，伸手一摸，眉毛全湿了。两位客人对望一眼，笑出了声。原是一家子，路上商量好，要看看新铺子里谁说了算。"
+      },
+      {
+        "seed": 914003,
+        "observe": {
+          "firstPair": [
+            16,
+            23,
+            62.79
+          ],
+          "repeats": 37
+        },
+        "mixed": {
+          "firstPair": [
+            10,
+            31,
+            66.94
+          ],
+          "repeats": 4
+        },
+        "work": {
+          "firstPair": [
+            3,
+            26,
+            100
+          ],
+          "repeats": 6
+        },
+        "reading": "“换那只手接。上回你用的是左手。”\n黑石峡的水挤过两壁，到了拐弯处猛地翻出一片鱼肚白。左青岩记得清楚，那天有只左手伸过来，拇指上有一圈刚磨破的茧。眼下那地方已经长出一小片粉红的新肉。\n左青岩把八枚铜钱一枚枚数给梁阿溪听。“欠你的人情还在，钱先清了。”\n细雨往领口里钻，冰凉的一丝。“这么点事你都记得？”左青岩点点头。“不光记得，还记得你那日把我袖子也拉破了。这个就算了。”"
       }
     ],
     "save": [
       {
         "id": "save.legacy",
-        "total": 8,
+        "total": 12,
         "failures": []
       },
       {
@@ -1537,6 +2313,2662 @@
         "id": "save.shelf",
         "total": 4,
         "failures": []
+      }
+    ],
+    "life": [
+      {
+        "seed": 7321,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 545,
+        "won": 488,
+        "lost": 57,
+        "links": 1096,
+        "ordered": 1651,
+        "persons": 100,
+        "echoes": 244,
+        "refusals": 48,
+        "gifts": 196,
+        "oldest": 873,
+        "known": 3,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry6",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "裴野为路观潮解了急",
+              "text": "裴野将八文钱搁在路观潮掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4302",
+              "day": 369,
+              "title": "路观潮还记得那八文钱",
+              "text": "路观潮还记得，第2日在白龙渡，裴野替自己垫过八文。今天见了面，便递给裴野六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry6",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "石大有为路观潮解了急",
+              "text": "石大有将八文钱搁在路观潮掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4236",
+              "day": 364,
+              "title": "路观潮还记得那八文钱",
+              "text": "路观潮还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“先添点米。明儿有了力气，再想明儿的事。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye4",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "白栀为简一蓝解了急",
+              "text": "白栀将八文钱搁在简一蓝掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4223",
+              "day": 362,
+              "title": "简一蓝还记得那八文钱",
+              "text": "简一蓝还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 555,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "修一片旧帆",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e1291",
+              "day": 112,
+              "title": "裴野找来一批旧料",
+              "text": "“拿去糊窗？我偏让它再吃一回风。”裴野找出一片破帆，拿炭条圈了八处漏风眼。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e1363",
+              "day": 118,
+              "title": "裴野把旧活重做一遍",
+              "text": "才缝好第一处，旁边的旧线又绷断了。裴野和石大有一起沿裂口压上一条新布边，拿双股麻线走针。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e1463",
+              "day": 126,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野和石大有请人试了试手艺。试帆时兜住了满满一肚子风，船家隔水比了个大拇指。到手十文。",
+              "reason": "水势变了，筹办的事到了见分晓的时候"
+            }
+          ]
+        },
+        "first": {
+          "reed6": "寻一条旧驿路/done",
+          "jiang": "辨一方旧印/lost",
+          "gorge8": "替邻里存米/done",
+          "ferry1": "赶集卖香/done",
+          "gorge9": "试烧茶盏/done",
+          "ferry11": "寻一条旧驿路/done",
+          "town1": "寻耐涝的谷种/done",
+          "dye9": "补一把旧伞/done",
+          "kiln2": "试烧茶盏/done",
+          "gorge13": "探出浅水路/done",
+          "reed3": "试销青布/done",
+          "ridge14": "试烧茶盏/done",
+          "fan": "试做报汛铃/done",
+          "ridge7": "试做报汛铃/done",
+          "town7": "替邻里存米/done",
+          "tao": "寻耐涝的谷种/done",
+          "kiln11": "补一把旧伞/done",
+          "ridge11": "辨一方旧印/done",
+          "town3": "晒一批干粮/done",
+          "ferry6": "补一把旧伞/done",
+          "kiln5": "替人寻失物/done",
+          "dye8": "替人寻失物/done",
+          "ferry7": "寻一条旧驿路/done",
+          "ferry9": "寻耐涝的谷种/done",
+          "ridge4": "试卖一锅粉/done",
+          "reed8": "替邻里存米/done",
+          "kiln7": "探出浅水路/done",
+          "ridge13": "寻耐涝的谷种/done",
+          "kiln10": "补一把旧伞/done",
+          "dye7": "试做报汛铃/done",
+          "kiln12": "补一把旧伞/done",
+          "ferry3": "代送鲜果/lost",
+          "reed11": "寻耐涝的谷种/done",
+          "kiln9": "赶集卖香/done",
+          "reed2": "留一坛咸菜/done",
+          "reed9": "留一坛咸菜/done",
+          "reed7": "替邻里存米/done",
+          "shen": "寻一条旧驿路/done",
+          "reed5": "寻耐涝的谷种/done",
+          "kiln8": "扎一道分水篱/done",
+          "hu": "赶集卖香/done",
+          "dye11": "试烧茶盏/done",
+          "kiln3": "试卖一锅粉/done",
+          "dye10": "补一把旧伞/done",
+          "reed4": "寻一条旧驿路/done",
+          "ferry8": "寻耐涝的谷种/lost",
+          "town9": "探出浅水路/done",
+          "town10": "替邻里存米/lost",
+          "dye12": "赶集卖香/done",
+          "dye1": "留一坛咸菜/done",
+          "ridge12": "代送鲜果/done",
+          "ferry5": "赶集卖香/lost",
+          "gorge5": "试做报汛铃/done",
+          "reed10": "晒一批干粮/done",
+          "kiln6": "试做报汛铃/done",
+          "reed1": "试做报汛铃/done",
+          "pei": "修一片旧帆/done",
+          "town4": "织双踏水鞋/done",
+          "town8": "试卖一锅粉/done",
+          "dye3": "扎一道分水篱/done",
+          "dye4": "补一把旧伞/done",
+          "zhi": "试销青布/done",
+          "ferry12": "代送鲜果/done",
+          "town11": "试销青布/done",
+          "gorge3": "替人寻失物/done",
+          "shi": "替邻里存米/done",
+          "dye2": "修一片旧帆/done",
+          "ferry2": "试销青布/done",
+          "ferry13": "代送鲜果/lost",
+          "reed13": "代送鲜果/done",
+          "gorge4": "织双踏水鞋/done",
+          "ferry4": "试烧茶盏/done",
+          "dye6": "修一片旧帆/done",
+          "dye13": "修一片旧帆/done",
+          "ridge9": "辨一方旧印/done",
+          "town5": "试销青布/done",
+          "ridge10": "代送鲜果/lost",
+          "ridge3": "晒一批干粮/done",
+          "dye5": "寻一条旧驿路/done",
+          "town12": "试销青布/done",
+          "gorge2": "赶集卖香/done",
+          "ridge2": "辨一方旧印/done",
+          "ferry10": "赶集卖香/lost",
+          "town6": "赶集卖香/lost",
+          "gorge11": "赶集卖香/done",
+          "gorge6": "辨一方旧印/done",
+          "town2": "试卖一锅粉/done",
+          "gorge10": "修一片旧帆/done",
+          "kiln1": "修一片旧帆/done",
+          "ridge1": "晒一批干粮/done",
+          "kiln13": "试做报汛铃/done",
+          "ridge6": "织双踏水鞋/done",
+          "gorge12": "代送鲜果/done",
+          "ridge5": "试卖一锅粉/done",
+          "gorge1": "织双踏水鞋/done",
+          "ridge8": "试卖一锅粉/done",
+          "kiln4": "补一把旧伞/lost",
+          "gorge7": "代送鲜果/done",
+          "reed12": "寻一条旧驿路/done",
+          "town13": "留一坛咸菜/done"
+        }
+      },
+      {
+        "seed": 0,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 538,
+        "won": 475,
+        "lost": 63,
+        "links": 1079,
+        "ordered": 1625,
+        "persons": 100,
+        "echoes": 315,
+        "refusals": 49,
+        "gifts": 266,
+        "oldest": 902,
+        "known": 2,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry7",
+            "gift": {
+              "id": "e15",
+              "day": 2,
+              "title": "裴野为谢闻笛解了急",
+              "text": "裴野将八文钱搁在谢闻笛掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry7",
+            "gift": {
+              "id": "e15",
+              "day": 2,
+              "title": "石大有为谢闻笛解了急",
+              "text": "石大有将八文钱搁在谢闻笛掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4180",
+              "day": 362,
+              "title": "谢闻笛还记得那八文钱",
+              "text": "谢闻笛还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“先添点米。明儿有了力气，再想明儿的事。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye8",
+            "gift": {
+              "id": "e15",
+              "day": 2,
+              "title": "白栀为阮流萤解了急",
+              "text": "白栀将八文钱搁在阮流萤掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4219",
+              "day": 365,
+              "title": "阮流萤还记得那八文钱",
+              "text": "阮流萤还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 546,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "试烧茶盏",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e996",
+              "day": 87,
+              "title": "裴野找来一批旧料",
+              "text": "“只借巴掌大一块地方，塞在窑门边就行。”裴野拎着一小块细泥找窑工借地方，捏出三只小盏。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e1077",
+              "day": 94,
+              "title": "裴野把旧活重做一遍",
+              "text": "风干的泥坯沿口裂成了梅花瓣。裴野和石大有一起磨细泥里的粗砂，再给坯子裹上湿布。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e1146",
+              "day": 100,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野和石大有请人试了试手艺。三只小盏摞成一叠，手指轻轻一敲，响了三声清音。到手十文。",
+              "reason": "水势变了，筹办的事到了见分晓的时候"
+            }
+          ]
+        },
+        "first": {
+          "reed5": "晒一批干粮/done",
+          "dye2": "试烧茶盏/done",
+          "ferry8": "留一坛咸菜/done",
+          "town11": "赶集卖香/done",
+          "ferry5": "代送鲜果/done",
+          "gorge13": "探出浅水路/done",
+          "dye6": "试烧茶盏/done",
+          "kiln6": "试销青布/lost",
+          "kiln11": "修一片旧帆/done",
+          "dye10": "织双踏水鞋/done",
+          "shi": "探出浅水路/done",
+          "gorge5": "试做报汛铃/done",
+          "kiln2": "修一片旧帆/done",
+          "zhi": "替邻里存米/done",
+          "ferry7": "辨一方旧印/lost",
+          "gorge3": "探出浅水路/done",
+          "town12": "寻耐涝的谷种/done",
+          "dye3": "寻耐涝的谷种/done",
+          "gorge7": "补一把旧伞/done",
+          "gorge1": "扎一道分水篱/done",
+          "kiln8": "补一把旧伞/done",
+          "kiln13": "试做报汛铃/done",
+          "ridge4": "试销青布/done",
+          "dye1": "留一坛咸菜/done",
+          "town5": "寻一条旧驿路/done",
+          "reed10": "寻耐涝的谷种/done",
+          "town6": "试销青布/done",
+          "ferry3": "试销青布/done",
+          "reed9": "探出浅水路/done",
+          "hu": "试烧茶盏/done",
+          "ferry2": "试卖一锅粉/done",
+          "gorge8": "织双踏水鞋/done",
+          "dye12": "代送鲜果/done",
+          "kiln5": "替人寻失物/done",
+          "town10": "补一把旧伞/done",
+          "ferry6": "补一把旧伞/done",
+          "ferry1": "寻耐涝的谷种/lost",
+          "ferry12": "晒一批干粮/lost",
+          "ridge5": "寻耐涝的谷种/done",
+          "pei": "试烧茶盏/done",
+          "dye11": "试销青布/done",
+          "fan": "试做报汛铃/done",
+          "ferry9": "织双踏水鞋/done",
+          "kiln4": "织双踏水鞋/done",
+          "tao": "试做报汛铃/done",
+          "gorge9": "试卖一锅粉/done",
+          "town8": "代送鲜果/done",
+          "gorge2": "晒一批干粮/done",
+          "reed11": "试做报汛铃/done",
+          "jiang": "探出浅水路/done",
+          "ridge6": "补一把旧伞/done",
+          "ridge1": "寻耐涝的谷种/done",
+          "kiln3": "代送鲜果/done",
+          "reed7": "赶集卖香/done",
+          "gorge10": "修一片旧帆/done",
+          "reed6": "辨一方旧印/done",
+          "reed4": "寻耐涝的谷种/done",
+          "kiln7": "织双踏水鞋/done",
+          "town2": "试卖一锅粉/done",
+          "town1": "替邻里存米/done",
+          "reed13": "试销青布/done",
+          "reed12": "代送鲜果/done",
+          "reed1": "试销青布/done",
+          "gorge6": "替人寻失物/done",
+          "ridge10": "赶集卖香/done",
+          "ridge9": "修一片旧帆/done",
+          "dye7": "代送鲜果/done",
+          "gorge11": "代送鲜果/done",
+          "kiln1": "探出浅水路/done",
+          "ferry11": "试卖一锅粉/lost",
+          "town3": "修一片旧帆/done",
+          "dye4": "寻耐涝的谷种/done",
+          "gorge4": "扎一道分水篱/done",
+          "kiln12": "扎一道分水篱/done",
+          "ferry10": "试销青布/lost",
+          "dye5": "寻一条旧驿路/done",
+          "reed2": "替人寻失物/done",
+          "ridge2": "代送鲜果/lost",
+          "ridge7": "赶集卖香/done",
+          "kiln9": "代送鲜果/done",
+          "ridge3": "代送鲜果/done",
+          "kiln10": "试销青布/lost",
+          "town4": "试销青布/done",
+          "ridge12": "赶集卖香/done",
+          "reed3": "代送鲜果/done",
+          "reed8": "赶集卖香/lost",
+          "ferry4": "代送鲜果/done",
+          "dye8": "留一坛咸菜/done",
+          "town13": "试卖一锅粉/done",
+          "ridge13": "晒一批干粮/done",
+          "ferry13": "试烧茶盏/done",
+          "ridge14": "织双踏水鞋/done",
+          "dye9": "辨一方旧印/done",
+          "town9": "试做报汛铃/lost",
+          "town7": "探出浅水路/lost",
+          "shen": "辨一方旧印/lost",
+          "ridge11": "辨一方旧印/done",
+          "dye13": "修一片旧帆/done",
+          "gorge12": "替邻里存米/done",
+          "ridge8": "织双踏水鞋/done"
+        }
+      },
+      {
+        "seed": 42,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 530,
+        "won": 458,
+        "lost": 72,
+        "links": 1066,
+        "ordered": 1604,
+        "persons": 100,
+        "echoes": 321,
+        "refusals": 41,
+        "gifts": 280,
+        "oldest": 826,
+        "known": 1,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry8",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "裴野为金荷解了急",
+              "text": "裴野将八文钱搁在金荷掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry8",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "石大有为金荷解了急",
+              "text": "石大有将八文钱搁在金荷掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye9",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "白栀为阿笋解了急",
+              "text": "白栀将八文钱搁在阿笋掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4192",
+              "day": 362,
+              "title": "阿笋还记得那八文钱",
+              "text": "阿笋还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 538,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "补一把旧伞",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e392",
+              "day": 35,
+              "title": "裴野找来一批旧料",
+              "text": "“纸还结实，拆了可惜。”裴野拆开一把破油伞，伞骨上还挂着一小块旧花纸。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e456",
+              "day": 41,
+              "title": "裴野把旧活重做一遍",
+              "text": "撑开时有根伞骨总往里弯。裴野和邵小满一起削了片薄竹夹住断口，再用细线一圈圈绑紧。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e498",
+              "day": 45,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野和邵小满请人试了试手艺。一瓢水当头泼下，伞底那方新写的字仍干干爽爽。到手十文。",
+              "reason": "花了两回工夫，得请人验验手艺"
+            }
+          ]
+        },
+        "first": {
+          "kiln6": "试销青布/done",
+          "reed7": "试销青布/done",
+          "town5": "试销青布/done",
+          "reed10": "寻耐涝的谷种/done",
+          "ridge3": "留一坛咸菜/done",
+          "ridge12": "试卖一锅粉/done",
+          "gorge7": "补一把旧伞/done",
+          "gorge3": "替人寻失物/done",
+          "zhi": "试销青布/done",
+          "town11": "试销青布/done",
+          "town7": "赶集卖香/done",
+          "ridge4": "留一坛咸菜/done",
+          "ridge9": "替人寻失物/done",
+          "dye4": "扎一道分水篱/done",
+          "tao": "寻耐涝的谷种/done",
+          "pei": "补一把旧伞/done",
+          "ridge6": "修一片旧帆/done",
+          "dye13": "织双踏水鞋/done",
+          "reed11": "探出浅水路/done",
+          "reed13": "试做报汛铃/lost",
+          "town13": "晒一批干粮/done",
+          "town1": "留一坛咸菜/done",
+          "dye1": "替邻里存米/done",
+          "dye11": "补一把旧伞/done",
+          "town2": "试销青布/done",
+          "dye6": "试烧茶盏/done",
+          "kiln3": "试销青布/done",
+          "reed9": "补一把旧伞/done",
+          "gorge13": "探出浅水路/done",
+          "ferry8": "留一坛咸菜/done",
+          "reed3": "试卖一锅粉/done",
+          "gorge4": "探出浅水路/done",
+          "dye2": "补一把旧伞/done",
+          "ferry3": "赶集卖香/done",
+          "reed8": "辨一方旧印/done",
+          "reed5": "晒一批干粮/lost",
+          "ferry10": "赶集卖香/done",
+          "kiln12": "辨一方旧印/done",
+          "dye7": "赶集卖香/done",
+          "ridge8": "试做报汛铃/done",
+          "town6": "代送鲜果/done",
+          "reed1": "织双踏水鞋/done",
+          "reed4": "扎一道分水篱/done",
+          "gorge2": "替邻里存米/done",
+          "town4": "补一把旧伞/done",
+          "ferry12": "试销青布/done",
+          "dye5": "替人寻失物/done",
+          "gorge1": "扎一道分水篱/lost",
+          "kiln4": "替人寻失物/done",
+          "reed2": "辨一方旧印/done",
+          "gorge8": "寻耐涝的谷种/done",
+          "gorge12": "赶集卖香/done",
+          "kiln2": "修一片旧帆/done",
+          "kiln13": "试烧茶盏/done",
+          "town12": "寻一条旧驿路/done",
+          "dye10": "织双踏水鞋/done",
+          "ridge1": "晒一批干粮/lost",
+          "kiln7": "织双踏水鞋/done",
+          "shi": "试卖一锅粉/done",
+          "gorge11": "试销青布/done",
+          "ferry4": "试烧茶盏/done",
+          "ridge14": "试卖一锅粉/done",
+          "dye12": "织双踏水鞋/done",
+          "ferry7": "寻一条旧驿路/done",
+          "hu": "试销青布/done",
+          "ridge13": "留一坛咸菜/done",
+          "kiln1": "织双踏水鞋/done",
+          "kiln8": "补一把旧伞/done",
+          "ridge7": "赶集卖香/lost",
+          "town8": "辨一方旧印/done",
+          "ridge5": "留一坛咸菜/done",
+          "dye8": "扎一道分水篱/done",
+          "ferry2": "赶集卖香/done",
+          "ferry6": "赶集卖香/lost",
+          "ferry1": "留一坛咸菜/done",
+          "reed6": "补一把旧伞/done",
+          "kiln10": "修一片旧帆/done",
+          "ferry5": "试卖一锅粉/lost",
+          "shen": "扎一道分水篱/done",
+          "gorge5": "寻一条旧驿路/done",
+          "ridge10": "寻一条旧驿路/done",
+          "kiln9": "补一把旧伞/done",
+          "ferry11": "赶集卖香/lost",
+          "ferry13": "试销青布/lost",
+          "ridge11": "试做报汛铃/done",
+          "dye9": "晒一批干粮/done",
+          "ridge2": "代送鲜果/done",
+          "town3": "赶集卖香/done",
+          "town9": "试卖一锅粉/done",
+          "jiang": "试卖一锅粉/done",
+          "town10": "代送鲜果/lost",
+          "gorge10": "修一片旧帆/done",
+          "gorge9": "试烧茶盏/done",
+          "gorge6": "寻一条旧驿路/done",
+          "kiln5": "试烧茶盏/done",
+          "ferry9": "试销青布/done",
+          "reed12": "辨一方旧印/done",
+          "fan": "试做报汛铃/done",
+          "dye3": "代送鲜果/done",
+          "kiln11": "织双踏水鞋/done"
+        }
+      },
+      {
+        "seed": 20261212,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 527,
+        "won": 461,
+        "lost": 66,
+        "links": 1056,
+        "ordered": 1588,
+        "persons": 100,
+        "echoes": 360,
+        "refusals": 50,
+        "gifts": 310,
+        "oldest": 861,
+        "known": 3,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry10",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "裴野为苗沧解了急",
+              "text": "裴野将八文钱搁在苗沧掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4226",
+              "day": 362,
+              "title": "苗沧还记得那八文钱",
+              "text": "苗沧还记得，第2日在白龙渡，裴野替自己垫过八文。今天见了面，便递给裴野六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry10",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "石大有为苗沧解了急",
+              "text": "石大有将八文钱搁在苗沧掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4302",
+              "day": 368,
+              "title": "苗沧还记得那八文钱",
+              "text": "苗沧还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“先添点米。明儿有了力气，再想明儿的事。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye13",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "白栀为曲悠解了急",
+              "text": "白栀将八文钱搁在曲悠掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4201",
+              "day": 362,
+              "title": "曲悠还记得那八文钱",
+              "text": "曲悠还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 532,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "探出浅水路",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e1291",
+              "day": 113,
+              "title": "裴野替沿岸试个新法子",
+              "text": "“哪一段能走船，量过才算数。”裴野把长绳染出一红一白的刻度，绳尾坠一小块青砖。算了又算，才从钱袋里摸出三文。",
+              "reason": "水势反常，堤边又没有防备"
+            },
+            {
+              "id": "e1337",
+              "day": 117,
+              "title": "裴野把旧活重做一遍",
+              "text": "水底的乱石咬住了砖头，绳子越拽越紧。裴野和石大有一起用空竹筒托住主绳，另系一截短绳探底。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e1416",
+              "day": 124,
+              "title": "裴野给河岸多添一重保障",
+              "text": "裴野到水边试新法子。沿新画的水线试了一遍，最窄处也够一条小船掉头。这段堤多了两天照应。",
+              "reason": "新法子管不管用，得让水来试"
+            }
+          ]
+        },
+        "first": {
+          "town8": "替人寻失物/done",
+          "dye3": "探出浅水路/done",
+          "ridge11": "试做报汛铃/done",
+          "dye13": "织双踏水鞋/done",
+          "kiln7": "试烧茶盏/done",
+          "kiln10": "织双踏水鞋/done",
+          "ferry11": "寻一条旧驿路/done",
+          "kiln5": "替人寻失物/done",
+          "ferry2": "试卖一锅粉/done",
+          "ferry12": "寻耐涝的谷种/done",
+          "reed5": "代送鲜果/done",
+          "fan": "试做报汛铃/done",
+          "gorge3": "替人寻失物/done",
+          "reed1": "寻耐涝的谷种/done",
+          "gorge6": "扎一道分水篱/done",
+          "kiln8": "修一片旧帆/done",
+          "ridge5": "留一坛咸菜/done",
+          "gorge13": "试烧茶盏/done",
+          "hu": "扎一道分水篱/done",
+          "gorge12": "代送鲜果/done",
+          "ridge2": "寻一条旧驿路/done",
+          "gorge8": "辨一方旧印/done",
+          "kiln1": "修一片旧帆/done",
+          "ridge14": "试烧茶盏/done",
+          "dye6": "寻耐涝的谷种/done",
+          "gorge2": "试卖一锅粉/done",
+          "zhi": "扎一道分水篱/done",
+          "town9": "试做报汛铃/done",
+          "tao": "留一坛咸菜/done",
+          "ridge9": "辨一方旧印/done",
+          "dye10": "探出浅水路/done",
+          "kiln2": "修一片旧帆/done",
+          "town13": "留一坛咸菜/done",
+          "town7": "寻耐涝的谷种/done",
+          "ridge1": "寻耐涝的谷种/done",
+          "ferry7": "辨一方旧印/done",
+          "ferry6": "织双踏水鞋/done",
+          "town11": "晒一批干粮/done",
+          "ferry5": "补一把旧伞/done",
+          "reed4": "寻一条旧驿路/lost",
+          "town4": "留一坛咸菜/done",
+          "ferry10": "试销青布/lost",
+          "gorge5": "辨一方旧印/done",
+          "reed6": "辨一方旧印/done",
+          "dye4": "织双踏水鞋/done",
+          "ferry4": "试销青布/lost",
+          "ferry9": "补一把旧伞/done",
+          "ridge7": "探出浅水路/done",
+          "town10": "试烧茶盏/done",
+          "dye2": "试烧茶盏/done",
+          "ferry1": "赶集卖香/done",
+          "reed13": "赶集卖香/done",
+          "town2": "试卖一锅粉/lost",
+          "reed2": "辨一方旧印/done",
+          "reed3": "试做报汛铃/done",
+          "pei": "探出浅水路/done",
+          "jiang": "探出浅水路/done",
+          "kiln9": "试做报汛铃/done",
+          "town5": "试销青布/lost",
+          "ridge6": "扎一道分水篱/lost",
+          "ferry3": "赶集卖香/lost",
+          "ridge4": "试卖一锅粉/done",
+          "town1": "替邻里存米/done",
+          "ridge8": "代送鲜果/lost",
+          "gorge7": "织双踏水鞋/done",
+          "kiln12": "替人寻失物/done",
+          "town3": "晒一批干粮/done",
+          "town6": "试销青布/done",
+          "reed7": "留一坛咸菜/done",
+          "ferry8": "扎一道分水篱/done",
+          "reed8": "赶集卖香/lost",
+          "kiln11": "试烧茶盏/lost",
+          "gorge4": "试做报汛铃/done",
+          "ferry13": "修一片旧帆/done",
+          "ridge12": "试卖一锅粉/done",
+          "dye9": "补一把旧伞/done",
+          "shen": "扎一道分水篱/done",
+          "dye12": "赶集卖香/lost",
+          "gorge10": "试销青布/done",
+          "kiln3": "试卖一锅粉/done",
+          "ridge13": "探出浅水路/done",
+          "reed12": "试销青布/lost",
+          "dye11": "试卖一锅粉/lost",
+          "kiln6": "晒一批干粮/done",
+          "shi": "留一坛咸菜/done",
+          "dye8": "代送鲜果/done",
+          "ridge10": "代送鲜果/done",
+          "ridge3": "试卖一锅粉/lost",
+          "reed10": "赶集卖香/lost",
+          "reed11": "试卖一锅粉/lost",
+          "gorge11": "赶集卖香/lost",
+          "dye5": "替人寻失物/done",
+          "kiln13": "探出浅水路/done",
+          "dye7": "试销青布/done",
+          "gorge1": "赶集卖香/done",
+          "reed9": "探出浅水路/lost",
+          "kiln4": "赶集卖香/done",
+          "gorge9": "试做报汛铃/done",
+          "town12": "代送鲜果/lost",
+          "dye1": "试销青布/lost"
+        }
+      },
+      {
+        "seed": 8675309,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 532,
+        "won": 479,
+        "lost": 53,
+        "links": 1069,
+        "ordered": 1609,
+        "persons": 100,
+        "echoes": 325,
+        "refusals": 40,
+        "gifts": 285,
+        "oldest": 766,
+        "known": 2,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry2",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "裴野为禾影解了急",
+              "text": "裴野将八文钱搁在禾影掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry2",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "石大有为禾影解了急",
+              "text": "石大有将八文钱搁在禾影掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4169",
+              "day": 362,
+              "title": "禾影还记得那八文钱",
+              "text": "禾影还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“先添点米。明儿有了力气，再想明儿的事。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye1",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "白栀为何三春解了急",
+              "text": "白栀将八文钱搁在何三春掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4186",
+              "day": 362,
+              "title": "何三春还记得那八文钱",
+              "text": "何三春还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 540,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "修一片旧帆",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e1871",
+              "day": 164,
+              "title": "裴野找来一批旧料",
+              "text": "“拿去糊窗？我偏让它再吃一回风。”裴野找出一片破帆，拿炭条圈了八处漏风眼。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e1952",
+              "day": 171,
+              "title": "裴野把旧活重做一遍",
+              "text": "才缝好第一处，旁边的旧线又绷断了。裴野和路观潮一起沿裂口压上一条新布边，拿双股麻线走针。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e2020",
+              "day": 177,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野和路观潮请人试了试手艺。试帆时兜住了满满一肚子风，船家隔水比了个大拇指。到手十文。",
+              "reason": "花了两回工夫，得请人验验手艺"
+            }
+          ]
+        },
+        "first": {
+          "dye1": "晒一批干粮/done",
+          "kiln9": "赶集卖香/done",
+          "town12": "辨一方旧印/done",
+          "dye10": "寻耐涝的谷种/lost",
+          "town3": "替人寻失物/done",
+          "gorge12": "代送鲜果/done",
+          "dye11": "试烧茶盏/done",
+          "kiln6": "赶集卖香/done",
+          "reed7": "留一坛咸菜/done",
+          "dye6": "修一片旧帆/done",
+          "gorge2": "替邻里存米/done",
+          "ferry6": "试烧茶盏/done",
+          "dye3": "扎一道分水篱/done",
+          "gorge10": "赶集卖香/done",
+          "kiln11": "试烧茶盏/done",
+          "gorge1": "织双踏水鞋/done",
+          "zhi": "试销青布/done",
+          "kiln10": "赶集卖香/done",
+          "town4": "赶集卖香/done",
+          "kiln7": "修一片旧帆/done",
+          "dye5": "辨一方旧印/done",
+          "ridge14": "修一片旧帆/done",
+          "gorge9": "修一片旧帆/done",
+          "reed3": "试销青布/done",
+          "ferry7": "寻一条旧驿路/done",
+          "ridge5": "代送鲜果/done",
+          "kiln13": "晒一批干粮/done",
+          "gorge4": "寻一条旧驿路/done",
+          "ferry2": "试销青布/done",
+          "ridge3": "寻耐涝的谷种/done",
+          "ferry3": "赶集卖香/done",
+          "town10": "试销青布/done",
+          "ridge10": "替人寻失物/done",
+          "reed6": "替人寻失物/done",
+          "kiln1": "代送鲜果/done",
+          "shen": "辨一方旧印/done",
+          "reed1": "探出浅水路/done",
+          "ridge1": "试做报汛铃/done",
+          "town9": "替邻里存米/done",
+          "town5": "试做报汛铃/done",
+          "dye7": "试销青布/done",
+          "ridge13": "晒一批干粮/done",
+          "ridge7": "试销青布/lost",
+          "ridge6": "试烧茶盏/done",
+          "ridge9": "替人寻失物/done",
+          "tao": "寻耐涝的谷种/done",
+          "kiln8": "试烧茶盏/done",
+          "reed2": "补一把旧伞/done",
+          "ferry1": "代送鲜果/done",
+          "reed8": "辨一方旧印/done",
+          "town6": "试卖一锅粉/done",
+          "ferry11": "辨一方旧印/done",
+          "dye8": "寻一条旧驿路/done",
+          "town11": "试卖一锅粉/done",
+          "ridge8": "晒一批干粮/done",
+          "town13": "代送鲜果/done",
+          "gorge3": "辨一方旧印/done",
+          "gorge8": "留一坛咸菜/done",
+          "gorge11": "替邻里存米/done",
+          "dye4": "补一把旧伞/done",
+          "dye12": "试销青布/done",
+          "ferry12": "晒一批干粮/done",
+          "ridge2": "试卖一锅粉/done",
+          "town1": "替邻里存米/lost",
+          "gorge5": "扎一道分水篱/done",
+          "reed4": "辨一方旧印/done",
+          "town8": "辨一方旧印/done",
+          "jiang": "代送鲜果/done",
+          "reed9": "探出浅水路/done",
+          "town2": "试卖一锅粉/done",
+          "ridge12": "辨一方旧印/done",
+          "ferry10": "试销青布/done",
+          "gorge6": "寻一条旧驿路/done",
+          "kiln12": "试烧茶盏/done",
+          "ferry4": "试销青布/lost",
+          "reed10": "替邻里存米/lost",
+          "reed11": "探出浅水路/done",
+          "kiln2": "晒一批干粮/done",
+          "ferry9": "赶集卖香/lost",
+          "reed5": "留一坛咸菜/done",
+          "kiln4": "扎一道分水篱/done",
+          "dye13": "织双踏水鞋/done",
+          "reed12": "替邻里存米/done",
+          "ferry8": "代送鲜果/done",
+          "pei": "修一片旧帆/done",
+          "ferry13": "试销青布/lost",
+          "town7": "赶集卖香/lost",
+          "dye9": "替人寻失物/done",
+          "fan": "试做报汛铃/done",
+          "hu": "赶集卖香/done",
+          "dye2": "试卖一锅粉/lost",
+          "ridge11": "试烧茶盏/done",
+          "ridge4": "试卖一锅粉/lost",
+          "gorge7": "试烧茶盏/done",
+          "ferry5": "试卖一锅粉/done",
+          "kiln3": "赶集卖香/done",
+          "reed13": "代送鲜果/lost",
+          "gorge13": "试做报汛铃/done",
+          "kiln5": "寻一条旧驿路/done",
+          "shi": "试销青布/done"
+        }
+      },
+      {
+        "seed": 4294967295,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 520,
+        "won": 478,
+        "lost": 42,
+        "links": 1041,
+        "ordered": 1567,
+        "persons": 100,
+        "echoes": 365,
+        "refusals": 53,
+        "gifts": 312,
+        "oldest": 912,
+        "known": 3,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry8",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "裴野为金荷解了急",
+              "text": "裴野将八文钱搁在金荷掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e5264",
+              "day": 452,
+              "title": "金荷还记得那八文钱",
+              "text": "金荷还记得，第2日在白龙渡，裴野替自己垫过八文。今天见了面，便递给裴野六文钱。“先添点米。明儿有了力气，再想明儿的事。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry8",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "石大有为金荷解了急",
+              "text": "石大有将八文钱搁在金荷掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4224",
+              "day": 362,
+              "title": "金荷还记得那八文钱",
+              "text": "金荷还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye9",
+            "gift": {
+              "id": "e14",
+              "day": 2,
+              "title": "白栀为阿笋解了急",
+              "text": "白栀将八文钱搁在阿笋掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4189",
+              "day": 362,
+              "title": "阿笋还记得那八文钱",
+              "text": "阿笋还记得，第2日在青衣埠，白栀替自己垫过八文。今日托脚夫给白栀捎去六文钱，另带一句话。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 526,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "留一坛咸菜",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e694",
+              "day": 62,
+              "title": "裴野试着备一份余粮",
+              "text": "“咸一点好，多下两碗饭。”裴野把芥菜洗好摊凉，在坛沿写下入盐的日子。算了又算，才从钱袋里摸出三文。",
+              "reason": "白龙渡的米粮吃紧"
+            },
+            {
+              "id": "e751",
+              "day": 67,
+              "title": "裴野把旧活重做一遍",
+              "text": "坛口没封严，飞进了一只小黑虫。裴野和石大有一起换了个干净坛子，拿层层荷叶封住口。这回又花了三文。",
+              "reason": "上回的纰漏得补齐"
+            },
+            {
+              "id": "e818",
+              "day": 73,
+              "title": "裴野替街坊存下口粮",
+              "text": "裴野和石大有请街坊来看成色。坛盖一掀，睡在灶下的老猫都给酸味激得打了个滚。公仓添了五份粮。",
+              "reason": "街坊等着分粮，要看看成色如何"
+            }
+          ]
+        },
+        "first": {
+          "dye4": "试烧茶盏/done",
+          "hu": "试销青布/done",
+          "ferry12": "试卖一锅粉/done",
+          "ridge9": "扎一道分水篱/done",
+          "ferry10": "试卖一锅粉/done",
+          "dye6": "修一片旧帆/done",
+          "gorge1": "修一片旧帆/done",
+          "reed9": "扎一道分水篱/done",
+          "ridge3": "替邻里存米/done",
+          "reed3": "试卖一锅粉/done",
+          "ridge12": "试卖一锅粉/lost",
+          "tao": "替邻里存米/done",
+          "gorge11": "试销青布/done",
+          "ferry4": "织双踏水鞋/done",
+          "kiln10": "试烧茶盏/done",
+          "gorge2": "试销青布/done",
+          "gorge13": "扎一道分水篱/done",
+          "town10": "织双踏水鞋/done",
+          "gorge5": "修一片旧帆/done",
+          "ferry11": "试销青布/done",
+          "ridge11": "辨一方旧印/done",
+          "pei": "留一坛咸菜/done",
+          "reed13": "赶集卖香/lost",
+          "dye5": "寻一条旧驿路/done",
+          "ridge6": "补一把旧伞/done",
+          "ridge14": "补一把旧伞/done",
+          "gorge12": "赶集卖香/done",
+          "dye11": "补一把旧伞/done",
+          "reed10": "寻耐涝的谷种/done",
+          "ridge2": "寻一条旧驿路/done",
+          "town2": "试销青布/done",
+          "town12": "织双踏水鞋/done",
+          "town13": "留一坛咸菜/done",
+          "reed5": "试销青布/lost",
+          "ridge13": "寻耐涝的谷种/done",
+          "town4": "试烧茶盏/done",
+          "kiln9": "赶集卖香/done",
+          "town6": "试卖一锅粉/done",
+          "ferry9": "试做报汛铃/lost",
+          "reed7": "试烧茶盏/done",
+          "kiln8": "修一片旧帆/done",
+          "jiang": "替人寻失物/done",
+          "kiln5": "寻一条旧驿路/done",
+          "ferry2": "扎一道分水篱/done",
+          "ridge7": "试做报汛铃/done",
+          "gorge6": "寻一条旧驿路/done",
+          "ferry7": "探出浅水路/lost",
+          "gorge8": "晒一批干粮/done",
+          "kiln6": "留一坛咸菜/done",
+          "kiln12": "修一片旧帆/done",
+          "ferry6": "探出浅水路/done",
+          "reed11": "寻耐涝的谷种/done",
+          "ferry1": "试做报汛铃/done",
+          "town1": "替邻里存米/done",
+          "town7": "寻耐涝的谷种/lost",
+          "town9": "替邻里存米/done",
+          "kiln4": "寻一条旧驿路/done",
+          "town8": "辨一方旧印/done",
+          "ridge1": "晒一批干粮/done",
+          "gorge10": "辨一方旧印/done",
+          "dye8": "留一坛咸菜/done",
+          "ridge10": "寻一条旧驿路/done",
+          "dye9": "寻耐涝的谷种/done",
+          "town5": "替人寻失物/done",
+          "reed2": "寻一条旧驿路/done",
+          "kiln7": "修一片旧帆/done",
+          "town3": "代送鲜果/done",
+          "dye10": "补一把旧伞/done",
+          "dye1": "替邻里存米/done",
+          "reed6": "晒一批干粮/done",
+          "gorge4": "试烧茶盏/done",
+          "gorge9": "修一片旧帆/done",
+          "reed4": "替人寻失物/done",
+          "gorge7": "试销青布/lost",
+          "reed12": "替人寻失物/done",
+          "kiln13": "试做报汛铃/lost",
+          "gorge3": "寻一条旧驿路/done",
+          "ferry13": "织双踏水鞋/lost",
+          "kiln11": "试烧茶盏/done",
+          "dye13": "试烧茶盏/done",
+          "ferry8": "晒一批干粮/done",
+          "dye3": "扎一道分水篱/done",
+          "reed8": "替人寻失物/done",
+          "fan": "试做报汛铃/done",
+          "ferry3": "试卖一锅粉/done",
+          "dye12": "试销青布/done",
+          "ridge4": "代送鲜果/lost",
+          "town11": "试销青布/done",
+          "ferry5": "赶集卖香/done",
+          "kiln1": "补一把旧伞/done",
+          "dye7": "试销青布/lost",
+          "zhi": "试销青布/done",
+          "kiln3": "试销青布/done",
+          "shen": "留一坛咸菜/done",
+          "reed1": "代送鲜果/done",
+          "ridge5": "试销青布/done",
+          "ridge8": "赶集卖香/done",
+          "shi": "试卖一锅粉/done",
+          "dye2": "赶集卖香/lost",
+          "kiln2": "修一片旧帆/done"
+        }
+      },
+      {
+        "seed": 137,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 531,
+        "won": 478,
+        "lost": 53,
+        "links": 1063,
+        "ordered": 1597,
+        "persons": 100,
+        "echoes": 369,
+        "refusals": 41,
+        "gifts": 328,
+        "oldest": 827,
+        "known": 2,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry12",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "裴野为白穗解了急",
+              "text": "裴野将八文钱搁在白穗掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4216",
+              "day": 362,
+              "title": "白穗还记得那八文钱",
+              "text": "白穗还记得，第2日在白龙渡，裴野替自己垫过八文。今天见了面，便递给裴野六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry12",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "石大有为白穗解了急",
+              "text": "石大有将八文钱搁在白穗掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye12",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "白栀为温素秋解了急",
+              "text": "白栀将八文钱搁在温素秋掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4198",
+              "day": 362,
+              "title": "温素秋还记得那八文钱",
+              "text": "温素秋还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 534,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "补一把旧伞",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e291",
+              "day": 26,
+              "title": "裴野找来一批旧料",
+              "text": "“纸还结实，拆了可惜。”裴野拆开一把破油伞，伞骨上还挂着一小块旧花纸。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e334",
+              "day": 30,
+              "title": "裴野把旧活重做一遍",
+              "text": "撑开时有根伞骨总往里弯。裴野和石大有一起削了片薄竹夹住断口，再用细线一圈圈绑紧。这回又花了三文。",
+              "reason": "眼下行情不稳，宁肯多试一遍"
+            },
+            {
+              "id": "e425",
+              "day": 38,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野请人试了试手艺。一瓢水当头泼下，伞底那方新写的字仍干干爽爽。到手十文。",
+              "reason": "花了两回工夫，得请人验验手艺"
+            }
+          ]
+        },
+        "first": {
+          "ridge6": "补一把旧伞/done",
+          "kiln11": "织双踏水鞋/done",
+          "kiln7": "织双踏水鞋/lost",
+          "ferry11": "寻一条旧驿路/done",
+          "dye2": "修一片旧帆/done",
+          "gorge3": "寻一条旧驿路/done",
+          "town11": "赶集卖香/done",
+          "shi": "试卖一锅粉/done",
+          "ferry3": "试卖一锅粉/done",
+          "reed11": "探出浅水路/done",
+          "ferry7": "辨一方旧印/done",
+          "town8": "辨一方旧印/done",
+          "town10": "试烧茶盏/done",
+          "ferry12": "寻耐涝的谷种/done",
+          "pei": "补一把旧伞/done",
+          "ferry6": "织双踏水鞋/done",
+          "town3": "织双踏水鞋/done",
+          "zhi": "试销青布/done",
+          "town5": "寻一条旧驿路/done",
+          "ferry2": "试销青布/done",
+          "gorge10": "修一片旧帆/done",
+          "reed7": "留一坛咸菜/done",
+          "ferry4": "扎一道分水篱/lost",
+          "reed12": "寻一条旧驿路/done",
+          "kiln9": "试销青布/done",
+          "ridge2": "辨一方旧印/lost",
+          "kiln5": "替人寻失物/done",
+          "ferry8": "晒一批干粮/done",
+          "reed1": "扎一道分水篱/lost",
+          "ridge4": "留一坛咸菜/done",
+          "reed3": "试卖一锅粉/done",
+          "tao": "寻耐涝的谷种/done",
+          "dye7": "寻一条旧驿路/done",
+          "gorge8": "寻耐涝的谷种/done",
+          "gorge4": "修一片旧帆/done",
+          "reed10": "晒一批干粮/done",
+          "dye12": "试卖一锅粉/done",
+          "kiln4": "补一把旧伞/done",
+          "kiln13": "补一把旧伞/done",
+          "ridge1": "留一坛咸菜/done",
+          "gorge7": "织双踏水鞋/done",
+          "gorge9": "织双踏水鞋/done",
+          "dye8": "留一坛咸菜/done",
+          "reed5": "寻耐涝的谷种/lost",
+          "gorge12": "晒一批干粮/done",
+          "dye9": "替人寻失物/done",
+          "gorge2": "代送鲜果/lost",
+          "ridge14": "寻一条旧驿路/done",
+          "town13": "替邻里存米/done",
+          "dye1": "替邻里存米/lost",
+          "dye4": "扎一道分水篱/lost",
+          "dye11": "修一片旧帆/done",
+          "ridge12": "探出浅水路/done",
+          "fan": "替人寻失物/done",
+          "kiln8": "修一片旧帆/done",
+          "kiln12": "扎一道分水篱/done",
+          "ridge7": "探出浅水路/done",
+          "town4": "晒一批干粮/done",
+          "ridge3": "替邻里存米/done",
+          "ridge11": "辨一方旧印/done",
+          "kiln10": "探出浅水路/done",
+          "reed13": "试销青布/done",
+          "kiln6": "扎一道分水篱/done",
+          "town7": "扎一道分水篱/done",
+          "reed2": "代送鲜果/lost",
+          "reed4": "试卖一锅粉/done",
+          "gorge6": "试做报汛铃/lost",
+          "reed9": "代送鲜果/done",
+          "gorge5": "扎一道分水篱/done",
+          "reed6": "试卖一锅粉/lost",
+          "ferry5": "试卖一锅粉/lost",
+          "ferry1": "试卖一锅粉/lost",
+          "hu": "赶集卖香/lost",
+          "reed8": "赶集卖香/done",
+          "kiln3": "代送鲜果/lost",
+          "ridge9": "赶集卖香/lost",
+          "dye5": "替人寻失物/done",
+          "dye13": "试烧茶盏/done",
+          "town12": "试销青布/lost",
+          "ridge5": "试销青布/done",
+          "gorge13": "探出浅水路/done",
+          "town9": "赶集卖香/done",
+          "dye10": "赶集卖香/done",
+          "jiang": "赶集卖香/done",
+          "gorge1": "探出浅水路/lost",
+          "ridge10": "替邻里存米/done",
+          "kiln2": "补一把旧伞/done",
+          "gorge11": "代送鲜果/lost",
+          "kiln1": "试卖一锅粉/lost",
+          "ferry13": "织双踏水鞋/done",
+          "dye6": "探出浅水路/done",
+          "town1": "赶集卖香/lost",
+          "shen": "试卖一锅粉/done",
+          "dye3": "试销青布/lost",
+          "ferry10": "试销青布/done",
+          "town2": "代送鲜果/done",
+          "ferry9": "补一把旧伞/done",
+          "ridge8": "扎一道分水篱/lost",
+          "town6": "代送鲜果/lost",
+          "ridge13": "替邻里存米/done"
+        }
+      },
+      {
+        "seed": 914003,
+        "days": 1080,
+        "traits": {
+          "changed": 100,
+          "responses": 100,
+          "costGap": 300,
+          "byStrategy": {
+            "steady": 63,
+            "share": 16,
+            "rush": 21
+          }
+        },
+        "errors": [],
+        "bad": 0,
+        "chains": 514,
+        "won": 452,
+        "lost": 62,
+        "links": 1031,
+        "ordered": 1551,
+        "persons": 100,
+        "echoes": 384,
+        "refusals": 53,
+        "gifts": 331,
+        "oldest": 892,
+        "known": 2,
+        "controls": 0,
+        "broken": 0,
+        "cases": [
+          {
+            "giver": "pei",
+            "recipient": "ferry6",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "裴野为路观潮解了急",
+              "text": "裴野将八文钱搁在路观潮掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": null,
+            "control": null
+          },
+          {
+            "giver": "shi",
+            "recipient": "ferry6",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "石大有为路观潮解了急",
+              "text": "石大有将八文钱搁在路观潮掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4222",
+              "day": 362,
+              "title": "路观潮还记得那八文钱",
+              "text": "路观潮还记得，第2日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“那天的八文，救了我的急。这六文你收着，别记在账上。”",
+              "valid": true
+            },
+            "control": null
+          },
+          {
+            "giver": "zhi",
+            "recipient": "dye1",
+            "gift": {
+              "id": "e16",
+              "day": 2,
+              "title": "白栀为何三春解了急",
+              "text": "白栀将八文钱搁在何三春掌心，合上那几根手指。“有余钱再还。”"
+            },
+            "before": 332,
+            "until": 452,
+            "clean": true,
+            "retained": true,
+            "real": {
+              "id": "e4215",
+              "day": 362,
+              "title": "何三春还记得那八文钱",
+              "text": "何三春还记得，第2日在青衣埠，白栀替自己垫过八文。今天见了面，便递给白栀六文钱。“够你在路上吃两碗粉。多的那碗，留给饿肚子的人。”",
+              "valid": true
+            },
+            "control": null
+          }
+        ],
+        "kinds": [
+          "craft",
+          "food",
+          "trace",
+          "trade",
+          "water"
+        ],
+        "starts": 520,
+        "example": {
+          "actor": "pei",
+          "name": "裴野",
+          "label": "修一片旧帆",
+          "outcome": "done",
+          "scenes": [
+            {
+              "id": "e1018",
+              "day": 88,
+              "title": "裴野找来一批旧料",
+              "text": "“拿去糊窗？我偏让它再吃一回风。”裴野找出一片破帆，拿炭条圈了八处漏风眼。算了又算，才从钱袋里摸出三文。",
+              "reason": "想用手艺省下一笔置办钱"
+            },
+            {
+              "id": "e1111",
+              "day": 96,
+              "title": "裴野把旧活重做一遍",
+              "text": "才缝好第一处，旁边的旧线又绷断了。裴野和石大有一起沿裂口压上一条新布边，拿双股麻线走针。这回又花了三文。",
+              "reason": "上回的纰漏得补齐"
+            },
+            {
+              "id": "e1188",
+              "day": 103,
+              "title": "裴野靠手艺换回工钱",
+              "text": "裴野和石大有请人试了试手艺。试帆时兜住了满满一肚子风，船家隔水比了个大拇指。到手十文。",
+              "reason": "花了两回工夫，得请人验验手艺"
+            }
+          ]
+        },
+        "first": {
+          "dye10": "试烧茶盏/done",
+          "reed5": "晒一批干粮/done",
+          "gorge3": "辨一方旧印/done",
+          "kiln11": "织双踏水鞋/done",
+          "kiln8": "织双踏水鞋/done",
+          "reed4": "辨一方旧印/done",
+          "kiln6": "赶集卖香/done",
+          "dye2": "织双踏水鞋/done",
+          "kiln9": "试卖一锅粉/lost",
+          "ferry1": "探出浅水路/done",
+          "ridge11": "扎一道分水篱/done",
+          "ridge3": "晒一批干粮/done",
+          "dye11": "留一坛咸菜/done",
+          "gorge7": "补一把旧伞/done",
+          "dye6": "试做报汛铃/done",
+          "gorge5": "寻一条旧驿路/done",
+          "ferry8": "寻耐涝的谷种/done",
+          "town9": "寻耐涝的谷种/done",
+          "gorge12": "晒一批干粮/done",
+          "ferry10": "试卖一锅粉/done",
+          "ridge5": "晒一批干粮/done",
+          "town12": "寻一条旧驿路/done",
+          "ferry9": "探出浅水路/lost",
+          "dye1": "试卖一锅粉/lost",
+          "reed12": "辨一方旧印/done",
+          "town6": "试销青布/done",
+          "dye9": "织双踏水鞋/done",
+          "kiln7": "补一把旧伞/done",
+          "reed6": "试做报汛铃/done",
+          "zhi": "试销青布/done",
+          "ridge7": "试卖一锅粉/done",
+          "ridge12": "赶集卖香/lost",
+          "ferry12": "留一坛咸菜/done",
+          "reed10": "替邻里存米/done",
+          "town2": "代送鲜果/done",
+          "ridge6": "织双踏水鞋/done",
+          "ferry2": "试卖一锅粉/done",
+          "ridge14": "试烧茶盏/done",
+          "reed1": "试销青布/done",
+          "ferry4": "织双踏水鞋/done",
+          "pei": "修一片旧帆/done",
+          "ridge1": "替邻里存米/done",
+          "ridge8": "寻耐涝的谷种/done",
+          "ferry7": "赶集卖香/done",
+          "reed9": "探出浅水路/done",
+          "gorge1": "代送鲜果/lost",
+          "ridge10": "赶集卖香/done",
+          "town13": "留一坛咸菜/done",
+          "gorge10": "赶集卖香/lost",
+          "ridge9": "寻一条旧驿路/done",
+          "gorge13": "赶集卖香/lost",
+          "kiln13": "试做报汛铃/done",
+          "ridge2": "辨一方旧印/done",
+          "gorge8": "寻一条旧驿路/done",
+          "town1": "晒一批干粮/done",
+          "dye5": "探出浅水路/lost",
+          "jiang": "代送鲜果/done",
+          "shi": "留一坛咸菜/lost",
+          "fan": "试做报汛铃/done",
+          "dye3": "扎一道分水篱/done",
+          "dye8": "替人寻失物/done",
+          "shen": "试卖一锅粉/lost",
+          "dye13": "修一片旧帆/done",
+          "town3": "试卖一锅粉/lost",
+          "kiln1": "补一把旧伞/done",
+          "reed2": "试销青布/lost",
+          "hu": "探出浅水路/done",
+          "ferry11": "试卖一锅粉/done",
+          "reed7": "试卖一锅粉/done",
+          "ferry5": "试销青布/lost",
+          "ferry3": "赶集卖香/done",
+          "town5": "试销青布/lost",
+          "dye4": "试销青布/lost",
+          "dye12": "赶集卖香/lost",
+          "kiln4": "试卖一锅粉/done",
+          "town8": "替人寻失物/lost",
+          "kiln12": "替邻里存米/done",
+          "reed11": "赶集卖香/done",
+          "kiln10": "试卖一锅粉/lost",
+          "ridge13": "寻耐涝的谷种/done",
+          "kiln5": "替人寻失物/done",
+          "ridge4": "试销青布/done",
+          "gorge9": "试销青布/lost",
+          "ferry6": "试卖一锅粉/done",
+          "ferry13": "修一片旧帆/done",
+          "tao": "留一坛咸菜/done",
+          "reed8": "探出浅水路/done",
+          "town10": "代送鲜果/done",
+          "town7": "试卖一锅粉/lost",
+          "gorge6": "试销青布/done",
+          "kiln3": "试销青布/done",
+          "kiln2": "试销青布/done",
+          "town4": "代送鲜果/done",
+          "reed13": "试卖一锅粉/lost",
+          "gorge11": "试销青布/lost",
+          "town11": "试卖一锅粉/lost",
+          "dye7": "试卖一锅粉/done",
+          "reed3": "试卖一锅粉/done",
+          "gorge2": "赶集卖香/done",
+          "gorge4": "赶集卖香/done"
+        }
+      }
+    ],
+    "fork": [
+      {
+        "seed": 7321,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 78,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 50,
+          "plan": "试卖一锅粉",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。街坊还替裴野的心愿凑了三十六文。",
+          "distinct": 310,
+          "last": "汤七低头翻钱袋，掌柜的却摇头。“刚才金荷已经替你垫了八文。”"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 49,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 42,
+          "plan": "试卖一锅粉",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 318,
+          "last": "胡三魁把八枚铜钱一枚枚数给裴野听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 33,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 7321,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 84,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 49,
+          "plan": "替邻里存米",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1028,
+          "last": "“各家余下的那一碗，凑起来够熬几锅粥了。”石大有向邻里收来几小袋碎米，挨个系上不同颜色的线。这五文里，有两文给了帮忙的谢闻笛。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 13,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 28,
+          "plan": "替邻里存米",
+          "distinct": 1060,
+          "last": "冷松把八枚铜钱一枚枚数给左青岩听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 30,
+        "weather": 1,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 7321,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 125,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 34,
+          "plan": "织双踏水鞋",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4198,
+          "last": "阮流萤把八枚铜钱一枚枚数给白栀听。“欠你的人情还在，钱先清了。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 94,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 58,
+          "plan": "织双踏水鞋",
+          "distinct": 4192,
+          "last": "温素秋把八枚铜钱一枚枚数给白栀听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 72,
+        "weather": 2,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 0,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 21,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 66,
+          "plan": "代送鲜果",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 330,
+          "last": "卞六指与经年在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 9,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 60,
+          "plan": "代送鲜果",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 333,
+          "last": "邝珠低头翻钱袋，掌柜的却摇头。“刚才秦照水已经替你垫了八文。”"
+        },
+        "shared": 22,
+        "weather": 2,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 0,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 6,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 47,
+          "plan": "留一坛咸菜",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1038,
+          "last": "禾影和石大有把货摆出来。那位鼻尖染蓝的客人带了一桌人来，连样巾也买走了。到手十二文。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 0,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 38,
+          "plan": "留一坛咸菜",
+          "distinct": 1032,
+          "last": "路观潮把八枚铜钱一枚枚数给石大有听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 26,
+        "weather": 2,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 0,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 80,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 60,
+          "plan": "织双踏水鞋",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4213,
+          "last": "苏绾与白栀在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 118,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 56,
+          "plan": "织双踏水鞋",
+          "distinct": 4210,
+          "last": "第一只鞋浸过水，竟比另一只短了一寸。曲悠和白栀一起把芦秆泡软，两只鞋套在同一副楦头上晾。这回又花了三文。"
+        },
+        "shared": 54,
+        "weather": 8,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 42,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 22,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 63,
+          "plan": "织双踏水鞋",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 323,
+          "last": "苗沧把八枚铜钱一枚枚数给石大有听。“欠你的人情还在，钱先清了。”"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 9,
+          "place": "kiln",
+          "name": "裴野",
+          "localFood": 42,
+          "plan": "织双踏水鞋",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 311,
+          "last": "禾影和裴野请街坊来看成色。开袋时米粒从指缝里直往下漏，一粒都没结块。公仓添了五份粮。"
+        },
+        "shared": 37,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 42,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 34,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 55,
+          "plan": "晒一批干粮",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1025,
+          "last": "白穗与石大有在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 8,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 62,
+          "plan": "晒一批干粮",
+          "distinct": 1022,
+          "last": "白穗与石大有在铺子门口立了块新牌，两家姓氏各占一半。往后分利也照这个法子。"
+        },
+        "shared": 34,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 42,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 105,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 64,
+          "plan": "试销青布",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4193,
+          "last": "周槐把八枚铜钱一枚枚数给何三春听。“欠你的人情还在，钱先清了。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 92,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 57,
+          "plan": "试销青布",
+          "distinct": 4191,
+          "last": "水底的乱石咬住了砖头，绳子越拽越紧。何三春和白栀一起用空竹筒托住主绳，另系一截短绳探底。给白栀的两文脚钱也算在四文开销里。"
+        },
+        "shared": 69,
+        "weather": 8,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 20261212,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 105,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 72,
+          "plan": "赶集卖香",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 1,
+          "last": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 97,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 72,
+          "plan": "赶集卖香",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1,
+          "last": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。"
+        },
+        "shared": 351,
+        "weather": 30,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 20261212,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 6,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 60,
+          "plan": "替邻里存米",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1031,
+          "last": "僵了好些天，邵小满先把凳子挪过来。邝珠没说话，掰了半张热饼推过去。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 5,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 47,
+          "plan": "替邻里存米",
+          "distinct": 1019,
+          "last": "第一只鞋浸过水，竟比另一只短了一寸。乌篷六和胡三魁一起把芦秆泡软，两只鞋套在同一副楦头上晾。这回又花了三文。"
+        },
+        "shared": 38,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 20261212,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 65,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 58,
+          "plan": "试烧茶盏",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。街坊还替白栀的心愿凑了三十六文。",
+          "distinct": 4184,
+          "last": "阮流萤和何三春循着新线索又走了一趟。一位老人摸出另一只耳坠，背面同样刻着一对小鱼。消息捎回了山泽盟。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 93,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 48,
+          "plan": "试烧茶盏",
+          "distinct": 4200,
+          "last": "打开篓盖，最底下一层果子已经压出了汁。狄棋和阮流萤一起拿竹片给篓子隔出两层，一颗挨一颗排好。这回又花了三文。"
+        },
+        "shared": 75,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 8675309,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 31,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 56,
+          "plan": "试烧茶盏",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 286,
+          "last": "“只借巴掌大一块地方，塞在窑门边就行。”裴野拎着一小块细泥找窑工借地方，捏出三只小盏。算了又算，才从钱袋里摸出三文。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 60,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 42,
+          "plan": "试烧茶盏",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 283,
+          "last": "邵小满把八枚铜钱一枚枚数给裴野听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 67,
+        "weather": 5,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 8675309,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 7,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 58,
+          "plan": "留一坛咸菜",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1034,
+          "last": "邵小满把八枚铜钱一枚枚数给汤七听。“欠你的人情还在，钱先清了。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 16,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 41,
+          "plan": "留一坛咸菜",
+          "distinct": 1034,
+          "last": "“咸一点好，多下两碗饭。”石大有把芥菜洗好摊凉，在坛沿写下入盐的日子。这五文里，有两文给了帮忙的经年。"
+        },
+        "shared": 42,
+        "weather": 2,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 8675309,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 164,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 60,
+          "plan": "试销青布",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4202,
+          "last": "温素秋在桌上摊开新契。白栀将纸折好，退了回去。“第303日拆牌子那回，咱俩已经算过一回账了。这趟还是各做各的吧。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 127,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 55,
+          "plan": "试销青布",
+          "distinct": 4222,
+          "last": "唐静宜把八枚铜钱一枚枚数给白栀听。“欠你的人情还在，钱先清了。”"
+        },
+        "shared": 49,
+        "weather": 3,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 4294967295,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 97,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 35,
+          "plan": "补一把旧伞",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 228,
+          "last": "乌篷六赶到时车轴已经折了，散落的干鱼一路拾回，居然还凑齐了七份。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 112,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 38,
+          "plan": "补一把旧伞",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 235,
+          "last": "石大有将七份米粮交给茶棚的人保管。拿针在布袋上戳了个小记号，认得的尽管来领。"
+        },
+        "shared": 114,
+        "weather": 9,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 4294967295,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 77,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 30,
+          "plan": "替邻里存米",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1019,
+          "last": "白穗问裴野，怎么敢给陌生船家作保。裴野掸掉裤腿上的泥，“他那船底补了九回，赖账的人哪有这么心疼船。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 19,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 44,
+          "plan": "替邻里存米",
+          "distinct": 1004,
+          "last": "白穗从渡口散船支走二十二文，替脚夫备好了明日的口粮。还剩九份粮食，留在本地应急。"
+        },
+        "shared": 30,
+        "weather": 1,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 4294967295,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 95,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 31,
+          "plan": "试销青布",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。街坊还替白栀的心愿凑了三十六文。",
+          "distinct": 4233,
+          "last": "才缝好第一处，旁边的旧线又绷断了。白栀和齐婆婆一起沿裂口压上一条新布边，拿双股麻线走针。给齐婆婆的两文脚钱也算在四文开销里。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 140,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 34,
+          "plan": "试销青布",
+          "distinct": 4244,
+          "last": "“一张饼得经得住两天山路。”苏绾张开竹席，摊上拌了芝麻的薄米饼。为赶上头一拨，先垫出去八文。"
+        },
+        "shared": 44,
+        "weather": 5,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 137,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 2,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 47,
+          "plan": "赶集卖香",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 342,
+          "last": "卞六指和乌篷六请人试了试手艺。三只小盏摞成一叠，手指轻轻一敲，响了三声清音。到手十文。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 16,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 64,
+          "plan": "赶集卖香",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 342,
+          "last": "汤七还记得，第130日在白龙渡，石大有替自己垫过八文。今天见了面，便递给石大有六文钱。“先添点米。明儿有了力气，再想明儿的事。”"
+        },
+        "shared": 17,
+        "weather": 1,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 137,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 2,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 48,
+          "plan": "留一坛咸菜",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1053,
+          "last": "卞六指还记得，第114日在白龙渡，胡三魁替自己垫过八文。今天见了面，便递给胡三魁六文钱。“先添点米。明儿有了力气，再想明儿的事。”"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 45,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 57,
+          "plan": "留一坛咸菜",
+          "distinct": 1038,
+          "last": "卞六指和乌篷六请人试了试手艺。三只小盏摞成一叠，手指轻轻一敲，响了三声清音。到手十三文。"
+        },
+        "shared": 36,
+        "weather": 1,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 137,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 147,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 43,
+          "plan": "试销青布",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4191,
+          "last": "“哪一段能走船，量过才算数。”白栀把长绳染出一红一白的刻度，绳尾坠一小块青砖。这五文里，有两文给了帮忙的曲悠。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 79,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 43,
+          "plan": "试销青布",
+          "distinct": 4210,
+          "last": "“谁家还留着去岁涝过的谷子？”白栀带着一只空葫芦，挨户问哪家的谷子泡过水还能出芽。这五文里，有两文给了帮忙的蚕豆。"
+        },
+        "shared": 55,
+        "weather": 5,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 914003,
+        "day": 719,
+        "personId": "pei",
+        "days": 30,
+        "left": {
+          "choice": "撑船挣脚钱",
+          "coins": 10,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 52,
+          "plan": "赶集卖香",
+          "first": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。",
+          "distinct": 5,
+          "last": "裴野把同行推掉的活儿赶在收摊前做完，挣了十二文。离“攒够三十两，买下系船地”又近了一步。"
+        },
+        "right": {
+          "choice": "修堤护粮",
+          "coins": 7,
+          "place": "ferry",
+          "name": "裴野",
+          "localFood": 52,
+          "plan": "赶集卖香",
+          "first": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 5,
+          "last": "裴野带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。"
+        },
+        "shared": 352,
+        "weather": 30,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 914003,
+        "day": 720,
+        "personId": "shi",
+        "days": 90,
+        "left": {
+          "choice": "修堤护粮",
+          "coins": 6,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 47,
+          "plan": "寻耐涝的谷种",
+          "first": "石大有带人顺着水痕砌好一截护堤，还从干燥的夹墙里抢出六份完好的米。",
+          "distinct": 1026,
+          "last": "坛口没封严，飞进了一只小黑虫。汤七和禾影一起换了个干净坛子，拿层层荷叶封住口。没添新料，倒搭进一下午。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 2,
+          "place": "ferry",
+          "name": "石大有",
+          "localFood": 40,
+          "plan": "寻耐涝的谷种",
+          "distinct": 1030,
+          "last": "打开篓盖，最底下一层果子已经压出了汁。卞六指和石大有一起拿竹片给篓子隔出两层，一颗挨一颗排好。没添新料，倒搭进一下午。"
+        },
+        "shared": 34,
+        "weather": 1,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
+      },
+      {
+        "seed": 914003,
+        "day": 785,
+        "personId": "zhi",
+        "days": 360,
+        "left": {
+          "choice": "做一趟营生",
+          "coins": 86,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 49,
+          "plan": "晒一批干粮",
+          "first": "白栀把同行推掉的活儿赶在收摊前做完，挣了十二文。离“让青禾染坊的布卖出澜州”又近了一步。",
+          "distinct": 4180,
+          "last": "问了三位赶路人，指的竟是三个方向。狄棋和曲悠一起拿树影比着桥头的旧碑，重新标出南北。这回又花了三文。"
+        },
+        "right": {
+          "choice": "旁观一日",
+          "coins": 77,
+          "place": "dye",
+          "name": "白栀",
+          "localFood": 50,
+          "plan": "试卖一锅粉",
+          "distinct": 4207,
+          "last": "打开篓盖，最底下一层果子已经压出了汁。阿笋和阮流萤一起拿竹片给篓子隔出两层，一颗挨一颗排好。这回又花了三文。"
+        },
+        "shared": 53,
+        "weather": 4,
+        "divergence": true,
+        "bad": 0,
+        "split": 0,
+        "changed": false
       }
     ],
     "ui": [
@@ -1575,42 +5007,110 @@
         "examples": []
       }
     ],
+    "play": [
+      {
+        "id": "play.book",
+        "sourceDay": 314,
+        "sourceTitle": "白栀找来一批旧料"
+      },
+      {
+        "id": "play.preview",
+        "originalDay": 361
+      },
+      {
+        "id": "play.adopt",
+        "originalDay": 361,
+        "readDay": 440,
+        "previousDay": 361
+      },
+      {
+        "id": "play.fit",
+        "layouts": [
+          {
+            "panel": "book",
+            "width": 1366,
+            "over": 0
+          },
+          {
+            "panel": "book",
+            "width": 390,
+            "over": 0
+          },
+          {
+            "panel": "book",
+            "width": 320,
+            "over": 0
+          },
+          {
+            "panel": "fork",
+            "width": 1366,
+            "over": 0
+          },
+          {
+            "panel": "fork",
+            "width": 390,
+            "over": 0
+          },
+          {
+            "panel": "fork",
+            "width": 320,
+            "over": 0
+          },
+          {
+            "panel": "result",
+            "width": 1366,
+            "over": 0
+          },
+          {
+            "panel": "result",
+            "width": 390,
+            "over": 0
+          },
+          {
+            "panel": "result",
+            "width": 320,
+            "over": 0
+          }
+        ],
+        "errors": []
+      }
+    ],
     "perf": [
       {
         "seed": 7321,
-        "simulation": 397.84,
-        "restore": 554.41,
-        "history": 143.97
+        "simulation": 571.11,
+        "restore": 694.11,
+        "history": 161.35
       },
       {
         "seed": 0,
-        "simulation": 444.85,
-        "restore": 415.83,
-        "history": 116.24
+        "simulation": 690.63,
+        "restore": 1279.6,
+        "history": 151.54
       },
       {
         "seed": 42,
-        "simulation": 402.51,
-        "restore": 503.87,
-        "history": 114.36
+        "simulation": 699.42,
+        "restore": 487.49,
+        "history": 104.49
       },
       {
         "seed": 20261212,
-        "simulation": 467.75,
-        "restore": 775.97,
-        "history": 174.11
+        "simulation": 329.5,
+        "restore": 450.34,
+        "history": 93.5
       },
       {
         "seed": 8675309,
-        "simulation": 717.09,
-        "restore": 660.58,
-        "history": 202.33
+        "simulation": 378.36,
+        "restore": 376.32,
+        "history": 107.64
       }
     ]
   },
   "gates": {
-    "total": 34,
-    "passed": 34,
+    "total": 50,
+    "passed": 50,
     "failed": [],
     "watches": 6
   }

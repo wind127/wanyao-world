@@ -1,7 +1,7 @@
 import {digest} from './core.js'
 
 function state(g) {
-  return digest([g.w,g.years,g.bells,g.role,g.stars,g.actions,g.lives,[...g.checkpoints.keys()]])
+  return digest([g.w,g.years,g.bells,g.role,g.stars,g.actions,g.lives,g.series,[...g.checkpoints.keys()]])
 }
 const key = e=>JSON.stringify([e.day,e.kind,e.place,e.title,e.text,e.actors,e.recipient])
 const ordered = events=>events.map(key).sort()

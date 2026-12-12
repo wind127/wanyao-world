@@ -1,13 +1,14 @@
 import { createWorld, advance, choices } from './engine.js'
 import { ringBell, bellScene } from './bell.js'
+import { capture } from './trend.js'
 
 // Saves contain decisions only. All display text and computed state are replayed
 // from trusted rules. An imported file never supplies markup, stats or events.
-const VERSION = 'lujiang/3'
+const VERSION = 'lujiang/4'
 const SECOND = 'lujiang/2'
 const LEGACY = 'lujiang/1'
-const versions = [null, LEGACY, SECOND, VERSION]
-const lifeTags = new Set(['plan','echo','gift','return','love','part','pact','breach','letter','peace','bell'])
+const versions = [null, LEGACY, SECOND, 'lujiang/3', VERSION]
+const lifeTags = new Set(['plan','echo','gift','return','love','part','pact','breach','letter','peace','bell','business'])
 export const LIMIT = 36000
 export const DEFAULT_SEED = 7321
 export function start(seed = DEFAULT_SEED, version = VERSION) {
@@ -15,7 +16,8 @@ export function start(seed = DEFAULT_SEED, version = VERSION) {
   if (versions.indexOf(version)<1) throw new Error('未知的存档版本')
   const game = { w: createWorld(seed,versions.indexOf(version)), actions: [], role: '', stars: ['pei', 'shi', 'zhi', 'shen'],
     years: [], bells: [], checkpoints: new Map() }
-  if (version === VERSION) game.lives = Object.fromEntries(game.w.people.map(p=>[p.id,[]]))
+  if (game.w.rules>=3) game.lives = Object.fromEntries(game.w.people.map(p=>[p.id,[]]))
+  if (game.w.rules>=4) game.series = []
   chronicle(game, game.w.events)
   return game
 }
@@ -24,6 +26,7 @@ export function start(seed = DEFAULT_SEED, version = VERSION) {
 // to open the original paper. Everything here can be rebuilt from decisions.
 function chronicle(game, events) {
   const { w, years } = game
+  if (game.series && (w.day===1 || w.day%30===0)) game.series.push(capture(w))
   const year = Math.floor((w.day - 1) / 360)
   const month = Math.floor((w.day - 1) / 30) % 12
   const record = years[year] ??= { days: 0, count: 0, pact: 0, breach: 0, love: 0, player: 0, months: [] }
@@ -127,6 +130,7 @@ export function rewind(game, day) {
     bells:structuredClone(game.bells.filter(e=>e.day<=base)),
     checkpoints:new Map([...game.checkpoints].filter(([d])=>d<=base))
   }
+  if (game.series) fork.series=structuredClone(game.series.filter(row=>row.day<=base))
   if (game.lives) {
     fork.lives = {}
     for (const [id,events] of Object.entries(game.lives)) {

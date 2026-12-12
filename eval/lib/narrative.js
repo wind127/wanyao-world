@@ -133,6 +133,7 @@ export async function evaluate({ engine, story, bell, seeds, days }) {
       const today = w.events.filter(e => e.day === w.day)
       const paper = story.edition(w)
       const page = story.chapter(w)
+      if (w.day===90) sample.reading=page.paragraphs.join('\n')
       record(news, validPaper(paper, today), 'headline', w)
       record(cited, validPage(w, page) && page.events[0].id === paper.items[0]?.id, 'chapter', w)
       const featured = [...new Set(today.flatMap(e => e.actors))]

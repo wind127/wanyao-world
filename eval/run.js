@@ -9,6 +9,8 @@ import { evaluate as perf } from './lib/performance.js'
 import { evaluate as life } from './lib/life.js'
 import { evaluate as fork } from './lib/forks.js'
 import { sweep } from './lib/sweep.js'
+import { market, endurance } from './lib/market.js'
+import { society, branch } from './lib/society.js'
 import { page } from './report.js'
 
 const require=createRequire(import.meta.url)
@@ -27,11 +29,15 @@ async function measure(root,profile,release) {
   const plan=plans[profile]
   const build=await fingerprint(root)
   const ctx={...await load(root),...plan,quick:profile==='quick'}
-  const report={schema:2,profile,release,build,plan,evaluator,env,checks:[],samples:{}}
-  const suites={world,story,save}
-  if(release==='current')Object.assign(suites,{life,fork})
+  const report={schema:3,profile,release,build,plan,evaluator,env,checks:[],samples:{}}
+  const suites={world,story,save,life,fork}
+  if(release==='current')Object.assign(suites,{market,society,branch})
   if(profile==='full') suites.ui=(await import('./lib/browser.js')).evaluate
-  if(profile==='full' && release==='current') suites.play=(await import('./lib/play.js')).evaluate
+  if(profile==='full') suites.play=(await import('./lib/play.js')).evaluate
+  if(profile==='full' && release==='current') {
+    suites.lab=(await import('./lib/lab.js')).evaluate
+    suites.endurance=endurance
+  }
   if(profile!=='holdout') suites.perf=perf
   for(const [id,run] of Object.entries(suites)) {
     console.log('▶',release,profile,names[id])
@@ -43,12 +49,8 @@ async function measure(root,profile,release) {
   }
   report.checks=judge(report.checks)
   report.gates=count(report.checks)
-  const expected=(profile==='full'?34:26)+(release==='current'?(profile==='full'?16:12):0)
+  const expected=(profile==='full'?50:38)+(release==='current'?(profile==='full'?19:13):0)
   if(report.gates.total!==expected) throw Error('发布指标缺失或计数异常，预期 '+expected+' 项')
-  if(profile==='full' && release==='current') {
-    console.log('▶ 百种子年度巡检')
-    report.sweep=sweep(ctx)
-  }
   const {passed,total,watches}=report.gates
   console.log('门槛',passed+'/'+total,'观察项',watches)
   for(const m of report.checks.filter(m=>!m.pass))
@@ -63,11 +65,22 @@ const base=compare?await measure(await baseline(),'full',BASE):null
 const current=await measure(ROOT,compare?'full':mode,'current')
 if(base) comparable(base,current)
 const extra=compare?await measure(ROOT,'holdout','current'):null
+if(current.profile==='full'){
+  console.log('▶ 千种子年度巡检')
+  current.sweep=await sweep()
+  const stamp=await fingerprint(ROOT)
+  if(stamp.code!==current.build.code || stamp.html!==current.build.html || evaluator!==await evaluatorHash())
+    throw Error('巡检期间被测程序改变，需重新测量')
+}
 if(extra && (extra.build.code!==current.build.code || extra.build.html!==current.build.html))
   throw Error('留出组与主评测的版本不符')
 for(const [name,data] of Object.entries({baseline:base,current,holdout:extra})) {
   if(data) await writeFile(join(output,name+'.json'),JSON.stringify(data,null,2)+'\n')
 }
 await writeFile(join(output,'index.html'),await page({current,base,extra}))
+if(base){
+  const {blindPage}=await import('./blind.js')
+  await writeFile(join(output,'blind.html'),blindPage(base,current))
+}
 console.log('查看',relative(ROOT,join(output,'index.html')))
 if(current.gates.failed.length || extra?.gates.failed.length) process.exitCode=1

@@ -8,7 +8,7 @@ const facts = e => JSON.stringify([e.day,e.place,e.actors,e.recipient,e.kind,e.t
 const person = (game, id) => game.w.people.find(p => p.id === id)
 
 test('两卷只在次日各做一次决定，兼容三代存档，保留原来的日期、关注与铜铃进度', async () => {
-  for (const version of ['lujiang/1', 'lujiang/2', 'lujiang/3']) {
+  for (const version of ['lujiang/1', 'lujiang/2', 'lujiang/3', 'lujiang/4']) {
     const game = start(783,version)
     game.stars = ['zhi','hu']
     game.role = 'zhi'
@@ -49,7 +49,8 @@ test('跨快照从旧日另选道路，当时的可选项和全套档案均与�
   while (game.w.day<725) step(game)
   const road = choices(game.w,'pei').find(a => a.id.startsWith('move-'))
   step(game,'pei',road.id)
-  step(game,'shi','work')
+  // Keep Pei in the destination so tomorrow's trip cannot undo the move.
+  step(game,'pei','work')
   assert.ok(!choices(game.w,'pei').some(a=>a.id===road.id))
   const before = pack(game)
   const old = forkBase(game,725)

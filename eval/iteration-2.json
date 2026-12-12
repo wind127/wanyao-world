@@ -1,0 +1,480 @@
+{
+  "description": "第二轮记录摘录，合付条件为饥饿值至少 2，追踪到间歇性供餐问题。交付版本成绩见 reports。",
+  "build": {
+    "version": "3.0.0",
+    "code": "406ffa4fb2bbd749d6222b88e16783f02018e6202495738f7284dbce397f596b",
+    "html": "fda08ffb547bf67e46e763bd66bc11d7a529fef318c744c4ceed2987e40dd8cb"
+  },
+  "evaluator": "a072f397b235600f63971a45dd96cd29fda39ef56adbc07fd69bd42003913f64",
+  "plan": {
+    "days": 1080,
+    "seeds": [
+      7321,
+      0,
+      42,
+      20261212,
+      8675309,
+      4294967295,
+      137,
+      914003
+    ]
+  },
+  "gates": {
+    "total": 69,
+    "passed": 69,
+    "failed": [],
+    "watches": 7
+  },
+  "holdout": {
+    "plan": {
+      "days": 1080,
+      "seeds": [
+        174139,
+        7391393,
+        181628113,
+        3226745189
+      ]
+    },
+    "gates": {
+      "total": 51,
+      "passed": 51,
+      "failed": [],
+      "watches": 3
+    }
+  },
+  "market": [
+    {
+      "seed": 7321,
+      "stats": {
+        "sales": 96,
+        "production": 390,
+        "jobs": 234,
+        "loans": 122,
+        "repaid": 116,
+        "defaults": 5,
+        "bankruptcies": 2,
+        "mobility": 476,
+        "wages": 1170,
+        "volume": 6477,
+        "crops": 631,
+        "made": 1785,
+        "retailed": 1742,
+        "revenue": 9305,
+        "losses": 9,
+        "auctions": 3
+      },
+      "outstanding": 1,
+      "moved": 99,
+      "meals": 0
+    },
+    {
+      "seed": 0,
+      "stats": {
+        "sales": 102,
+        "production": 385,
+        "jobs": 209,
+        "loans": 130,
+        "repaid": 102,
+        "defaults": 27,
+        "bankruptcies": 12,
+        "mobility": 765,
+        "wages": 1045,
+        "volume": 6117,
+        "crops": 819,
+        "made": 1770,
+        "retailed": 1728,
+        "revenue": 8933,
+        "losses": 88,
+        "auctions": 15
+      },
+      "outstanding": 1,
+      "moved": 99,
+      "meals": 0
+    },
+    {
+      "seed": 42,
+      "stats": {
+        "sales": 126,
+        "production": 398,
+        "jobs": 207,
+        "loans": 112,
+        "repaid": 100,
+        "defaults": 10,
+        "bankruptcies": 4,
+        "mobility": 659,
+        "wages": 1035,
+        "volume": 8166,
+        "crops": 694,
+        "made": 1780,
+        "retailed": 1731,
+        "revenue": 9256,
+        "losses": 11,
+        "auctions": 6
+      },
+      "outstanding": 2,
+      "moved": 98,
+      "meals": 0
+    },
+    {
+      "seed": 20261212,
+      "stats": {
+        "sales": 108,
+        "production": 395,
+        "jobs": 206,
+        "loans": 125,
+        "repaid": 117,
+        "defaults": 8,
+        "bankruptcies": 3,
+        "mobility": 563,
+        "wages": 1030,
+        "volume": 7118,
+        "crops": 517,
+        "made": 1728,
+        "retailed": 1663,
+        "revenue": 9029,
+        "losses": 17,
+        "auctions": 5
+      },
+      "outstanding": 0,
+      "moved": 94,
+      "meals": 0
+    },
+    {
+      "seed": 8675309,
+      "stats": {
+        "sales": 107,
+        "production": 385,
+        "jobs": 223,
+        "loans": 125,
+        "repaid": 111,
+        "defaults": 13,
+        "bankruptcies": 8,
+        "mobility": 582,
+        "wages": 1115,
+        "volume": 7144,
+        "crops": 417,
+        "made": 1704,
+        "retailed": 1654,
+        "revenue": 9225,
+        "losses": 54,
+        "auctions": 5
+      },
+      "outstanding": 1,
+      "moved": 98,
+      "meals": 0
+    },
+    {
+      "seed": 4294967295,
+      "stats": {
+        "sales": 108,
+        "production": 383,
+        "jobs": 222,
+        "loans": 133,
+        "repaid": 110,
+        "defaults": 22,
+        "bankruptcies": 9,
+        "mobility": 722,
+        "wages": 1110,
+        "volume": 7250,
+        "crops": 310,
+        "made": 1669,
+        "retailed": 1598,
+        "revenue": 9408,
+        "losses": 53,
+        "auctions": 13
+      },
+      "outstanding": 1,
+      "moved": 99,
+      "meals": 0
+    },
+    {
+      "seed": 137,
+      "stats": {
+        "sales": 97,
+        "production": 392,
+        "jobs": 222,
+        "loans": 143,
+        "repaid": 132,
+        "defaults": 9,
+        "bankruptcies": 4,
+        "mobility": 571,
+        "wages": 1110,
+        "volume": 6433,
+        "crops": 498,
+        "made": 1746,
+        "retailed": 1663,
+        "revenue": 9250,
+        "losses": 16,
+        "auctions": 5
+      },
+      "outstanding": 2,
+      "moved": 95,
+      "meals": 0
+    },
+    {
+      "seed": 914003,
+      "stats": {
+        "sales": 110,
+        "production": 379,
+        "jobs": 196,
+        "loans": 137,
+        "repaid": 124,
+        "defaults": 10,
+        "bankruptcies": 5,
+        "mobility": 485,
+        "wages": 980,
+        "volume": 7409,
+        "crops": 620,
+        "made": 1685,
+        "retailed": 1654,
+        "revenue": 8556,
+        "losses": 16,
+        "auctions": 5
+      },
+      "outstanding": 3,
+      "moved": 98,
+      "meals": 0
+    }
+  ],
+  "sweep": {
+    "days": 360,
+    "size": 1000,
+    "stats": {
+      "completedBy": {
+        "min": 190,
+        "median": 207,
+        "p90": 214,
+        "max": 229
+      },
+      "residents": {
+        "min": 100,
+        "median": 100,
+        "p90": 100,
+        "max": 100
+      },
+      "done": {
+        "min": 132,
+        "median": 160,
+        "p90": 169,
+        "max": 182
+      },
+      "lost": {
+        "min": 4,
+        "median": 19,
+        "p90": 29,
+        "max": 46
+      },
+      "hungry": {
+        "min": 0,
+        "median": 0,
+        "p90": 56,
+        "max": 781
+      },
+      "longest": {
+        "min": 0,
+        "median": 0,
+        "p90": 1,
+        "max": 13
+      },
+      "silence": {
+        "min": 14,
+        "median": 16,
+        "p90": 17,
+        "max": 20
+      },
+      "sales": {
+        "min": 21,
+        "median": 39,
+        "p90": 48,
+        "max": 59
+      },
+      "jobs": {
+        "min": 49,
+        "median": 76,
+        "p90": 85,
+        "max": 99
+      },
+      "loans": {
+        "min": 22,
+        "median": 44,
+        "p90": 53,
+        "max": 65
+      },
+      "defaults": {
+        "min": 0,
+        "median": 5,
+        "p90": 8,
+        "max": 14
+      },
+      "bankruptcies": {
+        "min": 0,
+        "median": 1,
+        "p90": 2,
+        "max": 6
+      },
+      "meals": {
+        "min": 0,
+        "median": 0,
+        "p90": 0,
+        "max": 11
+      }
+    },
+    "overWeek": [
+      {
+        "seed": 336690034,
+        "completedBy": 212,
+        "residents": 100,
+        "done": 132,
+        "lost": 43,
+        "hungry": 781,
+        "longest": 11,
+        "silence": 15,
+        "meals": 11,
+        "case": {
+          "name": "邓霜",
+          "day": 182,
+          "place": "ridge"
+        },
+        "sales": 31,
+        "jobs": 72,
+        "loans": 35,
+        "defaults": 2,
+        "bankruptcies": 0
+      },
+      {
+        "seed": 1401822147,
+        "completedBy": 219,
+        "residents": 100,
+        "done": 135,
+        "lost": 34,
+        "hungry": 354,
+        "longest": 9,
+        "silence": 16,
+        "meals": 1,
+        "case": {
+          "name": "詹学礼",
+          "day": 116,
+          "place": "gorge"
+        },
+        "sales": 36,
+        "jobs": 71,
+        "loans": 29,
+        "defaults": 4,
+        "bankruptcies": 0
+      },
+      {
+        "seed": 2465668345,
+        "completedBy": 202,
+        "residents": 100,
+        "done": 148,
+        "lost": 33,
+        "hungry": 474,
+        "longest": 13,
+        "silence": 17,
+        "meals": 5,
+        "case": {
+          "name": "林老二",
+          "day": 173,
+          "place": "kiln"
+        },
+        "sales": 37,
+        "jobs": 69,
+        "loans": 37,
+        "defaults": 7,
+        "bankruptcies": 2
+      }
+    ]
+  },
+  "performance": [
+    {
+      "id": "perf.size",
+      "label": "离线单页体积",
+      "value": 2.42,
+      "op": "<=",
+      "limit": 3,
+      "unit": "MiB",
+      "severity": "watch",
+      "note": "打包后 index.html 文件共 2541754 字节，含图片与样式。",
+      "pass": true
+    },
+    {
+      "id": "perf.simulation",
+      "label": "连续推演",
+      "value": 1950.75,
+      "limit": 1000,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": false
+    },
+    {
+      "id": "perf.restore",
+      "label": "读档恢复",
+      "value": 1941.52,
+      "limit": 1000,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": false
+    },
+    {
+      "id": "perf.history",
+      "label": "冷查旧报",
+      "value": 489.68,
+      "limit": 300,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": false
+    }
+  ],
+  "repeat": [
+    {
+      "id": "perf.size",
+      "label": "离线单页体积",
+      "value": 2.42,
+      "op": "<=",
+      "limit": 3,
+      "unit": "MiB",
+      "severity": "watch",
+      "note": "打包后 index.html 文件共 2541754 字节，含图片与样式。",
+      "pass": true
+    },
+    {
+      "id": "perf.simulation",
+      "label": "连续推演",
+      "value": 888.95,
+      "limit": 1000,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": true
+    },
+    {
+      "id": "perf.restore",
+      "label": "读档恢复",
+      "value": 961.78,
+      "limit": 1000,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": true
+    },
+    {
+      "id": "perf.history",
+      "label": "冷查旧报",
+      "value": 259.33,
+      "limit": 300,
+      "op": "<=",
+      "unit": "ms",
+      "severity": "watch",
+      "note": "旁观至第 1080 日，预热一次再取 5 次中位数。冷查使用倒数第 32 日，无渲染和文件读写。",
+      "pass": true
+    }
+  ]
+}
