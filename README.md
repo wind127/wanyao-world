@@ -10,13 +10,15 @@
 
 ## 一键部署
 
-解压后双击根目录的 `index.html`，用 Edge 或 Chrome 打开。也可[只取单文件游戏](index.html)，在文件页点 **Download raw file**。地图、人物、故事与推演程序都在这一个文件里，无需联网、账号或 API 密钥。
-
 **一键部署 Prompt** · 复制给本机 AI 助手
 
 ```text
-在本机下载 https://github.com/wind127/wanyao-world 的 index.html，离线打开，确认山河图上有七座聚落。
+按 https://github.com/wind127/wanyao-world 的 README「一键部署」安装完整离线版，保护旧存档，给我固定入口和续玩、备份方法。
 ```
+
+1. [下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)，把解压出的项目文件放到个人主目录的 `Apps/wanyao-world/`，保留[游玩指南](开始游玩.txt)、两份示例存档和离线评测簿。双击项目根目录的 `index.html`，推荐使用 Edge 或 Chrome，无需联网、账号或 API 密钥。
+2. **下次续玩**　用同一浏览器的普通窗口打开原文件。进度自动保存在浏览器。移动文件、升级或导入示例前，先在右上角「存档匣 → 导出存档」另存 JSON，连同原版 HTML 一起保管。换设备时点「导入存档」恢复。
+3. 已有安装优先沿用原路径，未备份前不要替换。部署时在独立浏览器配置中验证存档能导出、重开与导入，交付游戏文件的完整路径。保留玩家自己的世界，别在原档上推进日期或导入示例。
 
 ## 第一次上岸
 
