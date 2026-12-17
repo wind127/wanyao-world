@@ -1,103 +1,103 @@
-# 万妖山 · 鹭江绘卷 3.0
+# Wanyao Mountain · The Lujiang Scroll 3.0
 
-**借来的 36 文，要不要今天就还？一年后，早还的裴野多了 80 文家底，却少了一处产业。**
+**Pei Ye borrowed 36 coins. Should he pay back 39 today? A year later, paying early leaves him 80 coins richer, but with one fewer property.**
 
-喜欢群像故事，想知道换一个选择会怎样？这款离线世界模拟器能把同一天分成两卷，替粉铺老板裴野各选一次。让七座聚落里的 **60 位人、40 位妖** 自己过上一年，再翻报纸、查账本。两条路都看过了，再选一条接着玩。
+[简体中文](README.zh-CN.md) · **[Download the full ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)** · [Install offline](#install-offline) · [Take over the shop on day 5](#five-days-at-the-ferry-shop) · [Play guide](开始游玩.txt)
 
-**[下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)** · [一键部署](#一键部署) · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [游玩指南](开始游玩.txt)
+Ever wonder how a whole cast of characters would fare if one person made a different choice? In this offline world simulator, split a day into two timelines and choose a different path for Pei Ye, the shopkeeper at the ferry landing. Let **60 humans and 40 spirits** go about their lives in seven settlements for a year. Read the newspapers and check the ledgers, then pick a timeline to keep playing.
 
-[![鹭江七座聚落与白龙渡的见闻，点击查看粉铺故事](docs/atlas.webp)](#渡头粉铺的头五天)
+[![The seven settlements along the Lujiang River and news from White Dragon Ferry. Open the shopkeeper's story.](docs/atlas.webp)](#five-days-at-the-ferry-shop)
 
-## 一键部署
+## Install offline
 
-**一键部署 Prompt** · 复制给本机 AI 助手
+**Give this prompt to a local AI assistant.**
 
 ```text
-按 https://github.com/wind127/wanyao-world 的 README「一键部署」安装完整离线版，保护旧存档，给我固定入口和续玩、备份方法。
+Follow “Install offline” in the README at https://github.com/wind127/wanyao-world. Install the complete offline edition, protect my old saves and show me where to launch the game, continue a world and make backups.
 ```
 
-1. [下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)，把解压出的项目文件放到个人主目录的 `Apps/wanyao-world/`，保留[游玩指南](开始游玩.txt)、两份示例存档和离线评测簿。双击项目根目录的 `index.html`，推荐使用 Edge 或 Chrome，无需联网、账号或 API 密钥。
-2. **下次续玩**　用同一浏览器的普通窗口打开原文件。进度自动保存在浏览器。移动文件、升级或导入示例前，先在右上角「存档与新世界 → 导出存档」另存 JSON，连同原版 HTML 一起保管。换设备时点「导入存档」恢复。
-3. 已有安装优先沿用原路径，未备份前不要替换。部署时在独立浏览器配置中验证存档能导出、重开与导入，交付游戏文件的完整路径。保留玩家自己的世界，别在原档上推进日期或导入示例。
+1. [Download the full ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip). Extract the project files to `Apps/wanyao-world/` under your home directory. Keep the [play guide](开始游玩.txt), both sample saves and the offline evaluation book. Double-click `index.html` in the project root, preferably in Edge or Chrome. You don't need a connection, account or API key.
+2. **To continue later**, open the same file in a regular window of the same browser. Progress saves automatically in the browser. Before moving files, upgrading or importing a sample, choose **存档与新世界 → 导出存档** (Saves and new worlds → Export save) in the upper right. Keep the JSON with the original HTML. On another device, use **导入存档** (Import save) to restore it.
+3. For an existing installation, keep its original location and make a backup before replacing anything. Verify export, reopening and import with a separate browser profile. Return the full path to the game. Leave the player's own world untouched, without advancing time or importing examples over it.
 
-## 第一次上岸
+## Your first day ashore
 
-- **想听一段故事**　白龙渡的头班船要开了，一只破了壳的青螺在喊裴野等一等。点右下角的「听见铜铃」，试试撕下一截衣袖，带着小迟往芦荡去。默认开局有 16 条走法，通向 4 种结局。
-- **想接手一个人的日子**　点白龙渡，找石大有，扮演他做一次营生。再点他的头像，看看他离那家吃食铺近了多少。你也可以随时退出，让他自己做主。
-- **想旁观一年**　点「第 1 日」打开鹭江年鉴，选「推演 360 日」。每月有一件大事，点开能读到那天的报纸。试试在话本阁换一个主角。
-- **想走另一条路**　右上角「存档与新世界」可导出进度、重返旧日或另开世界。新开、导入和回溯只保留上一卷，最近两卷可互换。试示例前请先导出想保留的存档。
+- **Follow a story.** The first boat is leaving White Dragon Ferry. A little green river snail with a cracked shell calls out for Pei Ye to wait. Click **听见铜铃** (Hear the bronze bell) at the bottom right. Try tearing off a strip of sleeve and taking Xiaochi into the reeds. The default opening has 16 routes to 4 endings.
+- **Step into someone's life.** Select **白龙渡** (White Dragon Ferry), find Shi Dayou (石大有) and take a job as him. Click his portrait to see how much closer he is to owning that food shop. You can step away anytime and let him choose for himself.
+- **Watch a year go by.** Click **第 1 日** (Day 1) to open the Lujiang Almanac, then choose **推演 360 日** (Simulate 360 days). Each month has a major event. Click it to read that day's paper. Visit **话本阁** (Story Pavilion) to follow a different protagonist.
+- **Take another path.** Open **存档与新世界** in the upper right to export progress, revisit a day or start a new world. Starting over, importing and rewinding keep just one previous scroll. You can switch between the latest two. Export anything you want to keep before trying a sample.
 
-## 渡头粉铺的头五天
+## Five days at the ferry shop
 
-第一日，扮演裴野并翻到「经营与借贷」，选中渡头粉铺。第二日交易入账，裴野付给秦照水 73 文，成了新东家。接着雇路观潮帮工。米钱 15 文，工钱 5 文，烙出五份米饼。卖给司天台的公仓，收回 35 文。这一批赚了 15 文，买铺的本钱还没有收回来。
+On day 1, play as Pei Ye (裴野). Scroll to **经营与借贷** (Business and loans) and choose **买下渡头粉铺** (Buy the Ferry Shop). On day 2, the sale goes through. Pei Ye pays Qin Zhaoshui 73 coins and becomes the owner. Choose **雇路观潮帮渡头粉铺做工** to hire Lu Guanchao. Rice costs 15 coins and wages cost 5. The shop turns out five rice cakes. Select **出售渡头粉铺存货** (Sell the shop’s stock) to sell them to the public granary of the Bureau of Astronomy for 35 coins. That's 15 coins in profit on one batch. The shop has yet to pay for itself.
 
-也可以在[第 5 日存档](docs/ferry-shop.json)页面点 **Download raw file**，从右上角的「存档与新世界」导入。裴野刚向石大有借了 36 文。去「实验室 → 家业」看他手上的两份契据和第 17 日到期的借款。[查看家业与借款截图](docs/shop.webp)。
+Or choose **Download raw file** on the [day 5 save](docs/ferry-shop.json) and import it from **存档与新世界**. Pei Ye has just borrowed 36 coins from Shi Dayou. In **实验室 → 家业** (Lab → Holdings), check his two deeds and the loan due on day 17. The total, including interest, is 39 coins. [View his holdings and loan](docs/shop.webp).
 
-打开「平行推演」，甲卷选「归还石大有借款」，乙卷选「旁观一日」，推演 360 日。这份存档里，甲卷到期末多了 **80 文净家底**，却比乙卷少一处产业。天气和偶遇也会跟着变，换个开局未必如此。关掉结果页，点「今日行动」就能继续。
+Open **平行推演** (Parallel simulation). In scroll A, choose **归还石大有借款** (Repay Shi Dayou). In scroll B, choose **旁观一日** (Watch for a day). Simulate 360 days. In this save, scroll A ends with **80 more coins in net worth** and one fewer property than scroll B. Weather and chance encounters can change too. A different opening may lead elsewhere. To continue from day 365, select **接续甲卷** or **接续乙卷**. Closing the results instead returns you to day 5 in the original scroll. Click **今日行动** (Today's action) to play from there.
 
-![第 365 日，提前还款的裴野有 1951 文净家底和 6 处产业，旁观一日后则是 1871 文和 7 处产业](docs/ferry-outcome.png)
+![On day 365, paying early leaves Pei Ye with 1,951 coins in net worth and 6 properties. Waiting leaves him with 1,871 coins and 7 properties.](docs/ferry-outcome.png)
 
-**世界实验室**　财富页将一百位居民按净值排序。切到关系网，点头像可以顺着人脉换人，查看谁传来了消息、一次失败怎样改变了某人的顾虑。势力页可看近一年的月末记录。打开日报或命书，能回到发生变化的那一天。
+**World Lab.** The wealth page ranks all 100 residents by net worth. On the relationship map, click portraits to follow connections. Find out who brought someone news or how a failure changed their concerns. The factions page has month-end records for the past year. Open the newspaper or a life story to revisit the day something changed.
 
-![居民的关系与处事倾向](docs/network.webp)
+![A resident's relationships and approach to making decisions](docs/network.webp)
 
-**一桩生意怎样改变一个人**　渡船从邻地调粮，铺子加工存粮，田地买谷种，收成后要等下一茬。雇工领当天的工钱。居民在乎人情，也会怕损失、盼着挣到钱或惦记没做成的事。旧日经历会改变他们下次的筹划、投入和同行者。
+**How a business changes a person.** Boats bring grain from neighboring settlements. Shops process stored grain. Farms buy seed and wait for the next crop after harvest. Hired hands get paid that day. Residents care about favors, fear losses, hope for a profit and remember unfinished business. Experience shapes what they plan next, what they put into it and whom they take along.
 
-**手头紧时怎么办**　居民自行借钱前会看看能不能留够六顿饭钱，或有没有能变卖的家业。你可以替他作出更冒险的选择。借款到期，若现钱不够，会先尝试拍卖产业，仍有缺口则由出借人承担，破产者三十日内不能再借。家业页能查最近十二笔结算里和他有关的记录。若已缺食一餐，下顿饭钱还不够，居民可以用个人零钱和各家公帑合付。小传会记下上次是在哪儿、花了多少钱。
+**When money runs short.** Before borrowing on their own, residents check whether they can keep enough for six meals or have property to sell. You can make a riskier choice for them. If cash falls short at repayment, the borrower first tries to auction property. The lender bears any remaining loss. A bankrupt resident can't borrow for 30 days. Holdings shows relevant entries from the twelve latest settlements. After missing a meal, a resident who still can't afford the next one can combine pocket money with faction funds. Their biography records where this last happened and how much it cost.
 
-## 八文钱，十年后
+## Eight coins, ten years later
 
-想看一笔接济怎样被记了十年，可以[下载 2.0 的十年示例卷](docs/ten-years.json)，从「存档与新世界」导入。裴野给路观潮的八文钱，在第 369 日和第 3,602 日都有回音。打开「命书」，换到路观潮，点「恩怨」，再翻回当年的报纸。导入会把当前进度留作上一卷，覆盖更早的备份。新卷沿用 3.0 规则，同样的种子会走上不同的路。
+To see how a small favor can linger for a decade, [download the ten-year sample from 2.0](docs/ten-years.json) and import it through **存档与新世界**. The eight coins Pei Ye gave Lu Guanchao come up again on days 369 and 3,602. Open **命书** (Book of Lives), switch to Lu Guanchao (路观潮), choose **恩怨** (Favors and grudges) and read the paper from that day. Importing keeps your current progress as the previous scroll and replaces the older backup. New worlds use 3.0 rules, so the same seed can lead to a different story.
 
-**命书**　新开局点「命书 → 推演 360 日再看」，可以直接读裴野第一年的筹划。这个操作会推进当前世界。有人为赶集提前垫钱，有人宁肯多试几回，有人遇到难处会找旧相识搭手。有些决定旁边会出现「缘起」，点进去，能看到改变他主意的那一天。
+**Book of Lives.** In a new world, choose **命书 → 推演 360 日再看** to read Pei Ye's plans through his first year. This advances the current world. Some people put money down before market day, some prefer to try a few more times and others turn to an old acquaintance for help. Click **缘起** (How it began) beside a decision to visit the day that changed someone's mind.
 
-![白栀的筹划、旧恩及当日报纸入口](docs/fate.webp)
+![Bai Zhi's plans, an old favor and a link to that day's paper](docs/fate.webp)
 
-**平行推演**　从今天或最近九十日中的某一天开始，只在头一天替同一个人做出两种不同选择，再分别旁观 30、90 或 360 日。对比当日和期末的余钱、当地存粮、去向和人情，还可展开两卷各自的见闻。天气和偶遇可能随选择一起变化。只预览不会改写进度，接续会把原卷留作上一卷。
+**Parallel simulation.** Start today or on any of the last 90 days. Give the same person two different choices on the first day only, then watch each path unfold for 30, 90 or 360 days. Compare cash on the first and last days. For local grain stocks, whereabouts and relationships, compare the starting point with each outcome. Expand each scroll's news. Weather and encounters may vary with your choices. A preview leaves your progress intact. Continuing a timeline keeps the original as your previous scroll.
 
-![从同一天出发，比较白栀的两个选择](docs/fork.webp)
+![Compare two choices for Bai Zhi from the same starting day](docs/fork.webp)
 
-## 鹭江里的日子
+## Life along the Lujiang
 
-| 入口 | 能做的事 |
+| In the game | What you can do |
 | --- | --- |
-| 山河图 | 游览七处聚落，查看当地粮价、存粮、堤防、繁荣和居民。红色地名标出当前人物或旁观时的裴野。可缩放、拖动、归位。 |
-| 众生录 | 搜索 60 位人和 40 位妖，查访各人的心愿、隐情、交情和最近十二段记忆。可按势力或关注筛选。 |
-| 实验室 | 读百人财富分布、阶层、产业与借据，循义亲、师徒和同行换人，回看性情转折、口碑与六方消长。 |
-| 命书 | 查人物的长程记录，按年份、筹划、恩怨或亲历翻页。点人名可转到对方的命书。 |
-| 平行推演 | 比较同一个人物的两条路，可从任一条接着玩，旧卷也能推演。 |
-| 势力志 | 比较六方声势与公账。人物能动用本方资源施展专长，粮荒时赈济也会消耗公账。 |
-| 江湖见闻 | 查今日新闻、近 45 日关注对象的动向与亲历。点头像看人，点标题看事。 |
-| 万妖山日报 | 输入任一已经度过的日期，翻回那一天，下载当期文字。 |
-| 话本阁 | 把真实发生的事件演绎成短章，文末可核对取材。按人物查找时，也会回溯最近七日的消息。 |
+| 山河图 · Map | Visit seven settlements. Check grain prices, stores, levees, prosperity and residents. Red marks the location of your current character or Pei Ye when you're observing. Zoom, pan or reset the view. |
+| 众生录 · Residents | Search 60 humans and 40 spirits. Explore wishes, secrets, friendships and each person's twelve latest memories. Filter by faction or the people you follow. |
+| 实验室 · Lab | Study wealth, social position, property and loan records for all 100 residents. Follow sworn kin, teachers, apprentices and partners. Trace changes in temperament, reputation and the fortunes of six factions. |
+| 命书 · Book of Lives | Browse someone's history by year, plans, favors, grudges or experiences. Click a name to open another person's record. |
+| 平行推演 · Parallel simulation | Compare two paths for one person and continue either. Older scrolls work too. |
+| 势力志 · Factions | Compare influence and public accounts across the six factions. Residents can draw on their faction's resources to use their skills. Famine relief draws on those funds too. |
+| 江湖见闻 · News | Read today's news, recent experiences and 45 days of updates on people you follow. Click a portrait for a person or a headline for an event. |
+| 万妖山日报 · Daily paper | Enter any past day to read that issue and download the text. |
+| 话本阁 · Story Pavilion | Read short chapters drawn from events that happened in this world. Check the sources at the end. A character search also looks back through the last seven days of news. |
 
-推演每次前进一日，可自动运行或快进。手动替某个角色做决定也会花一天。当你只点「下一日」，所有居民都会自行行动。打开详情或切到后台会暂停，关闭浏览器后世界停在原日。
+Time advances one day at a time, automatically or in fast-forward. Making a choice for a character also takes a day. If you just click **下一日** (Next day), everyone acts independently. Opening details or moving the tab to the background pauses the simulation. When you close the browser, the world waits on the same day.
 
-## 小窍门
+## Things to try
 
-- **翻账本**　月底留出十顿饭钱，居民会把剩下的五分之一存进心愿积蓄。饿着肚子时能取钱救急，势力也会代别家赈济。去人物小传和势力志看账。
-- **等一封信**　合伙人或伴侣闹翻后，若十天还没和好，可能有人写信服软，也可能寄回红绳。人在江对岸也能收到消息。
-- **连做几趟营生**　行动结果页显示当天净收支，可以一键再做。再翻一翻话本，看看同一位主角怎么应付不同的差事。
-- **键盘翻阅**　众生录搜到唯一人选可按回车，日报、话本和年鉴可按左右键翻页。
+- **Read the ledger.** At month's end, residents set aside money for ten meals and save a fifth of the rest toward their wishes. They can draw on savings when hungry. Factions can also give relief to others. Check biographies and faction accounts.
+- **Wait for a letter.** If business partners or a couple fall out and haven't reconciled after ten days, someone may send an apology or return a red cord. News can reach people on the opposite bank.
+- **Work a few jobs in a row.** The results show the day's net income and let you repeat the action with a click. Open the story collection to see how one protagonist handles different jobs.
+- **Use the keyboard.** Press Enter when a resident search returns just one person. Use the left and right arrows to turn pages in the newspaper, stories and almanac.
 
-**旧档续玩**　1.0、1.1、2.0 的存档沿用各自的世界规则重演和续行。体验经营和实验室，请从「存档与新世界」另开一卷。3.0 新卷不能导回旧版。
+**Continue an older save.** Saves from 1.0, 1.1 and 2.0 replay and continue under their own rules. To try business management and the Lab, start a new scroll through **存档与新世界**. A new 3.0 scroll cannot be imported into earlier versions.
 
-**存档建议**　进度留在当前浏览器。换设备、移动文件、清理浏览器数据前，先导出 JSON。遇到存储受限、旧档异常或另一窗口已经改写存档时，「存档与新世界」会变红，请导出当前进度。存档只含种子、日期、行动和关注等信息，读取时按存档对应的规则重演，适合与相应版本的 HTML 一起保存。
+**Keep your saves.** Progress stays in the current browser. Export JSON before switching devices, moving the file or clearing browser data. The **存档与新世界** button turns red when storage is restricted, an older save has a problem or another window has already changed your save. Export your current progress. Saves contain compact records such as the seed, date, actions and followed residents. Loading replays those records under the corresponding rules. Keep each save with its matching HTML version.
 
-## 推演边界
+## Simulation limits
 
-- 这是一条独立的架空支线。世界由本地规则驱动，故事使用预写场景和事件组合，长期游玩可能遇到相似对白。配角共用部分写意肖像。
-- 一个月 30 日，一年 360 日，一卷最长 100 年。人物设定年龄固定，没有生老传代。心愿推进会带来资助，人物的最终命运留给后续故事。
-- 命书归档重要经历。真正参与未来决定的旧恩旧怨每人至多保留六件，短期记忆另有十二条。得到过接济的人仍要考虑手头余钱、交情和时机，未必事事报答。
-- 经济采用七地共 21 份固定产业。居民能买卖、雇工、受雇和借贷。日常营生与收成仍提供基础收入和粮食。净值包含心愿积蓄、产业和应收款，扣掉应还款。雇工、小户、东家和大户按可用现钱、债务、破产状态与持产情况划分。
-- 义亲和师徒在开局确定，同行随合作和散伙变化。口碑只传一层，每人留最近三条转述和三条性情变化。关系图聚焦所选居民周围的六人。百年内没有家族繁衍或继承。
-- 空格在地图页面空白处推进一天，Esc 收起窗口。桌面建议使用新版 Edge 或 Chrome。移动端请使用支持本地 HTML 和 JavaScript 的浏览器，部分文件预览器无法运行游戏。
+- This is a standalone story in a fictional world. Local rules drive the simulation. The stories combine written scenes and events, so familiar dialogue can return over a long game. Some supporting characters share stylized portraits.
+- A month has 30 days, a year has 360 and a scroll lasts up to 100 years. Character ages stay fixed and there is no generational succession. Progress toward wishes can bring financial support. Later stories will decide the characters' ultimate fates.
+- The Book of Lives archives major experiences. Up to six past favors or grudges per person can influence future choices, alongside twelve short-term memories. People who've received help still weigh money, relationships and timing. They may never repay a favor.
+- The economy has 21 fixed properties across seven settlements. Residents can buy, sell, hire, take jobs and lend or borrow. Work and harvests still provide baseline income and grain. Net worth includes savings toward wishes, property and receivables, less debt. Cash, debt, bankruptcy and holdings determine who counts as a hired worker, small household, proprietor or large household.
+- Sworn kin and teacher–apprentice ties are set at the start. Partnerships change as people team up or split. Reputation spreads one step. Each person retains three recent secondhand accounts and three changes of temperament. The relationship view focuses on six people around the selected resident. Families don't grow or pass on inheritances during the century.
+- With focus on an empty area of the map, press Space to advance a day. Esc closes a panel. On desktop, use a recent Edge or Chrome. On mobile, choose a browser that runs local HTML and JavaScript. Some file previewers can't run the game.
 
-## 开发与验证
+## Development and verification
 
-打开下载包里的[离线评测簿](eval/reports/index.html)，查看 2.0 与 3.0 的对照、千个世界的年度巡检、百年市场和同一笔生意的十年分化。也可直接在 GitHub 阅读[评测结果和复现方法](eval/README.md)，或下载[话本盲读页](eval/reports/blind.html)自行试读。
+Open the [offline evaluation book](eval/reports/index.html) in the download to compare 2.0 and 3.0, inspect year-long runs of a thousand worlds, follow a century of markets and see how one business deal diverges over ten years. Read the [evaluation and reproduction guide](eval/README.md) on GitHub or download the [blind reading page](eval/reports/blind.html) to try the stories.
 
-使用 Node.js 22 和 npm。游玩无需安装开发工具。
+Use Node.js 22 and npm for development. Playing requires no developer tools.
 
 ```sh
 npm ci
@@ -108,21 +108,21 @@ npm run eval:compare
 npm run test:century
 ```
 
-`npm run check` 会构建页面、运行规则测试，再执行离线试玩和 12 种窗口尺寸检查。Windows 默认使用已安装的 Edge。其他系统可先运行 `npx playwright install chromium`。完整对照需要含 2.0 提交的 Git 历史。日常评测写入本地 `.test-output/`，`eval:verify` 独立核对仓库中随版本交付的报告。
+`npm run check` builds the page, runs rule tests and checks offline play at 12 viewport sizes. On Windows it uses the installed Edge by default. Elsewhere, run `npx playwright install chromium` first. A full comparison requires Git history including the 2.0 commit. Routine evaluations go to local `.test-output/`. The separate `eval:verify` command checks the reports shipped in the repository.
 
-**生成离线包**　在已提交的版本上执行 `npm run pack:offline`。该命令先复核评测报告，再从当前 Git 提交中取出游戏、指南、两份存档、评测簿和盲读页，在 `dist/` 生成 ZIP 和同名的 `.sha256` 校验文件。用 PowerShell 的 `Get-FileHash -Algorithm SHA256 .\dist\wanyao-world-3.0.0.zip` 核对文件，或在 Linux 进入 `dist/` 后执行 `sha256sum -c wanyao-world-3.0.0.zip.sha256`。
+**Build the offline package.** Run `npm run pack:offline` on a committed version. It verifies the evaluation reports, then takes the game, instructions, two saves, evaluation book and blind reading page from the current Git commit. It writes a ZIP and matching `.sha256` file under `dist/`. Check the file with `Get-FileHash -Algorithm SHA256 .\dist\wanyao-world-3.0.0.zip` in PowerShell. On Linux, enter `dist/` and run `sha256sum -c wanyao-world-3.0.0.zip.sha256`.
 
-| 文件 | 职责 |
+| Files | What they handle |
 | --- | --- |
-| `src/cast.js`、`src/engine.js` | 名册、随机序列、气候与收支、记忆、人际关系和行动 |
-| `src/commerce.js`、`src/social.js` | 经营与清偿、阶层变化、心境、人脉与转述 |
-| `src/lab.js`、`src/trend.js` | 实验室图表、人物账簿与月度快照 |
-| `src/intent.js`、`src/keeps.js` | 目标、决策、筹划的后续阶段、跨年回报与旧怨 |
-| `src/fate.js`、`src/fork.js` | 人物命书和双卷试演 |
-| `src/bell.js`、`src/story.js` | 铜铃支线、日报与话本 |
-| `src/session.js`、`src/storage.js` | 年鉴、档案回放、导入校验和双卷存储 |
-| `src/main.js`、`src/views.js`、`src/icons.js`、`src/style.css` | 交互、页面、图标和样式 |
-| `scripts/build.js` | 用 esbuild 打包逻辑，压缩并嵌入美术资源，生成单文件游戏 |
-| `eval/` | 评测器、三代存档样本、固定种子、离线对照报告、盲读页与原始数据 |
+| `src/cast.js`, `src/engine.js` | Cast, random sequence, weather, income and expenses, memory, relationships and actions |
+| `src/commerce.js`, `src/social.js` | Business, settlement of debts, social position, mood, networks and retold news |
+| `src/lab.js`, `src/trend.js` | Lab charts, personal ledgers and monthly snapshots |
+| `src/intent.js`, `src/keeps.js` | Goals, decisions, later stages of plans, favors and grudges across years |
+| `src/fate.js`, `src/fork.js` | Life records and parallel simulations |
+| `src/bell.js`, `src/story.js` | Bronze bell story, newspaper and short fiction |
+| `src/session.js`, `src/storage.js` | Almanac, save replay, import validation and two-scroll storage |
+| `src/main.js`, `src/views.js`, `src/icons.js`, `src/style.css` | Interaction, views, icons and styles |
+| `scripts/build.js` | Bundles the logic with esbuild, compresses and embeds art, and creates the single-file game |
+| `eval/` | Evaluation tools, three generations of sample saves, fixed seeds, offline comparisons, blind reading page and raw data |
 
-[3.0 评测](eval/README.md) · [评测计划](eval/PLAN-3.md) · [首版实施计划](docs/PLAN.md) · [首版测试记录](docs/QA.md) · [地图原画与提示词](docs/map-prompt.md) · [头像与提示词](docs/faces-prompt.md)
+[3.0 results](eval/README.md) · [Evaluation plan](eval/PLAN-3.md) · [Original plan](docs/PLAN.md) · [Original QA](docs/QA.md) · [Map art and prompt](docs/map-prompt.md) · [Portraits and prompt](docs/faces-prompt.md)
