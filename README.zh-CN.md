@@ -2,9 +2,9 @@
 
 **借了 36 文，连本带利要还 39 文。今天就还吗？一年后，早还的裴野多了 80 文家底，却少了一处产业。**
 
-[English](README.md) · **简体中文** · **[下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)** · [一键部署](#一键部署) · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [游玩指南](开始游玩.txt)
+[English](README.md) · **简体中文** · **[在线游玩](https://wind127.github.io/wanyao-world/)** · [下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip) · [一键部署](#一键部署) · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [游玩指南](开始游玩.txt)
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square)
+![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/wanyao-world/) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square)
 
 喜欢群像故事，想知道换一个选择会怎样？这款离线世界模拟器能把同一天分成两卷，替粉铺老板裴野各选一次。让七座聚落里的 **60 位人、40 位妖** 自己过上一年，再翻报纸、查账本。两条路都看过了，再选一条接着玩。
 
