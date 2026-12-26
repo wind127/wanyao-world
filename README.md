@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/wanyao-world/)** · [Download ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip) · [Install offline](#install-offline) · [Take over the shop on day 5](#five-days-at-the-ferry-shop) · [Play guide](开始游玩.txt)
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/wanyao-world/) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square)
+![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/wanyao-world/) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 Ever wonder how a whole cast of characters would fare if one person made a different choice? In this offline world simulator, split a day into two timelines and choose a different path for Pei Ye, the shopkeeper at the ferry landing. Let **60 humans and 40 spirits** go about their lives in seven settlements for a year. Read the newspapers and check the ledgers, then pick a timeline to keep playing.
 
