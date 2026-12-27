@@ -1,26 +1,24 @@
 # Wanyao Mountain · The Lujiang Scroll 3.0
 
-**Pei Ye borrowed 36 coins. Should he pay back 39 today? A year later, paying early leaves him 80 coins richer, but with one fewer property.**
+**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/wanyao-world/)** · [Try the day 5 save](#five-days-at-the-ferry-shop) · [Quick start](#quick-start) · [Play guide](开始游玩.txt)
 
-**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/wanyao-world/)** · [Download ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip) · [Install offline](#install-offline) · [Take over the shop on day 5](#five-days-at-the-ferry-shop) · [Play guide](开始游玩.txt)
+**What if the shopkeeper repaid his debt today?** In this offline world simulator for fans of branching stories, play both choices from the same day. Watch 60 humans and 40 spirits live out a year in seven settlements. In the [ferry shop example](#five-days-at-the-ferry-shop), paying early leaves Pei Ye 80 coins richer but one property short.
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/wanyao-world/) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+[![Lujiang settlements and news from White Dragon Ferry. Click to enter the world.](docs/atlas.webp)](https://wind127.github.io/wanyao-world/)
 
-Ever wonder how a whole cast of characters would fare if one person made a different choice? In this offline world simulator, split a day into two timelines and choose a different path for Pei Ye, the shopkeeper at the ferry landing. Let **60 humans and 40 spirits** go about their lives in seven settlements for a year. Read the newspapers and check the ledgers, then pick a timeline to keep playing.
+## Quick start
 
-[![The seven settlements along the Lujiang River and news from White Dragon Ferry. Open the shopkeeper's story.](docs/atlas.webp)](#five-days-at-the-ferry-shop)
-
-## Install offline
-
-**Give this prompt to a local AI assistant.**
+**One-line setup prompt** for a local AI assistant
 
 ```text
-Follow “Install offline” in the README at https://github.com/wind127/wanyao-world. Install the complete offline edition, protect my old saves and show me where to launch the game, continue a world and make backups.
+Install https://github.com/wind127/wanyao-world offline, leave existing saves untouched, verify the opening in a separate browser profile and return the game path.
 ```
 
-1. [Download the full ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip). Extract the project files to `Apps/wanyao-world/` under your home directory. Keep the [play guide](开始游玩.txt), both sample saves and the offline evaluation book. Double-click `index.html` in the project root, preferably in Edge or Chrome. You don't need a connection, account or API key.
-2. **To continue later**, open the same file in a regular window of the same browser. Progress saves automatically in the browser. Before moving files, upgrading or importing a sample, choose **存档与新世界 → 导出存档** (Saves and new worlds → Export save) in the upper right. Keep the JSON with the original HTML. On another device, use **导入存档** (Import save) to restore it.
-3. For an existing installation, keep its original location and make a backup before replacing anything. Verify export, reopening and import with a separate browser profile. Return the full path to the game. Leave the player's own world untouched, without advancing time or importing examples over it.
+[Enter the world](https://wind127.github.io/wanyao-world/) and click **听见铜铃** (Hear the bronze bell) at White Dragon Ferry. The story and controls are in Chinese.
+
+**Offline** · [Download the full ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip), extract it and open the top-level `index.html` in Edge or Chrome. Keep the guide, both sample saves and the evaluation book. No account or API key required.
+
+**Keep your world.** Reopen the same file in the same browser profile. Before moving, updating or importing an example, choose **存档与新世界 → 导出存档** (Export save). Keep the JSON with the original HTML and use **导入存档** (Import) to restore it. Test in a separate profile.
 
 ## Your first day ashore
 

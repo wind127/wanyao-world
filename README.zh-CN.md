@@ -1,26 +1,24 @@
 # 万妖山 · 鹭江绘卷 3.0
 
-**借了 36 文，连本带利要还 39 文。今天就还吗？一年后，早还的裴野多了 80 文家底，却少了一处产业。**
+[English](README.md) · **简体中文** · **[在线游玩](https://wind127.github.io/wanyao-world/)** · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [快速开始](#快速开始) · [游玩指南](开始游玩.txt)
 
-[English](README.md) · **简体中文** · **[在线游玩](https://wind127.github.io/wanyao-world/)** · [下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip) · [一键部署](#一键部署) · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [游玩指南](开始游玩.txt)
+**粉铺老板今天还钱，一年后会怎样？** 喜欢群像故事，又舍不得放弃另一种结局？让同一天分成两卷，一卷还钱，一卷观望，看七座聚落里 60 位人、40 位妖各自过上一年。[这份粉铺存档](#渡头粉铺的头五天)里，提前还钱的裴野多了 80 文家底，却少了一处产业。
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/wanyao-world/) ![format](https://img.shields.io/badge/format-Single--file%20HTML-3265bc?style=flat-square) ![cast](https://img.shields.io/badge/cast-100%20Characters-536579?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+[![鹭江七座聚落和白龙渡的见闻，点击进入游戏](docs/atlas.webp)](https://wind127.github.io/wanyao-world/)
 
-喜欢群像故事，想知道换一个选择会怎样？这款离线世界模拟器能把同一天分成两卷，替粉铺老板裴野各选一次。让七座聚落里的 **60 位人、40 位妖** 自己过上一年，再翻报纸、查账本。两条路都看过了，再选一条接着玩。
+## 快速开始
 
-[![鹭江七座聚落与白龙渡的见闻，点击查看粉铺故事](docs/atlas.webp)](#渡头粉铺的头五天)
-
-## 一键部署
-
-**一键部署 Prompt** · 复制给本机 AI 助手
+**一键部署 Prompt**　复制给本机 AI 助手。
 
 ```text
-按 https://github.com/wind127/wanyao-world 的 README.zh-CN.md「一键部署」安装完整离线版，保护旧存档，给我固定入口和续玩、备份方法。
+在本机离线安装 https://github.com/wind127/wanyao-world，保留旧存档，用独立浏览器配置验证开局后给我游戏入口。
 ```
 
-1. [下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)，把解压出的项目文件放到个人主目录的 `Apps/wanyao-world/`，保留[游玩指南](开始游玩.txt)、两份示例存档和离线评测簿。双击项目根目录的 `index.html`，推荐使用 Edge 或 Chrome，无需联网、账号或 API 密钥。
-2. **下次续玩**　用同一浏览器的普通窗口打开原文件。进度自动保存在浏览器。移动文件、升级或导入示例前，先在右上角「存档与新世界 → 导出存档」另存 JSON，连同原版 HTML 一起保管。换设备时点「导入存档」恢复。
-3. 已有安装优先沿用原路径，未备份前不要替换。部署时在独立浏览器配置中验证存档能导出、重开与导入，交付游戏文件的完整路径。保留玩家自己的世界，别在原档上推进日期或导入示例。
+[进入鹭江](https://wind127.github.io/wanyao-world/)，在白龙渡点「听见铜铃」，听听是谁在叫裴野。
+
+**离线玩**　[下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)，解压后用 Edge 或 Chrome 打开根目录的 `index.html`，无需账号和密钥。保留游玩指南、两份示例存档和离线评测簿。
+
+**保留原来的世界**　继续用同一浏览器打开原文件。移动、升级或试用存档前，先点「存档与新世界 → 导出存档」，把 JSON 连同原版 HTML 一起保管。换设备后点「导入存档」恢复，试运行请用独立浏览器配置。
 
 ## 第一次上岸
 
