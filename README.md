@@ -31,7 +31,9 @@ Install https://github.com/wind127/wanyao-world offline, leave existing saves un
 
 On day 1, play as Pei Ye (裴野). Scroll to **经营与借贷** (Business and loans) and choose **买下渡头粉铺** (Buy the Ferry Shop). On day 2, the sale goes through. Pei Ye pays Qin Zhaoshui 73 coins and becomes the owner. Choose **雇路观潮帮渡头粉铺做工** to hire Lu Guanchao. Rice costs 15 coins and wages cost 5. The shop turns out five rice cakes. Select **出售渡头粉铺存货** (Sell the shop’s stock) to sell them to the public granary of the Bureau of Astronomy for 35 coins. That's 15 coins in profit on one batch. The shop has yet to pay for itself.
 
-Or choose **Download raw file** on the [day 5 save](docs/ferry-shop.json) and import it from **存档与新世界**. Pei Ye has just borrowed 36 coins from Shi Dayou. In **实验室 → 家业** (Lab → Holdings), check his two deeds and the loan due on day 17. The total, including interest, is 39 coins. [View his holdings and loan](docs/shop.webp).
+**Jump straight to day 5.** Before importing, use a separate browser profile or choose **存档与新世界 → 导出存档** to export any scroll you want to keep. Importing keeps your current world as the previous scroll and replaces the older backup.
+
+Choose **Download raw file** on the [day 5 save](docs/ferry-shop.json), then **存档与新世界 → 导入存档**. Pei Ye has just borrowed 36 coins from Shi Dayou. In **实验室 → 家业** (Lab → Holdings), check his two deeds and the loan due on day 17. The total, including interest, is 39 coins. [View his holdings and loan](docs/shop.webp).
 
 Open **平行推演** (Parallel simulation). In scroll A, choose **归还石大有借款** (Repay Shi Dayou). In scroll B, choose **旁观一日** (Watch for a day). Simulate 360 days. In this save, scroll A ends with **80 more coins in net worth** and one fewer property than scroll B. Weather and chance encounters can change too. A different opening may lead elsewhere. To continue from day 365, select **接续甲卷** or **接续乙卷**. Closing the results instead returns you to day 5 in the original scroll. Click **今日行动** (Today's action) to play from there.
 
