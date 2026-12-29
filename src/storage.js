@@ -17,10 +17,15 @@ export function openShelf(storage) {
     if (original === null) return start()
     try {
       const data = JSON.parse(original)
-      if (data.previous !== null && typeof data.previous !== 'string') throw new Error()
-      previous = data.previous
       last = data.current
-      return restore(last)
+      const current = restore(last)
+      // A damaged backup must not hide a readable current volume.
+      if (data.previous !== null && typeof data.previous !== 'string') {
+        shelf.damaged = original
+        conflict = true
+        shelf.issue = '上一卷损坏，已载入当前卷并保护原文件。请导出进度后再关闭。'
+      } else previous = data.previous
+      return current
     } catch {
       shelf.damaged = original
       conflict = true

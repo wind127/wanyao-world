@@ -6779,10 +6779,14 @@ nav{gap:clamp(12px,1.75vw,38px)}
       if (original === null) return start();
       try {
         const data = JSON.parse(original);
-        if (data.previous !== null && typeof data.previous !== "string") throw new Error();
-        previous = data.previous;
         last = data.current;
-        return restore(last);
+        const current2 = restore(last);
+        if (data.previous !== null && typeof data.previous !== "string") {
+          shelf2.damaged = original;
+          conflict = true;
+          shelf2.issue = "上一卷损坏，已载入当前卷并保护原文件。请导出进度后再关闭。";
+        } else previous = data.previous;
+        return current2;
       } catch {
         shelf2.damaged = original;
         conflict = true;
