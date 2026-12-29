@@ -1,6 +1,6 @@
 # Wanyao Mountain · The Lujiang Scroll 3.0
 
-**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/wanyao-world/)** · [Try the day 5 save](#five-days-at-the-ferry-shop) · [Quick start](#quick-start) · [Play guide](开始游玩.txt)
+**English** · [简体中文](README.zh-CN.md) · **[Play online (Chinese)](https://wind127.github.io/wanyao-world/)** · [Day 1 in English](docs/day-one.en.md) · [Try the day 5 save](#five-days-at-the-ferry-shop) · [Quick start](#quick-start) · [Play guide (Chinese)](开始游玩.txt)
 
 **What if the shopkeeper repaid his debt today?** In this offline world simulator for fans of branching stories, play both choices from the same day. Watch 60 humans and 40 spirits live out a year in seven settlements. In the [ferry shop example](#five-days-at-the-ferry-shop), paying early leaves Pei Ye 80 coins richer but one property short.
 
@@ -14,7 +14,7 @@
 Install https://github.com/wind127/wanyao-world offline, leave existing saves untouched, verify the opening in a separate browser profile and return the game path.
 ```
 
-[Enter the world](https://wind127.github.io/wanyao-world/) and click **听见铜铃** (Hear the bronze bell) at White Dragon Ferry. The story and controls are in Chinese.
+[Enter the world (Chinese)](https://wind127.github.io/wanyao-world/) and click **听见铜铃** (Hear the bronze bell) at White Dragon Ferry. The [English walkthrough](docs/day-one.en.md) pairs each Chinese choice with its meaning. Try buying a bowl or using a wet sleeve, then follow two different paths back to the river.
 
 **Offline** · [Download the full ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip), extract it and open the top-level `index.html` in Edge or Chrome. Keep the guide, both sample saves and the evaluation book. No account or API key required.
 

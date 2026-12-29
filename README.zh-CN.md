@@ -1,6 +1,6 @@
 # 万妖山 · 鹭江绘卷 3.0
 
-[English](README.md) · **简体中文** · **[在线游玩](https://wind127.github.io/wanyao-world/)** · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [快速开始](#快速开始) · [游玩指南](开始游玩.txt)
+[English](README.md) · **简体中文** · **[在线游玩（中文）](https://wind127.github.io/wanyao-world/)** · [首日剧情英文注释](docs/day-one.en.md) · [从第 5 日接手粉铺](#渡头粉铺的头五天) · [快速开始](#快速开始) · [游玩指南（中文）](开始游玩.txt)
 
 **粉铺老板今天还钱，一年后会怎样？** 喜欢群像故事，又舍不得放弃另一种结局？让同一天分成两卷，一卷还钱，一卷观望，看七座聚落里 60 位人、40 位妖各自过上一年。[这份粉铺存档](#渡头粉铺的头五天)里，提前还钱的裴野多了 80 文家底，却少了一处产业。
 
@@ -14,7 +14,7 @@
 在本机离线安装 https://github.com/wind127/wanyao-world，保留旧存档，用独立浏览器配置验证开局后给我游戏入口。
 ```
 
-[进入鹭江](https://wind127.github.io/wanyao-world/)，在白龙渡点「听见铜铃」，听听是谁在叫裴野。
+[进入鹭江](https://wind127.github.io/wanyao-world/)，在白龙渡点「听见铜铃」，听听是谁在叫裴野。游戏操作和动态剧情均为中文。[英文注释](docs/day-one.en.md)保留中文按钮原文，方便对照两种救螺的办法和后续分支。
 
 **离线玩**　[下载整卷 ZIP](https://github.com/wind127/wanyao-world/archive/refs/heads/main.zip)，解压后用 Edge 或 Chrome 打开根目录的 `index.html`，无需账号和密钥。保留游玩指南、两份示例存档和离线评测簿。
 
